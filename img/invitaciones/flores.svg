@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Arreglos florales en terracota, crema y vino">
+  <defs>
+    <!-- roseta principal -->
+    <g id="flor">
+      <g fill="currentColor">
+        <ellipse rx="15" ry="24" cy="-15"/>
+        <ellipse rx="15" ry="24" cy="-15" transform="rotate(45)"/>
+        <ellipse rx="15" ry="24" cy="-15" transform="rotate(90)"/>
+        <ellipse rx="15" ry="24" cy="-15" transform="rotate(135)"/>
+        <ellipse rx="15" ry="24" cy="-15" transform="rotate(180)"/>
+        <ellipse rx="15" ry="24" cy="-15" transform="rotate(225)"/>
+        <ellipse rx="15" ry="24" cy="-15" transform="rotate(270)"/>
+        <ellipse rx="15" ry="24" cy="-15" transform="rotate(315)"/>
+      </g>
+      <g fill="#FFFFFF" fill-opacity="0.2">
+        <ellipse rx="9" ry="15" cy="-9" transform="rotate(22)"/>
+        <ellipse rx="9" ry="15" cy="-9" transform="rotate(82)"/>
+        <ellipse rx="9" ry="15" cy="-9" transform="rotate(142)"/>
+        <ellipse rx="9" ry="15" cy="-9" transform="rotate(202)"/>
+        <ellipse rx="9" ry="15" cy="-9" transform="rotate(262)"/>
+        <ellipse rx="9" ry="15" cy="-9" transform="rotate(322)"/>
+      </g>
+      <circle r="10" fill="#F4D28B"/>
+      <circle r="6" fill="#E25328" fill-opacity="0.55"/>
+    </g>
+
+    <!-- flor pequeña de 5 pétalos -->
+    <g id="flor5">
+      <g fill="currentColor">
+        <circle r="8" cy="-11"/><circle r="8" cx="10.5" cy="-3.4"/><circle r="8" cx="6.5" cy="9"/>
+        <circle r="8" cx="-6.5" cy="9"/><circle r="8" cx="-10.5" cy="-3.4"/>
+      </g>
+      <circle r="5" fill="#F4D28B"/>
+    </g>
+
+    <!-- hoja -->
+    <g id="hoja">
+      <path d="M0 0 C 13 -18 14 -44 0 -68 C -14 -44 -13 -18 0 0 Z" fill="currentColor"/>
+      <path d="M0 -4 L0 -58" stroke="#0A0908" stroke-width="1.4" opacity="0.28" fill="none"/>
+    </g>
+
+    <!-- rama de eucalipto -->
+    <g id="eucalipto">
+      <path d="M0 0 C 4 -50 -4 -100 2 -150" stroke="currentColor" stroke-width="2.4" fill="none"/>
+      <g fill="currentColor">
+        <ellipse cx="-11" cy="-24" rx="10" ry="12"/>
+        <ellipse cx="13" cy="-40" rx="10" ry="12"/>
+        <ellipse cx="-12" cy="-62" rx="11" ry="13"/>
+        <ellipse cx="14" cy="-80" rx="10" ry="12"/>
+        <ellipse cx="-10" cy="-100" rx="10" ry="12"/>
+        <ellipse cx="12" cy="-118" rx="9" ry="11"/>
+        <ellipse cx="-6" cy="-136" rx="8" ry="10"/>
+      </g>
+    </g>
+
+    <!-- pampa -->
+    <g id="pampa">
+      <path d="M0 0 C -6 -55 -3 -115 8 -178" stroke="currentColor" stroke-width="2.6" fill="none" opacity="0.9"/>
+      <g stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.72">
+        <path d="M2 -36 C -28 -66 -34 -108 -16 -150"/>
+        <path d="M2 -48 C 26 -78 34 -118 20 -162"/>
+        <path d="M1 -68 C -20 -98 -20 -136 -6 -170"/>
+        <path d="M4 -82 C 17 -112 22 -142 12 -174"/>
+        <path d="M0 -104 C -12 -128 -10 -152 0 -174"/>
+        <path d="M5 -118 C 14 -138 15 -156 9 -172"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.55">
+        <path d="M-12 -60 C -32 -82 -34 -112 -22 -138"/>
+        <path d="M12 -64 C 30 -86 32 -114 22 -140"/>
+        <path d="M-10 -94 C -24 -116 -22 -140 -12 -160"/>
+        <path d="M14 -98 C 24 -118 24 -140 16 -158"/>
+      </g>
+    </g>
+
+    <!-- ramita fina con hojas -->
+    <g id="ramita">
+      <path d="M0 0 C 6 -40 -6 -80 4 -120" stroke="currentColor" stroke-width="2" fill="none"/>
+      <g fill="currentColor">
+        <path d="M2 -22 C 16 -30 22 -44 20 -56 C 10 -48 2 -38 2 -22 Z"/>
+        <path d="M0 -40 C -15 -48 -21 -62 -20 -74 C -9 -66 -1 -56 0 -40 Z"/>
+        <path d="M2 -62 C 16 -70 22 -84 20 -96 C 10 -88 2 -78 2 -62 Z"/>
+        <path d="M0 -82 C -13 -90 -18 -102 -17 -114 C -8 -106 -1 -96 0 -82 Z"/>
+        <path d="M3 -102 C 13 -108 17 -120 15 -132 C 8 -124 3 -114 3 -102 Z"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- ===== lado izquierdo (sube y hace arco) ===== -->
+  <g>
+    <use href="#pampa" x="34" y="800" color="#E7CFA9" transform="rotate(-16 34 800) scale(1.25)"/>
+    <use href="#pampa" x="98" y="760" color="#D9B98B" transform="rotate(12 98 760) scale(1.05)"/>
+    <use href="#eucalipto" x="44" y="650" color="#6F7F63" transform="rotate(-32 44 650) scale(1.15)"/>
+    <use href="#eucalipto" x="120" y="520" color="#2F3B2D" transform="rotate(-8 120 520) scale(1.05)"/>
+    <use href="#hoja" x="30" y="590" color="#2F3B2D" transform="rotate(-64 30 590) scale(1.2)"/>
+    <use href="#hoja" x="128" y="680" color="#6F7F63" transform="rotate(28 128 680) scale(1.1)"/>
+    <use href="#hoja" x="150" y="470" color="#2F3B2D" transform="rotate(-42 150 470) scale(1.15)"/>
+    <use href="#ramita" x="52" y="470" color="#8C9A78" transform="rotate(-38 52 470)"/>
+
+    <use href="#flor" x="72" y="690" color="#E25328" transform="scale(1.55)" />
+    <use href="#flor" x="142" y="610" color="#7A2E1E" transform="scale(1.22)"/>
+    <use href="#flor" x="58" y="540" color="#F6E7CF" transform="scale(1.35)"/>
+    <use href="#flor" x="132" y="492" color="#D9653B" transform="scale(1.05)"/>
+    <use href="#flor" x="84" y="416" color="#B23A15" transform="scale(1.2)"/>
+    <use href="#flor" x="158" y="358" color="#F6E7CF" transform="scale(1.32)"/>
+    <use href="#flor" x="106" y="300" color="#E25328" transform="scale(1.0)"/>
+    <use href="#flor" x="222" y="268" color="#7A2E1E" transform="scale(1.18)"/>
+    <use href="#flor" x="286" y="196" color="#E25328" transform="scale(1.35)"/>
+    <use href="#flor" x="190" y="182" color="#D9653B" transform="scale(0.95)"/>
+
+    <use href="#flor5" x="42" y="444" color="#F4D28B"/>
+    <use href="#flor5" x="178" y="470" color="#F6E7CF"/>
+    <use href="#flor5" x="70" y="338" color="#F6E7CF"/>
+    <use href="#flor5" x="248" y="236" color="#F4D28B"/>
+    <use href="#flor5" x="176" y="292" color="#F6E7CF"/>
+    <use href="#flor5" x="112" y="590" color="#F4D28B"/>
+    <use href="#flor5" x="330" y="160" color="#F6E7CF"/>
+  </g>
+
+  <!-- ===== parte superior / derecha ===== -->
+  <g>
+    <use href="#pampa" x="520" y="500" color="#E7CFA9" transform="rotate(22 520 500) scale(1.08)"/>
+    <use href="#pampa" x="566" y="336" color="#D9B98B" transform="rotate(30 566 336) scale(1.0)"/>
+    <use href="#eucalipto" x="526" y="590" color="#6F7F63" transform="rotate(26 526 590) scale(1.05)"/>
+    <use href="#eucalipto" x="496" y="330" color="#2F3B2D" transform="rotate(16 496 330) scale(1.15)"/>
+    <use href="#hoja" x="552" y="648" color="#2F3B2D" transform="rotate(46 552 648) scale(1.05)"/>
+    <use href="#hoja" x="470" y="540" color="#6F7F63" transform="rotate(18 470 540) scale(1.05)"/>
+    <use href="#hoja" x="530" y="252" color="#2F3B2D" transform="rotate(32 530 252) scale(1.1)"/>
+    <use href="#ramita" x="536" y="424" color="#8C9A78" transform="rotate(32 536 424)"/>
+
+    <use href="#flor" x="432" y="200" color="#F6E7CF" transform="scale(1.42)"/>
+    <use href="#flor" x="374" y="132" color="#E25328" transform="scale(1.12)"/>
+    <use href="#flor" x="502" y="258" color="#D9653B" transform="scale(1.18)"/>
+    <use href="#flor" x="544" y="336" color="#7A2E1E" transform="scale(1.22)"/>
+    <use href="#flor" x="512" y="418" color="#E25328" transform="scale(1.06)"/>
+    <use href="#flor" x="548" y="496" color="#F6E7CF" transform="scale(1.05)"/>
+    <use href="#flor" x="522" y="590" color="#B23A15" transform="scale(1.05)"/>
+
+    <use href="#flor5" x="404" y="176" color="#F4D28B"/>
+    <use href="#flor5" x="462" y="262" color="#F6E7CF"/>
+    <use href="#flor5" x="548" y="392" color="#F4D28B"/>
+    <use href="#flor5" x="488" y="494" color="#F6E7CF"/>
+    <use href="#flor5" x="540" y="630" color="#F6E7CF"/>
+    <use href="#flor5" x="330" y="112" color="#F4D28B"/>
+  </g>
+
+  <!-- pétalos sueltos -->
+  <g opacity="0.85">
+    <ellipse cx="228" cy="740" rx="9" ry="4" fill="#E25328" transform="rotate(-24 228 740)"/>
+    <ellipse cx="400" cy="742" rx="8" ry="3.6" fill="#F6E7CF" transform="rotate(18 400 742)"/>
+    <ellipse cx="448" cy="690" rx="7" ry="3.2" fill="#D9653B" transform="rotate(-32 448 690)"/>
+    <ellipse cx="182" cy="706" rx="7" ry="3.2" fill="#F4D28B" transform="rotate(32 182 706)"/>
+  </g>
+</svg>

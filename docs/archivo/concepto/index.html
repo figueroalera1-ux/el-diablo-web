@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171310">
+<title>El Diablo de Río Sucio · Concepto 01 — “El Diablo está en los detalles”</title>
+<meta name="description" content="Maqueta conceptual para El Diablo de Río Sucio: taller gráfico y digital. Invitaciones digitales, menús QR, sitios web e identidad visual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3E8D2;
+    --paper-2:#E9DABD;
+    --card:#FFF8E9;
+    --ink:#171310;
+    --ink-2:#463B31;
+    --muted:#74675A;
+    --red:#D4381F;
+    --red-deep:#A32310;
+    --yellow:#F2B722;
+    --green:#2E6A4E;
+    --pink:#DE4A72;
+    --line:rgba(23,19,16,.22);
+    --font-display:'Alfa Slab One',Georgia,serif;
+    --font-serif:'Fraunces',Georgia,serif;
+    --font-sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --font-mono:'Space Mono',ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:92px}
+  body{
+    margin:0;color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.6;
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(23,19,16,.075) 1px,transparent 1.15px);
+    background-size:16px 16px;
+    overflow-x:clip;-webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button,input,select{font:inherit}
+  ::selection{background:var(--yellow);color:var(--ink)}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--font-mono)}
+
+  /* barra de maqueta */
+  .mockbar{background:var(--ink);color:var(--yellow);font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;padding:8px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;text-align:center;line-height:1.5}
+  .mockbar a{color:var(--yellow);font-weight:700;text-decoration:none;border-bottom:1px dashed var(--yellow);white-space:nowrap}
+  .mockbar a:hover{color:#fff}
+
+  /* HEADER */
+  .site-head{position:sticky;top:0;z-index:80;background:var(--paper);border-bottom:2px solid var(--ink)}
+  .nav{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:26px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:0 0 auto}
+  .brand svg{width:38px;height:38px;flex:0 0 auto}
+  .brand-txt{display:flex;flex-direction:column;line-height:.95}
+  .brand-txt b{font-family:var(--font-display);font-weight:400;font-size:16px;letter-spacing:.01em;text-transform:uppercase}
+  .brand-txt small{font-family:var(--font-mono);font-size: 11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-top:4px}
+  .nav-links{display:flex;gap:20px;margin-left:auto}
+  .nav-links a{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+  .nav-links a:hover{color:var(--red);border-bottom-color:var(--red)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);text-decoration:none;font-family:var(--font-sans);font-weight:800;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;padding:13px 20px;line-height:1.1;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease;border-radius:0}
+  .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .btn-red{background:var(--red);color:#FFF7E7}
+  .btn-red:hover{background:var(--red-deep)}
+  .btn-yellow{background:var(--yellow);color:var(--ink)}
+  .btn-ghost{background:transparent}
+  .btn-paper{background:var(--card);color:var(--ink)}
+  .btn-sm{padding:10px 15px;font-size:11px;letter-spacing:.07em}
+  .nav .btn{margin-left:4px;flex:0 0 auto}
+  @media (max-width:1040px){.nav-links{display:none}.nav .btn{margin-left:auto}}
+
+  /* HERO */
+  .hero{position:relative;border-bottom:2px solid var(--ink);overflow:clip;padding:64px 0 74px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:42px;align-items:center}
+  .sticker{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;background:var(--yellow);border:2px solid var(--ink);padding:7px 11px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.4deg)}
+  .sticker .star{font-size:14px;line-height:1}
+  .hero h1{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:clamp(50px,8.15vw,112px);line-height:.88;letter-spacing:-.012em;margin:24px 0 26px}
+  .hero h1 span{display:block}
+  .hero h1 .l3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .18em}
+  .hero h1 em{font-family:var(--font-serif);font-style:italic;font-weight:600;color:var(--red);text-transform:none;letter-spacing:-.025em;font-size:1.03em;line-height:.9}
+  .hero-lead{max-width:560px;font-size:clamp(16.5px,1.75vw,19.5px);line-height:1.58;color:var(--ink-2);margin:0 0 28px}
+  .hero-lead b{color:var(--ink);font-weight:700}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px 10px;list-style:none;margin:0;padding:0}
+  .hero-tags li{font-family:var(--font-mono);font-size: 11px;letter-spacing:.07em;text-transform:uppercase;border:1.5px solid var(--ink);background:var(--card);padding:5px 9px}
+  .hero-tags li:nth-child(3n+1){background:var(--yellow)}
+  .hero-tags li:nth-child(3n+2){background:var(--card)}
+
+  /* carta de lotería */
+  .loto-wrap{position:relative;display:flex;flex-direction:column;align-items:center;padding:20px 16px 0}
+  .loto{position:relative;width:min(352px,82vw);background:var(--card);border:3px solid var(--ink);box-shadow:14px 14px 0 var(--ink);padding:14px;transform:rotate(3.2deg)}
+  .loto-inner{border:2px solid var(--red);padding:12px 14px 12px;text-align:center;position:relative}
+  .loto-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--font-mono);font-size: 11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red-deep);border-bottom:1.5px dashed rgba(212,56,31,.55);padding-bottom:8px}
+  .loto-art{padding:14px 4px 2px}
+  .loto-art svg{width:100%;max-width:236px;height:auto;margin:0 auto;display:block}
+  .loto-title{background:var(--red);color:#FFF7E7;border:2px solid var(--ink);font-family:var(--font-display);font-size:29px;line-height:1;text-transform:uppercase;letter-spacing:.03em;padding:9px 8px 8px;margin:10px -16px 0;position:relative}
+  .loto-bottom{font-family:var(--font-serif);font-style:italic;font-size:16.5px;line-height:1.25;padding:11px 4px 2px;color:var(--ink)}
+  .tape{position:absolute;top:-14px;right:-18px;background:var(--yellow);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px 13px;font-family:var(--font-mono);font-size: 11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transform:rotate(7deg);z-index:2}
+  .stamp{position:absolute;left:-32px;bottom:-30px;width:96px;height:96px;border-radius:50%;border:2.5px solid var(--red);color:var(--red);background:var(--paper);display:grid;place-items:center;text-align:center;font-family:var(--font-mono);font-size: 11px;font-weight:700;letter-spacing:.1em;line-height:1.45;text-transform:uppercase;transform:rotate(-13deg);box-shadow:0 0 0 2px var(--paper) inset;padding:8px;z-index:3}
+  .stamp span{display:block}
+  .slot-note{font-family:var(--font-mono);font-size: 11px;line-height:1.65;color:var(--muted);max-width:360px;margin:42px 0 0;text-align:center}
+  .slot-note b{color:var(--red-deep);font-weight:700}
+
+  /* TICKER */
+  .ticker{background:var(--ink);color:var(--yellow);border-bottom:2px solid var(--ink);overflow:hidden;padding:13px 0}
+  .ticker-track{display:flex;width:max-content;animation:tick 34s linear infinite}
+  .ticker-group{display:flex;align-items:center;gap:30px;padding-right:30px;font-family:var(--font-display);font-size:clamp(15px,1.7vw,20px);line-height:1;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+  .ticker-group i{font-style:normal;color:var(--red);font-size:1.1em}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+  /* SECCIONES */
+  .sec{padding:92px 0;border-bottom:2px solid var(--ink);position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red-deep);margin:0 0 16px}
+  .eyebrow::before{content:"✱";font-size:15px;line-height:1}
+  .sec h2{font-family:var(--font-display);font-weight:400;font-size:clamp(36px,5.2vw,66px);line-height:.96;letter-spacing:-.012em;text-transform:uppercase;margin:0 0 18px;max-width:980px}
+  .sec h2 em{font-family:var(--font-serif);font-style:italic;font-weight:600;text-transform:none;letter-spacing:-.02em;color:var(--red)}
+  .sec .lead{max-width:660px;font-size:clamp(15.5px,1.55vw,18.5px);line-height:1.62;color:var(--ink-2);margin:0}
+  .sec-head{margin-bottom:42px}
+
+  /* SERVICIOS */
+  .srv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  .srv{background:var(--card);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease;position:relative;overflow:hidden}
+  .srv:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}
+  .srv-band{height:11px;border-bottom:2px solid var(--ink)}
+  .srv:nth-child(1) .srv-band{background:var(--red)}
+  .srv:nth-child(2) .srv-band{background:var(--yellow)}
+  .srv:nth-child(3) .srv-band{background:var(--green)}
+  .srv:nth-child(4) .srv-band{background:var(--pink)}
+  .srv-inner{padding:18px 18px 17px;display:flex;flex-direction:column;gap:11px;flex:1}
+  .srv-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size: 11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--red-deep)}
+  .srv-ico{width:52px;height:52px;border:2px solid var(--ink);background:var(--paper);display:grid;place-items:center}
+  .srv-ico svg{width:29px;height:29px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .srv h3{font-family:var(--font-display);font-weight:400;font-size:21px;line-height:1.04;text-transform:uppercase;margin:2px 0 0}
+  .srv p{font-size:14px;line-height:1.56;color:var(--ink-2);margin:0}
+  .srv-link{margin-top:auto;padding-top:8px;align-self:flex-start;font-family:var(--font-mono);font-size: 11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
+  .srv-link:hover{color:var(--red-deep)}
+
+  .taller{margin-top:54px;border-top:2px solid var(--ink);padding-top:26px}
+  .taller-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0 0 18px}
+  .taller-title h3{font-family:var(--font-display);font-weight:400;font-size:clamp(21px,2.4vw,28px);text-transform:uppercase;margin:0}
+  .taller-title span{font-family:var(--font-mono);font-size: 11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .ticket{border:1.5px dashed var(--ink);background:rgba(255,248,233,.45);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:background .15s ease,transform .15s ease}
+  .ticket:hover{background:var(--card);transform:translateY(-2px)}
+  .ticket b{font-size:13.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+  .ticket small{font-family:var(--font-mono);font-size: 11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red-deep);white-space:nowrap}
+  .taller-note{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin:16px 0 0}
+
+  /* DEMOS */
+  .sec.dark{background:#14110E;color:var(--paper);background-image:radial-gradient(rgba(243,232,210,.07) 1px,transparent 1.1px);background-size:16px 16px}
+  .sec.dark .eyebrow{color:var(--yellow)}
+  .sec.dark h2 em{color:var(--yellow)}
+  .sec.dark .lead{color:#D3C6B2}
+  .demos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:48px;align-items:start}
+  .demo-card{display:flex;flex-direction:column;gap:16px;text-decoration:none;color:inherit}
+  .demo-card:nth-child(1){transform:rotate(-1.2deg)}
+  .demo-card:nth-child(2){margin-top:22px}
+  .demo-card:nth-child(3){transform:rotate(1.2deg)}
+  .phone{width:min(268px,76vw);margin:0 auto;background:#0B0908;border:9px solid #302A24;border-radius:38px;padding:5px;box-shadow:9px 9px 0 var(--red);transition:transform .22s ease,box-shadow .22s ease}
+  .demo-card:hover .phone{transform:translate(-3px,-3px);box-shadow:13px 13px 0 var(--yellow)}
+  .phone-screen{border-radius:25px;overflow:hidden;background:#111;aspect-ratio:9/18;position:relative}
+  .phone-screen img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s ease}
+  .demo-card:hover .phone-screen img{transform:scale(1.035)}
+  .demo-meta{padding:0 4px}
+  .demo-kicker{font-family:var(--font-mono);font-size: 11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px}
+  .demo-meta h3{font-family:var(--font-display);font-weight:400;font-size:23px;line-height:1.05;text-transform:uppercase;margin:0 0 7px;color:var(--paper)}
+  .demo-meta p{font-size:13.5px;line-height:1.55;color:#CDBFAB;margin:0 0 10px}
+  .demo-open{font-family:var(--font-mono);font-size: 11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);border-bottom:2px solid var(--yellow);padding-bottom:2px;display:inline-block}
+  .demo-note{font-family:var(--font-mono);font-size: 11px;line-height:1.7;color:#A99C8B;margin:36px 0 0;text-align:center}
+
+  /* EXPERIENCIA */
+  .sec.kraft{background:var(--paper-2)}
+  .exp-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
+  .feats{border-top:2px solid var(--ink);margin:30px 0 26px}
+  .feat{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:15px 0;border-bottom:1.5px solid var(--line)}
+  .feat-mark{width:30px;height:30px;background:var(--red);color:#FFF7E7;display:grid;place-items:center;font-family:var(--font-display);font-size:13px;line-height:1;margin-top:2px}
+  .feat h3{font-size:14.5px;font-weight:800;letter-spacing:.035em;text-transform:uppercase;margin:2px 0 3px}
+  .feat p{font-size:14px;line-height:1.55;color:var(--ink-2);margin:0}
+  .browser-wrap{position:relative;padding:14px 10px 0}
+  .browser{background:var(--card);border:2px solid var(--ink);box-shadow:12px 12px 0 var(--ink);transform:rotate(-1.4deg);position:relative}
+  .browser-bar{display:flex;align-items:center;gap:7px;padding:9px 11px;border-bottom:2px solid var(--ink);background:var(--paper)}
+  .browser-dot{width:10px;height:10px;border:1.5px solid var(--ink);border-radius:50%;flex:0 0 auto}
+  .browser-dot:nth-child(1){background:var(--red)}
+  .browser-dot:nth-child(2){background:var(--yellow)}
+  .browser-dot:nth-child(3){background:var(--green)}
+  .browser-url{flex:1;min-width:0;margin-left:5px;background:var(--card);border:1.5px solid var(--ink);padding:4px 9px;font-family:var(--font-mono);font-size: 11px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .browser img{width:100%;aspect-ratio:16/10.4;object-fit:cover;object-position:top}
+  .browser-tag{position:absolute;right:-8px;top:-18px;background:var(--yellow);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 12px;font-weight:800;font-size: 11px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(4.5deg);z-index:2}
+  .browser-caption{font-family:var(--font-mono);font-size: 11px;color:var(--muted);margin:24px 0 0 10px}
+
+  /* PROCESO */
+  .steps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:46px}
+  .step{position:relative;background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:26px 20px 20px;display:flex;flex-direction:column;gap:9px;min-height:236px}
+  .step::before{content:"";position:absolute;top:-11px;left:50%;width:64px;height:18px;margin-left:-32px;background:rgba(242,183,34,.86);border:1.5px solid rgba(23,19,16,.35);transform:rotate(-2deg)}
+  .step:nth-child(2)::before{transform:rotate(1.5deg);background:rgba(222,74,114,.55)}
+  .step:nth-child(3)::before{background:rgba(46,106,78,.5)}
+  .step:nth-child(4)::before{background:rgba(212,56,31,.55)}
+  .step-num{font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:46px;line-height:.8;color:var(--red)}
+  .step h3{font-family:var(--font-display);font-weight:400;font-size:19px;line-height:1.05;text-transform:uppercase;margin:2px 0 0}
+  .step p{font-size:13.5px;line-height:1.56;color:var(--ink-2);margin:0}
+  .step-tag{margin-top:auto;padding-top:8px;font-family:var(--font-mono);font-size: 11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .process-note{display:inline-flex;align-items:center;gap:10px;margin:30px 0 0;font-family:var(--font-mono);font-size:11px;letter-spacing:.03em;color:var(--ink-2);background:var(--card);border:1.5px solid var(--ink);padding:9px 13px;transform:rotate(-.6deg)}
+
+  /* TALLER / BTS */
+  .sec.green{background:var(--green);color:var(--paper);background-image:radial-gradient(rgba(243,232,210,.08) 1px,transparent 1.1px);background-size:16px 16px}
+  .sec.green .eyebrow{color:var(--yellow)}
+  .sec.green h2 em{color:var(--yellow)}
+  .sec.green .lead{color:#D7E3D9}
+  .bts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:46px;align-items:start}
+  .polaroid{background:var(--card);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:11px 11px 14px;color:var(--ink);transform:rotate(-1.4deg)}
+  .polaroid:nth-child(2){transform:rotate(1.1deg);margin-top:16px}
+  .polaroid:nth-child(3){transform:rotate(-.7deg)}
+  .photo-slot{aspect-ratio:4/3;border:2px dashed var(--red);background:repeating-linear-gradient(45deg,rgba(212,56,31,.09) 0 11px,rgba(255,248,233,0) 11px 22px);display:grid;place-items:center;text-align:center;padding:16px;font-family:var(--font-mono);font-size: 11px;font-weight:700;line-height:1.65;letter-spacing:.06em;text-transform:uppercase;color:var(--red-deep)}
+  .polaroid p{font-family:var(--font-serif);font-style:italic;font-size:18px;line-height:1.25;margin:12px 4px 0}
+
+  /* ALIANZA */
+  .alianza{background:var(--red);color:#FFF7E7;border-bottom:2px solid var(--ink);padding:84px 0}
+  .alianza-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:46px;align-items:center}
+  .alianza .eyebrow{color:var(--ink);background:var(--yellow);border:1.5px solid var(--ink);padding:6px 10px;transform:rotate(-1deg)}
+  .alianza .eyebrow::before{content:"✱"}
+  .alianza h2{font-family:var(--font-display);font-weight:400;font-size:clamp(38px,5.4vw,68px);line-height:.95;text-transform:uppercase;letter-spacing:-.012em;margin:0 0 18px}
+  .alianza h2 em{font-family:var(--font-serif);font-style:italic;font-weight:600;text-transform:none;color:var(--yellow);letter-spacing:-.02em}
+  .alianza p.lead{font-size:clamp(15.5px,1.6vw,18px);line-height:1.62;color:#FFE8DB;margin:0;max-width:560px}
+  .alianza-card{background:var(--card);border:2px solid var(--ink);box-shadow:12px 12px 0 var(--ink);color:var(--ink);padding:26px 24px 24px;transform:rotate(1.1deg)}
+  .alianza-card h3{font-family:var(--font-display);font-weight:400;font-size:21px;text-transform:uppercase;margin:0 0 14px;line-height:1.05}
+  .alianza-card ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+  .alianza-card li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+  .alianza-card li::before{content:"✦";color:var(--red);font-size:14px;line-height:1.4}
+  .alianza-card small{display:block;font-family:var(--font-mono);font-size: 11px;line-height:1.6;color:var(--muted);margin-top:12px}
+
+  /* FAQ */
+  .faq-list{max-width:940px;margin-top:34px;border-top:2px solid var(--ink)}
+  .faq-list details{border-bottom:2px solid var(--ink)}
+  .faq-list summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:15px;padding:19px 4px;font-weight:800;font-size:clamp(15.5px,1.9vw,19px);line-height:1.25;letter-spacing:.01em}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary:hover{color:var(--red-deep)}
+  .q-num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--red);flex:0 0 auto}
+  .q-plus{margin-left:auto;flex:0 0 auto;width:25px;height:25px;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--font-mono);font-size:17px;line-height:1;transition:transform .18s ease,background .18s ease}
+  details[open] .q-plus{transform:rotate(45deg);background:var(--yellow)}
+  .faq-a{padding:0 48px 22px 36px;color:var(--ink-2);font-size:15px;line-height:1.65;max-width:820px}
+  .faq-a p{margin:0}
+
+  /* CONTACTO */
+  .contacto{background:var(--yellow);border-bottom:2px solid var(--ink);padding:88px 0 92px;background-image:radial-gradient(rgba(23,19,16,.08) 1px,transparent 1.15px);background-size:16px 16px}
+  .contacto .eyebrow{color:var(--ink)}
+  .contacto-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:52px;align-items:start}
+  .contacto h2{font-family:var(--font-display);font-weight:400;font-size:clamp(46px,7vw,92px);line-height:.9;text-transform:uppercase;letter-spacing:-.02em;margin:6px 0 18px}
+  .contacto h2 em{font-family:var(--font-serif);font-style:italic;font-weight:600;text-transform:none;color:var(--red-deep);letter-spacing:-.025em}
+  .contacto .lead{color:var(--ink-2);max-width:500px;font-size:clamp(15.5px,1.6vw,17.5px);line-height:1.6;margin:0 0 26px}
+  .contact-links{display:grid;gap:0;border-top:2px solid var(--ink);max-width:500px;margin-top:28px}
+  .contact-links a{display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;padding:13px 2px;border-bottom:1.5px solid rgba(23,19,16,.35);font-size:14px;font-weight:700;letter-spacing:.02em}
+  .contact-links a span{font-family:var(--font-mono);font-size: 11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--red-deep)}
+  .contact-links a:hover{background:rgba(255,248,233,.5)}
+  .brief-card{background:var(--card);border:2px solid var(--ink);box-shadow:11px 11px 0 var(--ink);padding:24px 22px 22px;transform:rotate(-.7deg)}
+  .brief-card h3{font-family:var(--font-display);font-weight:400;font-size:22px;line-height:1.05;text-transform:uppercase;margin:0 0 4px}
+  .brief-card .brief-sub{font-family:var(--font-mono);font-size: 11px;color:var(--muted);letter-spacing:.04em;margin:0 0 18px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-family:var(--font-mono);font-size: 11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+  .field input,.field select{width:100%;border:2px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);padding:11px 12px;font-family:var(--font-sans);font-size:15px;line-height:1.3;appearance:none}
+  .field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:34px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .brief-card .btn{width:100%;margin-top:4px}
+  .brief-out{font-family:var(--font-mono);font-size: 11px;line-height:1.6;color:var(--ink-2);background:var(--paper);border:1.5px dashed var(--line);padding:9px 10px;margin:12px 0 0;min-height:0;overflow-wrap:anywhere}
+  .brief-out:empty{display:none}
+
+  /* FOOTER */
+  footer.site{background:var(--ink);color:var(--paper);padding:52px 0 26px}
+  .foot-grid{display:grid;grid-template-columns:1.25fr .75fr .75fr;gap:36px;align-items:start}
+  .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .foot-brand svg{width:46px;height:46px}
+  .foot-brand b{font-family:var(--font-display);font-weight:400;font-size:19px;text-transform:uppercase;display:block;line-height:1}
+  .foot-brand small{display:block;font-family:var(--font-mono);font-size: 11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin-top:5px}
+  .foot-tag{font-family:var(--font-serif);font-style:italic;font-size:21px;line-height:1.25;color:var(--yellow);margin:0 0 16px;max-width:360px}
+  .foot-col h4{font-family:var(--font-mono);font-size: 11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--yellow);margin:6px 0 12px}
+  .foot-col a{display:block;text-decoration:none;font-size:13.5px;color:#D9CDBB;padding:4px 0}
+  .foot-col a:hover{color:var(--yellow)}
+  .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;border-top:1px solid rgba(243,232,210,.25);margin-top:36px;padding-top:18px;font-family:var(--font-mono);font-size: 11px;line-height:1.6;color:#AFA28F}
+
+  /* barra móvil */
+  .mobile-bar{display:none}
+  @media (max-width:760px){
+    body{padding-bottom:64px}
+    .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--ink);border-top:2px solid var(--ink);padding:9px 14px;gap:10px;align-items:center;justify-content:space-between}
+    .mobile-bar span{font-family:var(--font-mono);font-size: 11px;letter-spacing:.06em;text-transform:uppercase;color:var(--paper);line-height:1.4}
+    .mobile-bar .btn{padding:10px 14px;font-size: 11px;box-shadow:none}
+    .nav{padding:10px 18px}
+    .wrap{padding:0 18px}
+    .sec{padding:68px 0}
+    .hero{padding:44px 0 58px}
+    .hero-grid{grid-template-columns:1fr;gap:38px}
+    .hero h1{font-size:clamp(44px,13.4vw,78px)}
+    .sticker{font-size: 11px;padding:6px 9px}
+    .loto-wrap{padding:16px 8px 0}
+    .stamp{left:-8px;bottom:-26px;width:84px;height:84px;font-size:7.5px}
+    .tape{right:-4px}
+    .slot-note{margin-top:42px;font-size: 11px}
+  }
+  @media (max-width:1040px){
+    .srv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .exp-grid{grid-template-columns:1fr;gap:40px}
+    .alianza-grid{grid-template-columns:1fr;gap:38px}
+    .contacto-grid{grid-template-columns:1fr;gap:38px}
+    .bts-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .tickets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:860px){
+    .demos-grid{grid-template-columns:1fr;gap:44px;max-width:420px;margin-left:auto;margin-right:auto}
+    .demo-card:nth-child(1),.demo-card:nth-child(3){transform:none}
+    .demo-card:nth-child(2){margin-top:0}
+    .bts-grid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
+    .polaroid:nth-child(2){margin-top:0}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .foot-brand-col{grid-column:1/-1}
+  }
+  @media (max-width:620px){
+    .srv-grid{grid-template-columns:1fr}
+    .steps-grid{grid-template-columns:1fr}
+    .step{min-height:0}
+    .tickets{grid-template-columns:1fr}
+    .field-row{grid-template-columns:1fr}
+    .faq-a{padding:0 4px 20px 4px}
+    .browser{transform:none}
+    .brief-card{transform:none}
+    .foot-grid{grid-template-columns:1fr}
+    .nav .btn{padding:9px 12px;font-size: 11px}
+    .brand-txt b{font-size:13.5px}
+    .brand svg{width:32px;height:32px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="mockbar">
+  <span>MAQUETA · CONCEPTO 01 — “EL DIABLO ESTÁ EN LOS DETALLES”</span>
+  <span>Los recuadros punteados son assets reales por integrar.</span>
+  <a href="tablero.html">Ver tablero / mapa de la web →</a>
+</div>
+
+<header class="site-head">
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="El Diablo de Río Sucio, inicio">
+      <!-- SLOT: LOGO. Provisional: marca gráfica del diablo. Sustituir por SVG/PNG con fondo transparente. -->
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <path d="M67 92 C44 80 34 55 44 28 C54 48 70 60 88 66 Z" fill="#171310"/>
+        <path d="M173 92 C196 80 206 55 196 28 C186 48 170 60 152 66 Z" fill="#171310"/>
+        <path d="M52 126 C35 118 28 128 39 141 C37 132 44 130 53 134 Z" fill="#D4381F" stroke="#171310" stroke-width="3"/>
+        <path d="M188 126 C205 118 212 128 201 141 C203 132 196 130 187 134 Z" fill="#D4381F" stroke="#171310" stroke-width="3"/>
+        <path d="M120 56 C166 56 192 88 192 130 C192 178 160 212 120 212 C80 212 48 178 48 130 C48 88 74 56 120 56 Z" fill="#D4381F" stroke="#171310" stroke-width="6"/>
+        <path d="M77 108 L104 119" stroke="#171310" stroke-width="8" stroke-linecap="round"/>
+        <path d="M163 108 L136 119" stroke="#171310" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="90" cy="132" rx="13" ry="15" fill="#FFF6E3"/>
+        <ellipse cx="150" cy="132" rx="13" ry="15" fill="#FFF6E3"/>
+        <circle cx="93" cy="135" r="6" fill="#171310"/>
+        <circle cx="147" cy="135" r="6" fill="#171310"/>
+        <path d="M120 146 C112 156 112 162 120 164 C128 162 128 156 120 146 Z" fill="#171310"/>
+        <path d="M120 166 C104 160 86 168 80 184 C96 176 110 176 120 182 C130 176 144 176 160 184 C154 168 136 160 120 166 Z" fill="#171310"/>
+        <path d="M106 190 C110 214 118 224 120 231 C122 224 130 214 134 190 C126 197 114 197 106 190 Z" fill="#171310"/>
+      </svg>
+      <span class="brand-txt">
+        <b>El Diablo</b>
+        <small>de Río Sucio · Taller gráfico</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#demos">Demos en vivo</a>
+      <a href="#experiencia">Tu evento</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#taller">Taller</a>
+      <a href="#alianzas">Salones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-red btn-sm" data-wa="Hola, me interesa cotizar una invitación digital / menú QR / sitio web para mi evento." href="#contacto">Cotizar <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="sticker"><span class="star" aria-hidden="true">✱</span> Taller gráfico y digital · Río Sucio</span>
+        <h1>
+          <span>El Diablo</span>
+          <span>está en</span>
+          <span class="l3">los <em>detalles.</em></span>
+        </h1>
+        <p class="hero-lead">Invitaciones digitales, menús QR, sitios web e identidad visual que hacen que tu evento <b>se sienta y se recuerde</b>. Nada de plantillas genéricas: puro detalle hecho a mano y entregado en línea.</p>
+        <div class="hero-cta">
+          <a class="btn btn-red" data-wa="Hola, quiero cotizar mi evento. ¿Me pasan informes y disponibilidad?" href="#contacto">Cotizar mi evento</a>
+          <a class="btn btn-ghost" href="#demos">Ver demos en vivo <span aria-hidden="true">↓</span></a>
+        </div>
+        <ul class="hero-tags" aria-label="Tipos de evento y servicios">
+          <li>XV años</li><li>Bodas</li><li>Bautizos</li><li>Cumpleaños</li><li>Graduaciones</li><li>Fiestas infantiles</li><li>Negocios</li>
+        </ul>
+      </div>
+
+      <div class="loto-wrap">
+        <!-- SLOT: ILUSTRACIÓN / MASCOTA. El diablo de abajo es un trazo provisional; sustituir por la ilustración final. -->
+        <div class="loto" aria-label="Carta de lotería ilustrativa: El Diablo">
+          <span class="tape">Hecho a mano</span>
+          <div class="loto-inner">
+            <div class="loto-top"><span>Milagro N° 01</span><span>Taller gráfico</span></div>
+            <div class="loto-art">
+              <svg viewBox="0 0 240 240" role="img" aria-label="Ilustración provisional del diablo">
+                <path d="M67 92 C44 80 34 55 44 28 C54 48 70 60 88 66 Z" fill="#171310"/>
+                <path d="M173 92 C196 80 206 55 196 28 C186 48 170 60 152 66 Z" fill="#171310"/>
+                <path d="M52 126 C35 118 28 128 39 141 C37 132 44 130 53 134 Z" fill="#D4381F" stroke="#171310" stroke-width="4"/>
+                <path d="M188 126 C205 118 212 128 201 141 C203 132 196 130 187 134 Z" fill="#D4381F" stroke="#171310" stroke-width="4"/>
+                <path d="M120 56 C166 56 192 88 192 130 C192 178 160 212 120 212 C80 212 48 178 48 130 C48 88 74 56 120 56 Z" fill="#D4381F" stroke="#171310" stroke-width="7"/>
+                <path d="M77 108 L104 119" stroke="#171310" stroke-width="9" stroke-linecap="round"/>
+                <path d="M163 108 L136 119" stroke="#171310" stroke-width="9" stroke-linecap="round"/>
+                <ellipse cx="90" cy="132" rx="13" ry="15" fill="#FFF6E3"/>
+                <ellipse cx="150" cy="132" rx="13" ry="15" fill="#FFF6E3"/>
+                <circle cx="93" cy="135" r="6" fill="#171310"/>
+                <circle cx="147" cy="135" r="6" fill="#171310"/>
+                <path d="M120 146 C112 156 112 162 120 164 C128 162 128 156 120 146 Z" fill="#171310"/>
+                <path d="M120 166 C104 160 86 168 80 184 C96 176 110 176 120 182 C130 176 144 176 160 184 C154 168 136 160 120 166 Z" fill="#171310"/>
+                <path d="M106 190 C110 214 118 224 120 231 C122 224 130 214 134 190 C126 197 114 197 106 190 Z" fill="#171310"/>
+              </svg>
+            </div>
+            <div class="loto-title">El Diablo</div>
+            <div class="loto-bottom">Hace que tu evento pase.</div>
+          </div>
+          <span class="stamp" aria-hidden="true"><span>Sin<br>plantillas<br>· 100% ·<br>a medida</span></span>
+        </div>
+        <p class="slot-note"><b>Slot de marca:</b> aquí va tu logo / ilustración del diablo (SVG o PNG transparente) y, si quieres, una foto tuya recortada. El dibujo actual es provisional.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <div class="ticker-group">
+        <span>Invitaciones digitales</span><i>✦</i>
+        <span>Menús QR</span><i>✦</i>
+        <span>Sitios web</span><i>✦</i>
+        <span>Identidad visual</span><i>✦</i>
+        <span>Impresos</span><i>✦</i>
+        <span>Playeras y uniformes</span><i>✦</i>
+        <span>Vinilo y gran formato</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 01 SERVICIOS ============ -->
+  <section class="sec" id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">01 / Servicios</p>
+        <h2>Lo que sale del <em>taller.</em></h2>
+        <p class="lead">Cuatro servicios base para eventos y negocios. Si necesitas algo más del taller, se pregunta: aquí se acomoda a lo que tu proyecto pida.</p>
+      </div>
+
+      <div class="srv-grid">
+        <article class="srv">
+          <div class="srv-band"></div>
+          <div class="srv-inner">
+            <div class="srv-top"><span>N° 01</span><span>Digital</span></div>
+            <div class="srv-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="1.5"/><path d="M5 9l11 9 11-9"/><path d="M8 22h16" stroke-dasharray="2 3"/></svg>
+            </div>
+            <h3>Invitaciones digitales</h3>
+            <p>XV, boda, bautizo, cumpleaños, graduación o infantil. Música, fotos, cuenta regresiva, ubicación y confirmación por WhatsApp.</p>
+            <a class="srv-link" href="../invitaciones/valeria-xv/index.html" target="_blank" rel="noopener">Ver demo ↗</a>
+          </div>
+        </article>
+
+        <article class="srv">
+          <div class="srv-band"></div>
+          <div class="srv-inner">
+            <div class="srv-top"><span>N° 02</span><span>QR</span></div>
+            <div class="srv-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><rect x="5" y="5" width="9" height="9"/><rect x="18" y="5" width="9" height="9"/><rect x="5" y="18" width="9" height="9"/><path d="M19 18h4v4h-4zM25 18h2v2h-2zM18 25h4v3h-4zM25 23h2v4h-2z"/></svg>
+            </div>
+            <h3>Menús QR</h3>
+            <p>Para cafés, restaurantes, food trucks y eventos. Categorías, sugerencia de la casa, carrito y pedido directo a WhatsApp.</p>
+            <a class="srv-link" href="../menus/la-palma/index.html" target="_blank" rel="noopener">Ver demo ↗</a>
+          </div>
+        </article>
+
+        <article class="srv">
+          <div class="srv-band"></div>
+          <div class="srv-inner">
+            <div class="srv-top"><span>N° 03</span><span>Web</span></div>
+            <div class="srv-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20"/><path d="M4 11h24"/><circle cx="8" cy="8.5" r=".8" fill="currentColor"/><circle cx="11" cy="8.5" r=".8" fill="currentColor"/><path d="M9 16h10M9 20h14M9 23h7"/></svg>
+            </div>
+            <h3>Sitios web</h3>
+            <p>Landings para eventos y negocios: rápidos, responsivos, con dominio propio y listos para compartir o poner en un QR.</p>
+            <a class="srv-link" href="#experiencia">Saber más ↓</a>
+          </div>
+        </article>
+
+        <article class="srv">
+          <div class="srv-band"></div>
+          <div class="srv-inner">
+            <div class="srv-top"><span>N° 04</span><span>Marca</span></div>
+            <div class="srv-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4l2.6 8.4L27 15l-8.4 2.6L16 26l-2.6-8.4L5 15l8.4-2.6z"/><circle cx="24.5" cy="7.5" r="2"/><path d="M7 25l3-3"/></svg>
+            </div>
+            <h3>Identidad visual</h3>
+            <p>Logo, papelería, flyers, etiquetas y línea gráfica para que tu marca se vea como suena y no se confunda con las demás.</p>
+            <a class="srv-link" data-wa="Hola, me interesa un proyecto de identidad visual (logo / papelería / flyers). ¿Me pasan informes?" href="#contacto">Cotizar →</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="taller">
+        <div class="taller-title">
+          <h3>También en el taller</h3>
+          <span>Pregunta por disponibilidad y tiempos</span>
+        </div>
+        <div class="tickets">
+          <div class="ticket"><b>Invitaciones impresas</b><small>Papel · finos</small></div>
+          <div class="ticket"><b>Tarjetas, flyers y etiquetas</b><small>Impresión</small></div>
+          <div class="ticket"><b>Vinilo, lonas y rotulación</b><small>Gran formato</small></div>
+          <div class="ticket"><b>Playeras, uniformes y textiles</b><small>Estampado</small></div>
+          <div class="ticket"><b>CRM y presencia digital</b><small>Negocios</small></div>
+          <div class="ticket"><b>Lo que se te ocurra preguntar</b><small>Se cotiza</small></div>
+        </div>
+        <p class="taller-note">↳ Los servicios del taller pueden quedar como sección aparte o como pestaña propia si crecen. Dime cuáles sí ofreces y cuáles ocultamos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 DEMOS ============ -->
+  <section class="sec dark" id="demos">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">02 / Demos en vivo</p>
+        <h2>No son capturas bonitas. <em>Están vivas.</em></h2>
+        <p class="lead">Tres demos reales, hechas con el mismo sistema que usaríamos para tu evento. Ábrelas desde tu celular y pruébalas: música, galería, confirmación y pedido por WhatsApp.</p>
+      </div>
+
+      <div class="demos-grid">
+        <a class="demo-card" href="../invitaciones/valeria-xv/index.html" target="_blank" rel="noopener">
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="assets/demo-valeria.jpg" alt="Captura de la invitación digital de XV años de Valeria" loading="lazy">
+            </div>
+          </div>
+          <div class="demo-meta">
+            <p class="demo-kicker">Invitación · XV años</p>
+            <h3>Valeria · XV</h3>
+            <p>Portada con música, historia, cuenta regresiva, galería con lightbox, ubicación, calendario y RSVP por WhatsApp.</p>
+            <span class="demo-open">Abrir demo ↗</span>
+          </div>
+        </a>
+
+        <a class="demo-card" href="../invitaciones/boda-demo/index.html" target="_blank" rel="noopener">
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="assets/demo-boda.jpg" alt="Captura de la invitación digital de boda de Ana y Luis" loading="lazy">
+            </div>
+          </div>
+          <div class="demo-meta">
+            <p class="demo-kicker">Invitación · Boda</p>
+            <h3>Ana &amp; Luis</h3>
+            <p>Historia de amor en línea de tiempo, fotos de compromiso, ceremonia y recepción con mapas, regalos y confirmación de pases.</p>
+            <span class="demo-open">Abrir demo ↗</span>
+          </div>
+        </a>
+
+        <a class="demo-card" href="../menus/la-palma/index.html" target="_blank" rel="noopener">
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="assets/demo-menu.jpg" alt="Captura del menú digital QR de Café La Palma" loading="lazy">
+            </div>
+          </div>
+          <div class="demo-meta">
+            <p class="demo-kicker">Menú digital · QR</p>
+            <h3>Café La Palma</h3>
+            <p>Categorías, sugerencia de la casa, carrito y pedido directo a WhatsApp desde la mesa. Se personaliza con tu menú y tu marca.</p>
+            <span class="demo-open">Abrir demo ↗</span>
+          </div>
+        </a>
+      </div>
+
+      <p class="demo-note">Capturas reales de las demos ya publicadas. Toca una para abrirla en tu celular o en otra pestaña.</p>
+    </div>
+  </section>
+
+  <!-- ============ 03 EXPERIENCIA ============ -->
+  <section class="sec kraft" id="experiencia">
+    <div class="wrap exp-grid">
+      <div>
+        <p class="eyebrow">03 / La experiencia</p>
+        <h2>Tu evento con <em>sitio propio.</em></h2>
+        <p class="lead">No es solo una imagen bonita: es una dirección web lista para compartir, con tu nombre y toda la información a la mano de tus invitados.</p>
+        <div class="feats">
+          <div class="feat">
+            <span class="feat-mark" aria-hidden="true">✦</span>
+            <div>
+              <h3>Enlace propio, sin complicaciones</h3>
+              <p>Te la publicamos en nuestro hosting con subdominio o con tu dominio propio. Hosting y candado HTTPS incluidos.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <span class="feat-mark" aria-hidden="true">✦</span>
+            <div>
+              <h3>Tus fotos y música con derechos</h3>
+              <p>Usamos tus fotos (compromiso, estudio, infancia o tema) y música original, libre o con licencia. Nada de canciones comerciales sin permiso.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <span class="feat-mark" aria-hidden="true">✦</span>
+            <div>
+              <h3>Confirmaciones directo a tu WhatsApp</h3>
+              <p>Tus invitados confirman con un clic y te llega el mensaje con su nombre y pases. También pueden agregar el evento a su calendario.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <span class="feat-mark" aria-hidden="true">✦</span>
+            <div>
+              <h3>Cambios sin drama</h3>
+              <p>Actualizamos textos, fotos y detalles cuando lo necesites. Tú revisas, apruebas y compartimos el enlace.</p>
+            </div>
+          </div>
+        </div>
+        <a class="btn btn-red" data-wa="Hola, me interesa la experiencia de mi evento con sitio propio. ¿Cómo funciona?" href="#contacto">Quiero mi sitio</a>
+      </div>
+
+      <div class="browser-wrap">
+        <span class="browser-tag">RSVP directo a tu WhatsApp</span>
+        <div class="browser">
+          <div class="browser-bar" aria-hidden="true">
+            <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+            <span class="browser-url">tu-evento.com</span>
+          </div>
+          <img src="assets/demo-boda-desktop.jpg" alt="Vista de escritorio de la demo de boda de Ana y Luis" loading="lazy">
+        </div>
+        <p class="browser-caption">Demo real: boda-demo · captura de escritorio. Aquí va una captura de tu propio sitio cuando esté listo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 PROCESO ============ -->
+  <section class="sec" id="proceso">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">04 / Cómo trabajamos</p>
+        <h2>De la idea al enlace, <em>sin rodeos.</em></h2>
+        <p class="lead">Cuatro pasos claros. Tú apruebas antes de publicar y siempre sabes en qué va tu proyecto.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step">
+          <span class="step-num">01</span>
+          <h3>Platicamos</h3>
+          <p>Tipo de evento, fecha, colores, fotos y música. Por WhatsApp o aquí mismo: escuchamos qué quieres y te decimos qué sigue.</p>
+          <span class="step-tag">Por WhatsApp</span>
+        </article>
+        <article class="step">
+          <span class="step-num">02</span>
+          <h3>Hacemos tu muestra</h3>
+          <p>Te compartimos una vista previa con tus datos reales y tus fotos, para que veas cómo se siente antes de cerrar nada.</p>
+          <span class="step-tag">Vista previa</span>
+        </article>
+        <article class="step">
+          <span class="step-num">03</span>
+          <h3>Le movemos al detalle</h3>
+          <p>Ajustamos textos, fotos, orden y ritmo hasta que se sienta tuya, no una plantilla con tu nombre encima.</p>
+          <span class="step-tag">Tú apruebas</span>
+        </article>
+        <article class="step">
+          <span class="step-num">04</span>
+          <h3>Se publica y se comparte</h3>
+          <p>Te entregamos el enlace listo y te enseñamos a mandarlo por WhatsApp o ponerlo en un QR para tus invitados.</p>
+          <span class="step-tag">En línea</span>
+        </article>
+      </div>
+
+      <p class="process-note"><span aria-hidden="true">✱</span> Sin publicar nada hasta que tú digas: primero lo ves, luego se comparte.</p>
+    </div>
+  </section>
+
+  <!-- ============ 05 TALLER / BTS ============ -->
+  <section class="sec green" id="taller">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">05 / El taller</p>
+        <h2>El Diablo en el <em>taller.</em></h2>
+        <p class="lead">Detrás de cada invitación hay alguien moviendo piezas. Aquí van fotos reales del proceso: bocetos, pantalla, taller y cómo se arma tu sitio. Sin stock ni imágenes generadas.</p>
+      </div>
+
+      <div class="bts-grid">
+        <figure class="polaroid">
+          <div class="photo-slot">FOTO REAL AQUÍ<br>(trabajando / bocetos en papel)</div>
+          <p>“Así se ve el taller cuando estoy armando una invitación.”</p>
+        </figure>
+        <figure class="polaroid">
+          <div class="photo-slot">FOTO REAL AQUÍ<br>(pantalla con la demo / detalles)</div>
+          <p>“Aquí estoy checando que se vea bien en celular.”</p>
+        </figure>
+        <figure class="polaroid">
+          <div class="photo-slot">FOTO REAL AQUÍ<br>(prueba impresa / QR / evento)</div>
+          <p>“Lo impreso también sale del mismo taller.”</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 ALIANZAS ============ -->
+  <section class="alianza" id="alianzas">
+    <div class="wrap alianza-grid">
+      <div>
+        <p class="eyebrow">06 / Salones y negocios</p>
+        <h2>¿Tienes un salón? <em>Hagamos equipo.</em></h2>
+        <p class="lead">Ofrecemos invitaciones digitales y menús QR a tus clientes con condiciones preferenciales. Tú sumas un servicio más a tu paquete sin invertir en diseño ni cargar con la producción.</p>
+      </div>
+      <div class="alianza-card">
+        <h3>La alianza, en corto</h3>
+        <ul>
+          <li>Tus clientes reciben precio preferente en invitaciones digitales y menús QR.</li>
+          <li>Tú ganas una comisión o bono por cada evento recomendado.</li>
+          <li>Nosotros ponemos el diseño, la publicación y el soporte con tus clientes.</li>
+          <li>Te damos material para enseñarlo en tu salón y en tus redes.</li>
+        </ul>
+        <a class="btn btn-red" data-wa="Hola, tengo un salón de eventos / negocio y me interesa una alianza con El Diablo de Río Sucio." href="#contacto">Quiero información de la alianza</a>
+        <small>Comisión, condiciones y tiempos se acuerdan en la charla. Sin letras chiquitas.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 FAQ ============ -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">07 / Preguntas sin rodeos</p>
+        <h2>Lo que todos <em>preguntan.</em></h2>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary><span class="q-num">01</span> ¿Cuánto tarda mi invitación? <span class="q-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-a"><p>Depende del tipo de evento y de que tengamos tus fotos y textos listos. Desde la cotización te decimos una fecha exacta y la cumplimos.</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">02</span> ¿Puedo usar mis fotos y la canción que quiera? <span class="q-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-a"><p>Sí, con dos condiciones: que las fotos sean tuyas o tengas permiso para usarlas, y que la música sea original, libre de derechos o con licencia. No usamos canciones comerciales sin autorización.</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">03</span> ¿Puedo cambiar textos o fotos después? <span class="q-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-a"><p>Sí. Los ajustes de textos, fotos y detalles se hacen directo. Si es un rediseño grande, te decimos qué implica en tiempo y costo antes de moverle.</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">04</span> ¿Necesito comprar dominio o hosting? <span class="q-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-a"><p>No para empezar: te la publicamos en nuestro hosting con un enlace listo para compartir. Si quieres tu dominio propio (por ejemplo, tunombre.com), te ayudamos a registrarlo y apuntarlo.</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">05</span> ¿Mis fotos son privadas? <span class="q-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-a"><p>Tu enlace y tu galería son para ti y tus invitados. No publicamos tus fotos en el portafolio ni las usamos en otros proyectos sin tu permiso.</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">06</span> ¿Hacen impresiones, playeras o vinilos? <span class="q-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-a"><p>Sí, son servicios del taller: invitaciones impresas, tarjetas y flyers, vinilo y gran formato, playeras y uniformes. Pregúntanos por disponibilidad y tiempos.</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">07</span> ¿Cómo aparto mi fecha? <span class="q-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-a"><p>Escríbenos por WhatsApp con el tipo de evento y la fecha. Te confirmamos disponibilidad, te pasamos el presupuesto y apartamos con un anticipo.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 CONTACTO ============ -->
+  <section class="contacto" id="contacto">
+    <div class="wrap contacto-grid">
+      <div>
+        <p class="eyebrow">08 / Contacto</p>
+        <h2>¿Le <em>movemos?</em></h2>
+        <p class="lead">Cuéntanos qué traes en mente: tipo de evento, fecha y qué te gustaría que tuviera tu invitación o tu sitio. Te respondemos por WhatsApp con opciones y presupuesto.</p>
+        <a class="btn btn-red" data-wa="Hola, me interesa cotizar una invitación digital / menú QR / sitio web para mi evento." href="#contacto">Escribir por WhatsApp</a>
+        <div class="contact-links">
+          <a href="https://wa.me/525619219350" target="_blank" rel="noopener">WhatsApp directo <span>+52 561 921 9350 ↗</span></a>
+          <a href="mailto:diabloderiosucio@gmail.com?subject=Cotizaci%C3%B3n%20%C2%B7%20El%20Diablo%20de%20R%C3%ADo%20Sucio">Correo <span>diabloderiosucio@gmail.com ↗</span></a>
+          <a href="https://www.instagram.com/eldiabloderiosucio/" target="_blank" rel="noopener">Instagram <span>@eldiabloderiosucio ↗</span></a>
+        </div>
+      </div>
+
+      <form class="brief-card" id="briefForm" novalidate>
+        <h3>Arma tu mensaje</h3>
+        <p class="brief-sub">En 10 segundos. Se abre WhatsApp con el texto listo; tú decides si lo envías.</p>
+        <div class="field">
+          <label for="briefName">Tu nombre</label>
+          <input id="briefName" name="nombre" type="text" autocomplete="name" placeholder="Ej. María López">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="briefType">¿Qué necesitas?</label>
+            <select id="briefType" name="tipo">
+              <option>Invitación digital</option>
+              <option>Menú QR para negocio</option>
+              <option>Página web / landing</option>
+              <option>Identidad visual / logo</option>
+              <option>Impresión / playeras / vinilo</option>
+              <option>Alianza con salón o negocio</option>
+              <option>Otra cosa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="briefDate">Fecha del evento (opcional)</label>
+            <input id="briefDate" name="fecha" type="date">
+          </div>
+        </div>
+        <button class="btn btn-red" type="submit">Abrir WhatsApp con mi mensaje</button>
+        <p class="brief-out" id="briefOut" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand-col">
+        <div class="foot-brand">
+          <svg viewBox="0 0 240 240" aria-hidden="true">
+            <path d="M67 92 C44 80 34 55 44 28 C54 48 70 60 88 66 Z" fill="#F2B722"/>
+            <path d="M173 92 C196 80 206 55 196 28 C186 48 170 60 152 66 Z" fill="#F2B722"/>
+            <path d="M120 56 C166 56 192 88 192 130 C192 178 160 212 120 212 C80 212 48 178 48 130 C48 88 74 56 120 56 Z" fill="#D4381F" stroke="#F3E8D2" stroke-width="4"/>
+            <path d="M77 108 L104 119" stroke="#171310" stroke-width="9" stroke-linecap="round"/>
+            <path d="M163 108 L136 119" stroke="#171310" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="90" cy="132" rx="13" ry="15" fill="#FFF6E3"/>
+            <ellipse cx="150" cy="132" rx="13" ry="15" fill="#FFF6E3"/>
+            <circle cx="93" cy="135" r="6" fill="#171310"/>
+            <circle cx="147" cy="135" r="6" fill="#171310"/>
+            <path d="M120 146 C112 156 112 162 120 164 C128 162 128 156 120 146 Z" fill="#171310"/>
+            <path d="M120 166 C104 160 86 168 80 184 C96 176 110 176 120 182 C130 176 144 176 160 184 C154 168 136 160 120 166 Z" fill="#171310"/>
+            <path d="M106 190 C110 214 118 224 120 231 C122 224 130 214 134 190 C126 197 114 197 106 190 Z" fill="#171310"/>
+          </svg>
+          <div>
+            <b>El Diablo de Río Sucio</b>
+            <small>Taller gráfico y digital</small>
+          </div>
+        </div>
+        <p class="foot-tag">Diseño que se siente, marcas que se recuerdan.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explora</h4>
+        <a href="#servicios">Servicios</a>
+        <a href="#demos">Demos en vivo</a>
+        <a href="#experiencia">Tu evento con sitio propio</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#alianzas">Salones y negocios</a>
+        <a href="#faq">Preguntas</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contacto</h4>
+        <a href="https://wa.me/525619219350" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:diabloderiosucio@gmail.com">diabloderiosucio@gmail.com</a>
+        <a href="https://www.instagram.com/eldiabloderiosucio/" target="_blank" rel="noopener">@eldiabloderiosucio</a>
+        <a href="tablero.html">Tablero de dirección de arte</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> El Diablo de Río Sucio · Taller gráfico y digital</span>
+      <span>Concepto 01 · Maqueta para completar con logo, fotos y textos reales.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <span>¿Le movemos a tu evento?</span>
+  <a class="btn btn-yellow btn-sm" data-wa="Hola, me interesa cotizar una invitación digital / menú QR / sitio web para mi evento." href="#contacto">Cotizar por WhatsApp</a>
+</div>
+
+<script>
+  const CONFIG = {
+    whatsapp: "525619219350",
+    email: "diabloderiosucio@gmail.com",
+    instagram: "https://www.instagram.com/eldiabloderiosucio/"
+  };
+
+  // Enlaces de WhatsApp con mensaje precargado
+  document.querySelectorAll("[data-wa]").forEach(el => {
+    el.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(el.dataset.wa || "Hola, me interesan sus servicios.");
+  });
+
+  // Ticker: duplicar grupo para bucle sin costura
+  const track = document.getElementById("tickerTrack");
+  if (track) track.innerHTML += track.innerHTML;
+
+  // Año dinámico
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Mini brief → WhatsApp
+  const form = document.getElementById("briefForm");
+  if (form) {
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("briefName").value.trim();
+      const type = document.getElementById("briefType").value;
+      const date = document.getElementById("briefDate").value;
+      let msg = "Hola, soy " + (name || "un vecino de Río Sucio") + ". Me interesa: " + type;
+      if (date) {
+        const [y, m, d] = date.split("-");
+        msg += " para el " + d + "/" + m + "/" + y;
+      }
+      msg += ". ¿Me pasan informes y disponibilidad?";
+      document.getElementById("briefOut").textContent = "Mensaje listo: " + msg;
+      window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    });
+  }
+</script>
+</body>
+</html>

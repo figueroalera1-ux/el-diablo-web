@@ -1,0 +1,1394 @@
+<!doctype html>
+<html lang="es" data-tipo="xv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00B89C">
+<title>XV de Camila</title>
+<meta name="description" content="Invitación digital · XV de Camila · Domingo · 22 de Agosto · 2027">
+<meta property="og:title" content="XV de Camila">
+<meta property="og:description" content="Invitación digital · XV de Camila · Domingo · 22 de Agosto · 2027">
+<meta property="og:type" content="website">
+<meta property="og:image" content="fotos/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Fredoka:wght@400;500;600;700&family=Italiana&family=Jost:wght@300;400;500;600&family=Nunito:wght@400;600;700;800&family=Pinyon+Script&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     Invitaciones digitales · El Diablo de Riosucio
+     Plantilla config-driven v2 · colores sólidos, espacio y calma
+     ============================================================ */
+  :root{
+    --bg: #F0FFFB;
+    --surface: #D6F8EF;
+    --ink: #082A27;
+    --muted: #386860;
+    --accent: #00B89C;
+    --accent-2: #FFE45C;
+    --on-accent: #04211E;
+    --accent-ink: #007360;
+    --line: rgba(8,42,39,.18);
+    --dark-bg: #053A35;
+    --dark-text: #F0FFFA;
+    --dark-muted: #A9DAD0;
+    --dark-accent: #FFE45C;
+    --gate-bg: #00B89C;
+    --gate-text: #04211E;
+    --gate-muted: #0B3F37;
+    --gate-accent: #FFE45C;
+    --gate-btn-bg: #04211E;
+    --gate-btn-text: #F0FFFA;
+    --display: 'Syne', sans-serif;
+    --display-weight: 800;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --script: 'Pinyon Script', cursive;
+    --sans: 'Jost', system-ui, sans-serif;
+    --body-weight: 400;
+    --wrap: 1120px;
+    --pad: 24px;
+  }
+  [hidden]{display:none !important}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans,"Jost",system-ui,sans-serif);
+    font-weight:var(--body-weight,400);font-size:16px;line-height:1.75;
+    overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  body.locked{overflow:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button,input,select,textarea{font:inherit}
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+  /* ---------- Tipografía base ---------- */
+  .display{font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400)}
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;
+    font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted)
+  }
+  .kicker::before{content:"";width:26px;height:2px;background:var(--accent);flex:0 0 auto}
+  .section{padding:108px 0;position:relative}
+  .sec-head{max-width:680px;margin-bottom:48px}
+  .sec-head h2{
+    font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);
+    font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-.02em;margin:0 0 20px
+  }
+  .sec-head h2 em{font-family:var(--serif,Georgia,serif);font-style:italic;font-weight:400;color:var(--accent-ink)}
+  .sec-head .lead{
+    font-family:var(--serif,Georgia,serif);font-style:italic;font-size:clamp(20px,2.1vw,26px);
+    line-height:1.45;color:var(--muted);margin:0;max-width:34ch
+  }
+  .p,.message-text p{font-size:15.5px;line-height:1.85;color:var(--muted);margin:0 0 18px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--accent);color:var(--on-accent);border:1.5px solid var(--ink);
+    font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    padding:16px 28px;border-radius:999px;cursor:pointer;text-decoration:none;
+    transition:transform .18s ease,background .18s ease,color .18s ease;line-height:1.2
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn--ghost{background:transparent;color:var(--ink)}
+  .btn--ghost:hover{background:var(--ink);color:var(--bg)}
+  .btn--dark{background:var(--dark-accent);color:var(--dark-bg);border-color:var(--dark-accent)}
+  .btn--outline-light{background:transparent;color:var(--dark-text);border:1.5px solid var(--dark-muted)}
+  .btn--outline-light:hover{background:var(--dark-text);color:var(--dark-bg)}
+  .btn-outline{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:transparent;color:var(--accent-ink);border:1.5px solid var(--accent-ink);
+    padding:13px 24px;border-radius:999px;font-family:var(--sans);font-size:11.5px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none;line-height:1.2;
+    transition:background .18s ease,color .18s ease
+  }
+  .btn-outline:hover{background:var(--accent-ink);color:var(--bg)}
+
+  /* ---------- Portada / gate ---------- */
+  .gate{
+    position:fixed;inset:0;z-index:300;display:grid;place-items:center;
+    background:var(--gate-bg);color:var(--gate-text);text-align:center;padding:28px;
+    transition:opacity .7s ease,visibility .7s ease;overflow:hidden
+  }
+  .gate.hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .gate::before{content:"";position:absolute;inset:16px;border:1px solid var(--gate-accent);pointer-events:none;opacity:.65}
+  .gate::after{content:"";position:absolute;width:min(56vw,520px);aspect-ratio:1;border-radius:50%;right:-18%;bottom:-32%;background:var(--gate-accent);opacity:.12;pointer-events:none}
+  .gate-inner{position:relative;z-index:2;max-width:640px;width:100%;animation:gateIn .9s ease both}
+  @keyframes gateIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .gate-kicker{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gate-accent);margin:0 0 24px}
+  .monogram{
+    display:inline-grid;place-items:center;min-width:78px;height:78px;padding:0 20px;margin:0 auto 22px;
+    border:1px solid var(--gate-accent);border-radius:999px;
+    font-family:var(--display,Georgia,serif);font-size:26px;line-height:1;color:var(--gate-accent);white-space:nowrap
+  }
+  .gate-name{
+    font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);
+    font-size:clamp(52px,12vw,104px);line-height:.98;letter-spacing:-.02em;margin:0 0 16px;color:var(--gate-text);
+    overflow-wrap:anywhere
+  }
+  .gate-date{margin:0 0 30px;font-size:11.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--gate-muted)}
+  .btn-gate{background:var(--gate-btn-bg,var(--gate-accent));color:var(--gate-btn-text,var(--gate-bg));border-color:transparent}
+  .gate-hint{margin:16px 0 0;font-size:11.5px;color:var(--gate-muted);letter-spacing:.03em}
+  .gate-guest{margin:12px 0 0;font-family:var(--serif,Georgia,serif);font-style:italic;font-size:18px;color:var(--gate-accent)}
+
+  /* Boda: iniciales en caligrafía, portada sobria */
+  html[data-tipo="boda"] .gate .monogram{
+    min-width:0;height:auto;padding:0;border:0;background:transparent;
+    font-family:var(--script,"Pinyon Script",cursive);font-weight:400;
+    font-size:clamp(56px,11vw,92px);line-height:1;letter-spacing:0;color:var(--gate-accent)
+  }
+  html[data-tipo="boda"] .gate-name{font-size:clamp(46px,10vw,88px);letter-spacing:.02em}
+  html[data-tipo="boda"] .gate::before{inset:22px;border-width:1px}
+  html[data-tipo="boda"] .hero-name{letter-spacing:.01em}
+  html[data-tipo="boda"] .signature{font-family:var(--script,"Pinyon Script",cursive);font-size:34px}
+
+  /* XV: portada vibrante de color sólido */
+  html[data-tipo="xv"] .gate-name{font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);letter-spacing:-.03em}
+  html[data-tipo="xv"] .gate::after{display:none}
+  html[data-tipo="xv"] .gate::before{
+    inset:auto;left:50%;top:50%;width:min(74vw,560px);height:min(74vw,560px);aspect-ratio:1;
+    border-radius:50%;border:0;background:var(--gate-accent);opacity:.16;transform:translate(-50%,-50%)
+  }
+  html[data-tipo="xv"] .gate .monogram{border-width:2px;background:var(--gate-accent);color:var(--gate-bg);border-color:var(--gate-accent);font-family:var(--display,Georgia,serif);font-weight:800}
+
+  /* ---------- Barra de progreso, música y nav ---------- */
+  .progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:120;pointer-events:none;background:transparent}
+  .progress span{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent)}
+  .music-btn{
+    position:fixed;right:18px;bottom:18px;z-index:130;width:48px;height:48px;border-radius:50%;
+    border:1.5px solid var(--accent);background:var(--dark-bg);color:var(--dark-accent);cursor:pointer;
+    display:grid;place-items:center;opacity:0;transform:scale(.8);pointer-events:none;
+    transition:opacity .3s ease,transform .3s ease
+  }
+  body.opened .music-btn{opacity:1;transform:none;pointer-events:auto}
+  .eq{display:flex;align-items:flex-end;gap:3px;height:17px}
+  .eq i{display:block;width:3px;height:6px;border-radius:2px;background:currentColor;opacity:.55;transition:opacity .2s}
+  .music-on .eq i{opacity:1;animation:eq 1s ease-in-out infinite}
+  .music-on .eq i:nth-child(2){animation-delay:.18s}
+  .music-on .eq i:nth-child(3){animation-delay:.36s}
+  .music-on .eq i:nth-child(4){animation-delay:.1s}
+  @keyframes eq{0%,100%{height:5px}50%{height:17px}}
+  .music-btn.paused::after{content:"";position:absolute;width:24px;height:1.5px;background:currentColor;transform:rotate(-45deg)}
+  .music-btn.paused .eq i{animation:none;height:6px;opacity:.45}
+
+  .topnav{
+    position:fixed;left:0;right:0;top:0;z-index:110;display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:13px 26px;background:var(--bg);border-bottom:1px solid var(--line);color:var(--ink);
+    transform:translateY(-110%);transition:transform .4s cubic-bezier(.2,.8,.2,1)
+  }
+  .topnav.show{transform:none}
+  .nav-mono{font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);font-size:22px;color:var(--accent-ink);line-height:1;white-space:nowrap}
+  html[data-tipo="boda"] .topnav .nav-mono{font-family:var(--script,"Pinyon Script",cursive);font-size:27px}
+  .topnav nav{display:flex;gap:24px}
+  .topnav a{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+  .topnav a:hover{color:var(--ink)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:76px 0 108px;background:var(--bg);color:var(--ink)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,6vw,84px);align-items:center}
+  .hero-copy{min-width:0}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+  .pre-name{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:clamp(19px,2.2vw,25px);line-height:1.4;color:var(--muted);margin:0 0 12px;max-width:28ch}
+  .hero-name{
+    font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);
+    font-size:clamp(48px,6.6vw,90px);line-height:.96;letter-spacing:-.03em;margin:0 0 26px;overflow-wrap:normal;hyphens:none
+  }
+  .hero-name.long{font-size:clamp(34px,4.8vw,62px)}
+  .hero-rule{width:64px;height:4px;background:var(--accent);margin:0 0 24px}
+  .hero-date{font-family:var(--serif,Georgia,serif);font-size:clamp(21px,2.6vw,30px);line-height:1.3;letter-spacing:.01em;color:var(--ink);margin:0 0 8px}
+  .hero-place{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+  .hero-cue{display:inline-flex;align-items:center;gap:10px;margin-top:40px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--accent-ink)}
+  .hero-cue span{display:inline-block;animation:cue 1.8s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+  .hero-photo{position:relative;margin:0;padding:0 0 20px 20px}
+  .hero-photo::before{content:"";position:absolute;left:0;bottom:0;width:62%;height:68%;background:var(--accent-2);z-index:0}
+  .hero-photo img{position:relative;z-index:1;width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+  html[data-tipo="boda"] .hero-photo::before{background:var(--accent);opacity:.9}
+
+  /* ---------- Marquee ---------- */
+  .marquee{background:var(--accent);color:var(--on-accent);padding:14px 0;overflow:hidden;white-space:nowrap;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .marquee-track{display:inline-flex;align-items:center;gap:30px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;animation:marquee 36s linear infinite;padding-left:30px}
+  .marquee-track i{font-style:normal;opacity:.65}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- Historia ---------- */
+  .message-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,80px);align-items:center}
+  .message-grid.single{grid-template-columns:1fr;max-width:660px}
+  .message-text p{color:var(--muted)}
+  .message-text .dropcap::first-letter{float:left;font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);font-size:66px;line-height:.8;padding:8px 12px 0 0;color:var(--accent-ink)}
+  .message-text .signature{font-family:var(--script,"Pinyon Script",cursive);font-size:32px;line-height:1.2;color:var(--accent-ink);margin:14px 0 0}
+  .message-photo{position:relative;margin:0;padding:0 0 18px 18px}
+  .message-photo::before{content:"";position:absolute;left:0;bottom:0;width:62%;height:62%;background:var(--accent-2);z-index:0}
+  .message-photo img{position:relative;z-index:1;width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+  .message-photo figcaption{position:relative;z-index:2;display:inline-block;margin-top:-2px;background:var(--dark-bg);color:var(--dark-text);font-family:var(--serif,Georgia,serif);font-style:italic;font-size:17px;padding:9px 18px}
+
+  /* ---------- Timeline ---------- */
+  .timeline-section{padding-top:20px}
+  .timeline{position:relative;max-width:780px;margin:0 auto}
+  .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:var(--line)}
+  .tl-item{position:relative;width:50%;padding:0 38px 40px 0;text-align:right}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item:nth-child(even){margin-left:50%;padding:0 0 40px 38px;text-align:left}
+  .tl-item:last-child:nth-child(even){padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;right:-6px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+  .tl-item:nth-child(even)::before{left:-6px;right:auto}
+  .tl-date{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink)}
+  .tl-item h3{font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);font-size:26px;line-height:1.15;margin:6px 0 6px}
+  .tl-item p{font-size:14.5px;line-height:1.75;color:var(--muted);margin:0}
+
+  /* ---------- Countdown ---------- */
+  .countdown-section{text-align:center}
+  .countdown-section .sec-head{margin-left:auto;margin-right:auto;text-align:center}
+  .countdown-section .kicker{justify-content:center}
+  .countdown-section .sec-head .lead{margin-left:auto;margin-right:auto}
+  .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:620px;margin:0 auto}
+  .cd{min-width:0;background:var(--surface);border:1px solid var(--line);padding:24px 4px 18px}
+  .cd b{display:block;font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);font-size:clamp(32px,5vw,60px);line-height:1;color:var(--ink)}
+  .cd small{display:block;margin-top:10px;font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- Galería ---------- */
+  .gallery-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+  .gallery-head .sec-head{margin-bottom:0}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:280px;gap:22px;margin:0 0 36px}
+  .g-item{position:relative;overflow:hidden;cursor:zoom-in;background:var(--surface);border:1px solid var(--line);margin:0;display:flex;flex-direction:column}
+  .g-item.tall{grid-row:span 2}
+  .g-item.wide{grid-column:span 2}
+  .g-item img{width:100%;flex:1 1 auto;min-height:0;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .g-item:hover img{transform:scale(1.04)}
+  .g-item figcaption{flex:0 0 auto;padding:12px 16px;background:var(--surface);color:var(--ink);font-family:var(--serif,Georgia,serif);font-style:italic;font-size:17px;line-height:1.3;border-top:1px solid var(--line)}
+  .gallery-note{font-size:12.5px;color:var(--muted);margin:0;max-width:280px;line-height:1.7}
+
+  /* ---------- Música ---------- */
+  .music-band{background:var(--dark-bg);color:var(--dark-text);padding:96px 0}
+  .music-inner{display:grid;grid-template-columns:auto 1fr;gap:clamp(34px,5vw,64px);align-items:center}
+  .vinyl{width:152px;height:152px;border-radius:50%;position:relative;background:var(--dark-bg);border:1.5px solid var(--dark-muted);display:grid;place-items:center;flex:0 0 auto}
+  .vinyl::before{content:"";position:absolute;inset:16px;border-radius:50%;border:1px solid var(--dark-muted);opacity:.55}
+  .vinyl::after{content:"";width:52px;height:52px;border-radius:50%;background:var(--dark-accent);border:7px solid var(--dark-bg)}
+  .music-on .vinyl{animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .music-band .kicker{color:var(--dark-accent)}
+  .music-band .kicker::before{background:var(--dark-accent)}
+  .music-band h2{font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);font-size:clamp(34px,4.6vw,54px);line-height:1.04;margin:0 0 16px}
+  .music-band h2 em{font-family:var(--serif,Georgia,serif);font-style:italic;font-weight:400;color:var(--dark-accent)}
+  .music-band p{color:var(--dark-muted);max-width:50ch;margin:0 0 24px;font-size:15px}
+
+  /* ---------- Detalles ---------- */
+  .detail-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin:0 0 28px}
+  .detail-cards.single{grid-template-columns:1fr;max-width:580px}
+  .detail-card{background:var(--surface);border:1px solid var(--line);padding:38px 28px 32px;display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+  .dc-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:18px;margin-bottom:20px}
+  .detail-card h3{font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);font-size:29px;line-height:1.12;margin:0 0 10px}
+  .dc-time{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 14px}
+  .detail-card p{font-size:14.5px;line-height:1.8;color:var(--muted);margin:0 0 20px}
+  .detail-card p:last-child{margin-bottom:0}
+  .link-btn{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:3px}
+  .link-btn:hover{color:var(--accent-ink)}
+  .detail-extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin:0 0 48px}
+  .extra{border-top:1.5px solid var(--ink);padding:18px 4px 0}
+  .extra b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .extra span{font-family:var(--serif,Georgia,serif);font-size:20px;line-height:1.45;color:var(--ink)}
+  .schedule{display:grid;gap:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:26px 0;margin-bottom:10px}
+  .sch{padding:6px 16px;border-left:1px solid var(--line)}
+  .sch:first-child{border-left:0;padding-left:0}
+  .sch b{display:block;font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);font-size:28px;line-height:1.1;color:var(--accent-ink)}
+  .sch small{display:block;margin-top:5px;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .details-note{font-size:13.5px;line-height:1.8;color:var(--muted);max-width:60ch;margin:24px 0 0}
+
+  /* ---------- Álbum de la fiesta ---------- */
+  .album-band{background:var(--accent-2);color:var(--ink);padding:76px 0}
+  html[data-tipo="xv"] .album-band{background:var(--accent-2)}
+  .album-inner{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+  .album-inner h2{font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);font-size:clamp(32px,4.2vw,50px);line-height:1.04;margin:0 0 12px}
+  .album-inner p{margin:0;max-width:52ch;font-size:15px;line-height:1.75}
+  .album-inner .kicker{color:var(--ink);margin-bottom:14px}
+  .album-inner .kicker::before{background:var(--ink)}
+
+  /* ---------- RSVP ---------- */
+  .rsvp{background:var(--dark-bg);color:var(--dark-text)}
+  .rsvp-inner{max-width:620px;margin:0 auto;text-align:center}
+  .rsvp .kicker{color:var(--dark-accent);justify-content:center}
+  .rsvp .kicker::before{background:var(--dark-accent)}
+  .rsvp h2{font-family:var(--display,Georgia,serif);font-weight:var(--display-weight,400);font-size:clamp(38px,5.4vw,60px);line-height:1.02;margin:0 0 16px}
+  .rsvp h2 em{font-family:var(--serif,Georgia,serif);font-style:italic;font-weight:400;color:var(--dark-accent)}
+  .rsvp-sub{color:var(--dark-muted);font-size:15px;max-width:46ch;margin:0 auto 34px}
+  .rsvp form{text-align:left}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--dark-muted);margin-bottom:8px}
+  .field input,.field select,.field textarea{
+    width:100%;background:transparent;border:1.5px solid var(--dark-muted);
+    color:var(--dark-text);padding:13px 15px;border-radius:8px;font:inherit;font-size:15px;outline:none;
+    transition:border-color .18s ease
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--dark-accent)}
+  .field select option{color:#141210}
+  .field textarea{min-height:92px;resize:vertical}
+  .radio-group{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .radio-opt input{position:absolute;opacity:0;pointer-events:none}
+  .radio-opt span{display:block;text-align:center;padding:12px 10px;border:1.5px solid var(--dark-muted);border-radius:8px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--dark-text)}
+  .radio-opt input:checked+span{background:var(--dark-accent);border-color:var(--dark-accent);color:var(--dark-bg)}
+  .rsvp .btn{width:100%;background:var(--dark-accent);color:var(--dark-bg);border-color:var(--dark-accent);border-radius:10px;margin-top:4px}
+  .rsvp-alt{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+
+  /* ---------- Footer ---------- */
+  .site-footer{background:var(--bg);padding:76px 0 56px;text-align:center}
+  .site-footer .monogram{margin:0 auto 18px;border-color:var(--line);color:var(--accent-ink);min-width:64px;height:64px;font-size:22px}
+  html[data-tipo="boda"] .site-footer .monogram{font-family:var(--script,"Pinyon Script",cursive);font-size:38px;border:0;height:auto;min-width:0}
+  .site-footer p{margin:4px 0;font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .site-footer .love{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:23px;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:14px}
+
+  /* ---------- Lightbox / toast ---------- */
+  .lightbox{position:fixed;inset:0;z-index:400;background:var(--dark-bg);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+  .lightbox.open{opacity:.98;visibility:visible}
+  .lightbox img{max-width:min(94vw,900px);max-height:78vh;object-fit:contain;border:1px solid var(--line)}
+  .lightbox p{margin:16px 0 0;color:var(--dark-text);font-family:var(--serif,Georgia,serif);font-style:italic;font-size:20px;text-align:center}
+  .lb-btn{position:absolute;background:var(--dark-bg);border:1.5px solid var(--dark-muted);color:var(--dark-text);width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .lb-close{top:18px;right:18px}
+  .lb-prev{left:14px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:14px;top:50%;transform:translateY(-50%)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:450;background:var(--dark-bg);color:var(--dark-text);border:1px solid var(--dark-muted);padding:12px 22px;border-radius:999px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .hero{padding:52px 0 80px}
+    .hero-photo{max-width:460px;width:100%;margin:0 auto}
+    .message-grid{grid-template-columns:1fr;gap:40px}
+    .message-photo{max-width:460px;width:100%}
+    .music-inner{grid-template-columns:1fr;justify-items:start;gap:30px}
+    .gallery{grid-auto-rows:230px;gap:16px}
+    .detail-cards{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    :root{--pad:18px}
+    .section{padding:78px 0}
+    .topnav{padding:12px 14px;justify-content:center}
+    .nav-mono{display:none}
+    .topnav nav{gap:14px;justify-content:center;width:100%}
+    .topnav a{font-size:9.5px;letter-spacing:.1em;white-space:nowrap}
+    .timeline::before{left:7px}
+    .tl-item,.tl-item:nth-child(even){width:100%;margin-left:0;padding:0 0 30px 30px;text-align:left}
+    .tl-item::before,.tl-item:nth-child(even)::before{left:1px;right:auto;top:5px}
+    .detail-cards{grid-template-columns:1fr}
+    .detail-extra{grid-template-columns:1fr 1fr;gap:16px}
+    .music-band{padding:70px 0}
+    .gallery{grid-template-columns:1fr;grid-auto-rows:auto}
+    .g-item{height:360px}
+    .g-item.tall,.g-item.wide{grid-row:auto;grid-column:auto}
+    .g-item.wide{height:280px}
+    .countdown{gap:6px}
+    .cd{padding:15px 2px 12px}
+    .cd small{font-size:8.5px;letter-spacing:.05em}
+    .rsvp{padding:78px 0}
+    .gallery-head{align-items:flex-start}
+    .hero-photo{padding:0 0 16px 16px}
+    .music-btn{right:14px;bottom:14px}
+    .btn{padding:14px 22px;font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    .reveal{opacity:1;transform:none}
+  }
+
+  /* ============ MAQUETADOR / EDITOR (?editar=1) ============ */
+  .ed-fab{position:fixed;left:16px;bottom:16px;z-index:440;border:1.5px solid #141210;background:#141210;color:#fff;border-radius:999px;padding:11px 17px;font:600 12px/1 Jost,system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:4px 4px 0 #e25328}
+  .ed-panel{position:fixed;top:0;right:0;bottom:0;z-index:450;width:min(420px,96vw);background:#fffdf8;color:#141210;border-left:2px solid #141210;padding:22px 20px 32px;overflow-y:auto;transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);font-family:Jost,system-ui,sans-serif;font-size:14px;line-height:1.5;text-align:left}
+  .ed-panel.open{transform:none}
+  .ed-panel h2{font-family:Syne,Jost,sans-serif;font-weight:800;font-size:22px;line-height:1.05;margin:0 0 4px;letter-spacing:-.01em}
+  .ed-panel .ed-sub{font-size:12px;color:#6b6053;margin:0 0 18px}
+  .ed-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border:1.5px solid #141210;border-radius:50%;background:#fff;cursor:pointer;font-size:18px;line-height:1}
+  .ed-panel fieldset{border:0;border-top:1.5px solid #141210;margin:20px 0 0;padding:16px 0 0;display:grid;gap:10px}
+  .ed-panel legend{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9e3111;padding:0 8px 0 0}
+  .ed-panel label{display:grid;gap:4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4a4238}
+  .ed-panel input,.ed-panel select,.ed-panel textarea{width:100%;border:1.5px solid #141210;border-radius:6px;padding:9px 10px;background:#fbf8f2;color:#141210;font:400 14px/1.4 Jost,system-ui,sans-serif;text-transform:none;letter-spacing:0}
+  .ed-panel textarea{min-height:76px;resize:vertical}
+  .ed-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ed-actions{display:grid;gap:8px;margin-top:20px}
+  .ed-actions button{width:100%;border:1.5px solid #141210;border-radius:8px;padding:11px 12px;font:600 12px/1 Jost,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:#fff;color:#141210}
+  .ed-actions .ed-save{background:#141210;color:#fff}
+  .ed-actions .ed-reset{background:transparent;border-color:#9a8f80;color:#6b6053}
+  .ed-note{font-size:11px;color:#6b6053;line-height:1.5;margin:12px 0 0}
+  .ed-file{font-size:12px;padding:8px;border:1.5px dashed #9a8f80;border-radius:6px;background:#f4efe6}
+  @media (prefers-reduced-motion:reduce){.ed-panel{transition:none}}
+</style>
+</head>
+<body class="locked">
+
+<!-- ============ PORTADA / ABRIR INVITACIÓN ============ -->
+<div class="gate" id="gate">
+  <div class="gate-inner">
+    <p class="gate-kicker" id="gateFrase"></p>
+    <div class="monogram" id="gateMono"></div>
+    <h1 class="gate-name" id="gateName"></h1>
+    <p class="gate-date" id="gateDate"></p>
+    <button class="btn btn-gate" id="openInvite" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span id="openInviteLabel">Abrir invitación</span>
+    </button>
+    <p class="gate-hint" id="gateHint"></p>
+    <p class="gate-guest" id="gateGuest" hidden></p>
+  </div>
+</div>
+
+<audio id="bgMusic" loop preload="auto"></audio>
+<div class="progress"><span id="progressBar"></span></div>
+<button class="music-btn" id="musicBtn" type="button" aria-label="Reproducir o pausar música" title="Música">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<header class="topnav" id="topnav">
+  <span class="nav-mono" id="navMono"></span>
+  <nav aria-label="Navegación de la invitación">
+    <a href="#inicio">Inicio</a>
+    <a href="#historia" id="navHistoria">Historia</a>
+    <a href="#galeria" id="navGaleria">Galería</a>
+    <a href="#detalles" id="navDetalles">Detalles</a>
+    <a href="#confirmar" id="navConfirmar">Confirmar</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" id="heroEyebrow"></p>
+        <p class="pre-name reveal" id="heroBendicion"></p>
+        <h1 class="hero-name reveal" id="heroName"></h1>
+        <div class="hero-rule reveal" aria-hidden="true"></div>
+        <p class="hero-date reveal" id="heroDate"></p>
+        <p class="hero-place reveal" id="heroPlace"></p>
+        <a class="hero-cue reveal" href="#historia">Descubrir <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-photo reveal">
+        <img id="heroPhoto" src="fotos/hero.jpg" alt="Foto principal de la invitación">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- ============ HISTORIA ============ -->
+  <section class="section" id="historia">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker" id="historiaKicker"></p>
+        <h2 id="historiaTitulo"></h2>
+        <p class="lead" id="historiaLead"></p>
+      </div>
+      <div class="message-grid" id="messageGrid">
+        <div class="message-text reveal" id="historiaParrafos"></div>
+        <figure class="message-photo reveal" id="historiaFigure">
+          <img id="historiaFoto" src="fotos/hero.jpg" alt="">
+          <figcaption id="historiaCaption"></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section class="section timeline-section" id="timelineSection" hidden>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker" id="timelineKicker"></p>
+        <h2 id="timelineTitulo"></h2>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section class="section countdown-section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker" id="countdownKicker"></p>
+        <h2 id="countdownTitulo"></h2>
+      </div>
+      <div class="countdown reveal" id="countdown" aria-live="polite">
+        <div class="cd"><b id="cd-d">00</b><small>Días</small></div>
+        <div class="cd"><b id="cd-h">00</b><small>Horas</small></div>
+        <div class="cd"><b id="cd-m">00</b><small>Minutos</small></div>
+        <div class="cd"><b id="cd-s">00</b><small>Segundos</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALERÍA ============ -->
+  <section class="section gallery-section" id="galeria">
+    <div class="wrap">
+      <div class="gallery-head">
+        <div class="sec-head reveal">
+          <p class="kicker" id="galeriaKicker"></p>
+          <h2 id="galeriaTitulo"></h2>
+        </div>
+        <p class="gallery-note reveal" id="galeriaNota"></p>
+      </div>
+      <div class="gallery" id="galleryGrid"></div>
+      <button class="btn-outline" id="shareBtn" type="button">Compartir invitación</button>
+    </div>
+  </section>
+
+  <!-- ============ MÚSICA ============ -->
+  <section class="music-band" id="musicSection">
+    <div class="wrap music-inner">
+      <div class="vinyl" aria-hidden="true"></div>
+      <div>
+        <p class="kicker" id="musicKicker"></p>
+        <h2 id="musicTitulo"></h2>
+        <p id="musicTexto"></p>
+        <button class="btn btn--dark" id="musicSectionBtn" type="button">▶ Reproducir música</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DETALLES ============ -->
+  <section class="section details" id="detalles">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker" id="detallesKicker"></p>
+        <h2 id="detallesTitulo"></h2>
+      </div>
+      <div class="detail-cards" id="detailCards"></div>
+      <div class="detail-extra" id="detailExtras"></div>
+      <div class="schedule reveal" id="schedule" aria-label="Programa" hidden></div>
+      <p class="details-note reveal" id="detallesNota" hidden></p>
+    </div>
+  </section>
+
+  <!-- ============ ÁLBUM DE LA FIESTA ============ -->
+  <section class="album-band" id="albumSection" hidden>
+    <div class="wrap album-inner">
+      <div>
+        <p class="kicker">Álbum de la fiesta</p>
+        <h2 id="albumTitulo">Las fotos de la fiesta</h2>
+        <p id="albumTexto">Sube las fotos que tomes y descarga las de todos. Así nadie se queda sin su recuerdo.</p>
+      </div>
+      <a class="btn" id="albumLink" href="album.html" target="_blank" rel="noopener">Subir y ver fotos ↗</a>
+    </div>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section class="section rsvp" id="confirmar">
+    <div class="wrap rsvp-inner">
+      <p class="kicker reveal" id="rsvpKicker"></p>
+      <h2 class="reveal" id="rsvpTitulo"></h2>
+      <p class="rsvp-sub reveal" id="rsvpSub"></p>
+      <form id="rsvpForm" novalidate>
+        <div class="field">
+          <label for="rsvpName">Nombre completo</label>
+          <input id="rsvpName" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required>
+        </div>
+        <div class="field" id="rsvpPassesField">
+          <label for="rsvpPasses">Número de pases</label>
+          <select id="rsvpPasses" name="pases">
+            <option value="1">1 persona</option>
+            <option value="2" selected>2 personas</option>
+            <option value="3">3 personas</option>
+            <option value="4">4 personas</option>
+          </select>
+        </div>
+        <div class="radio-group" role="radiogroup" aria-label="Asistencia">
+          <label class="radio-opt"><input type="radio" name="asistencia" value="Sí, asistiré" checked><span>Sí, asistiré</span></label>
+          <label class="radio-opt"><input type="radio" name="asistencia" value="No podré asistir"><span>No podré asistir</span></label>
+        </div>
+        <div class="field">
+          <label for="rsvpMsg">Mensaje (opcional)</label>
+          <textarea id="rsvpMsg" name="mensaje" placeholder="Un saludo especial..."></textarea>
+        </div>
+        <button class="btn" type="submit">Enviar confirmación por WhatsApp</button>
+      </form>
+      <div class="rsvp-alt">
+        <button class="btn-outline btn--outline-light" id="calendarBtn" type="button">+ Agregar al calendario</button>
+        <button class="btn-outline btn--outline-light" id="shareBtn2" type="button">Compartir invitación</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="monogram" id="footerMono"></div>
+    <p id="footerLine1"></p>
+    <p id="footerLine2"></p>
+    <p class="love" id="footerFrase"></p>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galería de fotos">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Cerrar">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Anterior">‹</button>
+  <img id="lbImg" src="" alt="Foto de la galería">
+  <p id="lbCap"></p>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Siguiente">›</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const DATA_INICIAL = {
+  "tema": "xv-turquesa",
+  "tituloEvento": "XV de Camila",
+  "portada": {
+    "etiqueta": "Mis XV Años",
+    "frase": "Nos encantaría compartir contigo",
+    "bendicion": "Con la bendición de Dios y de mis padres",
+    "boton": "Abrir invitación",
+    "nota": "Sube el volumen · la música empieza al abrir",
+    "fechaTexto": "22 · Agosto · 2027",
+    "fechaHero": "Domingo · 22 de Agosto · 2027",
+    "lugar": "Pachuca, Hidalgo",
+    "monograma": "C"
+  },
+  "nav": {
+    "historia": "Historia",
+    "galeria": "Galería",
+    "detalles": "Detalles",
+    "confirmar": "Confirmar"
+  },
+  "historia": {
+    "kicker": "Con alegría te invito",
+    "titulo": "Hay días que se recuerdan",
+    "acento": "para siempre",
+    "lead": "Quince años, una promesa y las personas que han caminado conmigo hasta aquí.",
+    "parrafos": [
+      "Cumplir quince años es mirar atrás con gratitud y mirar adelante con ilusión. Por eso quiero celebrarlo con quienes han estado en cada paso.",
+      "La noche será una fiesta, pero sobre todo un agradecimiento. Te invito a ser parte de este recuerdo."
+    ],
+    "firma": "Camila",
+    "foto": "fotos/galeria-1.jpg",
+    "fotoCaption": "22 · VIII · 2027",
+    "fotoAlt": "Detalle floral de la sesión"
+  },
+  "countdown": {
+    "kicker": "La cuenta regresiva",
+    "titulo": "Falta poco para",
+    "acento": "celebrar"
+  },
+  "galeria": {
+    "kicker": "Sesión de fotos",
+    "titulo": "Nuestra",
+    "acento": "galería",
+    "nota": "Toca una imagen para verla completa. Arrastra o usa las flechas del teclado.",
+    "items": [
+      {
+        "src": "fotos/hero.jpg",
+        "alt": "Sesión de fotos",
+        "caption": "Sesión",
+        "cap": "Una sesión para recordar este momento",
+        "size": "tall"
+      },
+      {
+        "src": "fotos/galeria-1.jpg",
+        "alt": "Luz y color",
+        "caption": "Detalles",
+        "cap": "Los detalles que hacen única la celebración"
+      },
+      {
+        "src": "fotos/galeria-2.jpg",
+        "alt": "Brillos",
+        "caption": "Brillos",
+        "cap": "Un toque de luz para esta fecha"
+      },
+      {
+        "src": "fotos/galeria-3.jpg",
+        "alt": "Texturas",
+        "caption": "Texturas",
+        "cap": "Texturas y color de la celebración"
+      },
+      {
+        "src": "fotos/galeria-4.jpg",
+        "alt": "Festejo",
+        "caption": "Festejo",
+        "cap": "Así se siente festejar",
+        "size": "wide"
+      }
+    ]
+  },
+  "musica": {
+    "kicker": "Nuestra canción",
+    "titulo": "Baila conmigo",
+    "acento": "esta noche",
+    "texto": "Una melodía fresca para acompañar esta invitación. Puedes pausarla o volver a escucharla cuando quieras.",
+    "archivo": "musica.mp3",
+    "pista": "Pista instrumental"
+  },
+  "detalles": {
+    "kicker": "Detalles",
+    "titulo": "Cuándo y",
+    "acento": "dónde",
+    "tarjetas": [
+      {
+        "icono": "✟",
+        "titulo": "Misa de acción de gracias",
+        "hora": "Domingo 22 de agosto · 6:00 pm",
+        "lugar": "Parroquia de San Juan\nCentro, Pachuca, Hidalgo",
+        "mapa": "https://www.google.com/maps/search/?api=1&query=Parroquia+de+San+Juan+Pachuca"
+      },
+      {
+        "icono": "✦",
+        "titulo": "Recepción",
+        "hora": "Domingo 22 de agosto · 8:00 pm",
+        "lugar": "Jardín Las Bugambilias\nPachuca, Hidalgo",
+        "mapa": "https://www.google.com/maps/search/?api=1&query=Pachuca+Hidalgo"
+      }
+    ],
+    "extras": [
+      {
+        "etiqueta": "Código de vestimenta",
+        "valor": "Formal · tonos turquesa y amarillo"
+      },
+      {
+        "etiqueta": "Mesa de regalos",
+        "valor": "Lluvia de sobres"
+      },
+      {
+        "etiqueta": "Confirma antes del",
+        "valor": "8 de agosto de 2027"
+      }
+    ],
+    "programa": [
+      {
+        "hora": "6:00",
+        "titulo": "Misa"
+      },
+      {
+        "hora": "8:00",
+        "titulo": "Recepción"
+      },
+      {
+        "hora": "9:00",
+        "titulo": "Vals"
+      },
+      {
+        "hora": "10:00",
+        "titulo": "Baile"
+      }
+    ]
+  },
+  "rsvp": {
+    "kicker": "¿Nos acompañas?",
+    "titulo": "Confirma tu",
+    "acento": "asistencia",
+    "texto": "Tu presencia es nuestro mejor regalo. Por favor confirma antes del 8 de agosto de 2027.",
+    "pases": true,
+    "pasesDefault": "2",
+    "mensajePlaceholder": "Un saludo para Camila..."
+  },
+  "footer": {
+    "linea1": "Mis XV Años · Camila",
+    "linea2": "22 · Agosto · 2027",
+    "frase": "Los espero con todo mi cariño."
+  },
+  "marquee": [
+    "Mis XV Años",
+    "Camila",
+    "22 · Agosto · 2027",
+    "Pachuca, Hidalgo",
+    "Te espero"
+  ],
+  "tipo": "xv",
+  "nombre": "Camila",
+  "fechaEvento": "2027-08-22T18:00:00-06:00",
+  "fechaFin": "2027-08-23T01:00:00-06:00",
+  "lugar": "Jardín Las Bugambilias, Pachuca, Hidalgo",
+  "whatsapp": "525619219350",
+  "album": {
+    "titulo": "Las fotos de la fiesta",
+    "texto": "Sube las fotos que tomes y descarga las de todos. Así compartimos la fiesta completa.",
+    "boton": "Subir y ver fotos ↗",
+    "url": "album.html"
+  },
+  "slug": "xv-camila",
+  "descripcion": "Invitación digital · XV de Camila · Domingo · 22 de Agosto · 2027"
+};
+  const TEMAS = {"bosque-dorado":{"descripcion":"Verde bosque, papel marfil y dorado suave.","vars":{"--bg":"#F6F4EE","--surface":"#EBE7DA","--ink":"#15231C","--muted":"#4C5F54","--accent":"#1F4739","--accent-2":"#DCC9A2","--on-accent":"#F7F2E5","--accent-ink":"#1F4739","--line":"rgba(21,35,28,.18)","--dark-bg":"#112018","--dark-text":"#F6F1E6","--dark-muted":"#B9C4BB","--dark-accent":"#D9BE86","--gate-bg":"#112018","--gate-text":"#F6F1E6","--gate-muted":"#BEC8BE","--gate-accent":"#D9BE86","--gate-btn-bg":"#D9BE86","--gate-btn-text":"#112018","--display":"'Italiana', Georgia, serif","--display-weight":"400","--serif":"'Cormorant Garamond', Georgia, serif","--script":"'Pinyon Script', cursive","--sans":"'Jost', system-ui, sans-serif","--body-weight":"400"}},"boda-nocturna":{"descripcion":"Noche tinta, marfil y oro viejo. Iniciales en caligrafía.","vars":{"--bg":"#F5EFE5","--surface":"#EAE1D2","--ink":"#1A1612","--muted":"#5F5448","--accent":"#B4894A","--accent-2":"#E1CEAA","--on-accent":"#17120D","--accent-ink":"#7C5A24","--line":"rgba(26,22,18,.18)","--dark-bg":"#120F0D","--dark-text":"#F5EFE3","--dark-muted":"#C3B5A1","--dark-accent":"#D4AE69","--gate-bg":"#120F0D","--gate-text":"#F5EFE3","--gate-muted":"#C3B5A1","--gate-accent":"#D4AE69","--gate-btn-bg":"#D4AE69","--gate-btn-text":"#17120D","--display":"'Italiana', Georgia, serif","--display-weight":"400","--serif":"'Cormorant Garamond', Georgia, serif","--script":"'Pinyon Script', cursive","--sans":"'Jost', system-ui, sans-serif","--body-weight":"400"}},"boda-borgona":{"descripcion":"Borgoña profundo, rosa viejo y crema. Solemne y cálido.","vars":{"--bg":"#FBF2EC","--surface":"#F1E1D8","--ink":"#2A1317","--muted":"#6C4B4D","--accent":"#7B1E33","--accent-2":"#D9B7A8","--on-accent":"#FFF7F2","--accent-ink":"#7B1E33","--line":"rgba(42,19,23,.18)","--dark-bg":"#35101C","--dark-text":"#FBEDE5","--dark-muted":"#D9B6B4","--dark-accent":"#E3B883","--gate-bg":"#35101C","--gate-text":"#FBEDE5","--gate-muted":"#DDBDB9","--gate-accent":"#EAC59A","--gate-btn-bg":"#EAC59A","--gate-btn-text":"#35101C","--display":"'Italiana', Georgia, serif","--display-weight":"400","--serif":"'Cormorant Garamond', Georgia, serif","--script":"'Pinyon Script', cursive","--sans":"'Jost', system-ui, sans-serif","--body-weight":"400"}},"marfil-salvia":{"descripcion":"Marfil, salvia y arena. Serena, ideal para bautizo.","vars":{"--bg":"#FAF8F1","--surface":"#EFEBDD","--ink":"#243128","--muted":"#56655A","--accent":"#5F826C","--accent-2":"#D6C29E","--on-accent":"#FFFFFF","--accent-ink":"#3F6551","--line":"rgba(36,49,40,.18)","--dark-bg":"#23362C","--dark-text":"#F9F6EE","--dark-muted":"#C3D1C5","--dark-accent":"#E4D4B3","--gate-bg":"#23362C","--gate-text":"#F9F6EE","--gate-muted":"#C8D5C9","--gate-accent":"#E8D9BB","--gate-btn-bg":"#E8D9BB","--gate-btn-text":"#23362C","--display":"'Italiana', Georgia, serif","--display-weight":"400","--serif":"'Cormorant Garamond', Georgia, serif","--script":"'Pinyon Script', cursive","--sans":"'Jost', system-ui, sans-serif","--body-weight":"400"}},"azul-dorado":{"descripcion":"Azul marino y oro. Formal para graduaciones.","vars":{"--bg":"#F3F6FB","--surface":"#E4EBF4","--ink":"#0F1D2E","--muted":"#506178","--accent":"#1D3A63","--accent-2":"#D8BE85","--on-accent":"#F8F3E8","--accent-ink":"#1D3A63","--line":"rgba(15,29,46,.18)","--dark-bg":"#0D1F37","--dark-text":"#F5F1E8","--dark-muted":"#B9C7D9","--dark-accent":"#DBBA7A","--gate-bg":"#0D1F37","--gate-text":"#F5F1E8","--gate-muted":"#BDC9DA","--gate-accent":"#DFC088","--gate-btn-bg":"#DFC088","--gate-btn-text":"#0D1F37","--display":"'Italiana', Georgia, serif","--display-weight":"400","--serif":"'Cormorant Garamond', Georgia, serif","--script":"'Pinyon Script', cursive","--sans":"'Jost', system-ui, sans-serif","--body-weight":"400"}},"terracota":{"descripcion":"Terracota, arena y cobre. Cálido, bohemio y cercano.","vars":{"--bg":"#FBF3EA","--surface":"#F3E3D2","--ink":"#2A1A14","--muted":"#6E5548","--accent":"#BF5530","--accent-2":"#E7AD76","--on-accent":"#FFF8F1","--accent-ink":"#9E3E1C","--line":"rgba(42,26,20,.18)","--dark-bg":"#382017","--dark-text":"#FBF0E5","--dark-muted":"#D8C0AF","--dark-accent":"#F0B983","--gate-bg":"#382017","--gate-text":"#FBF0E5","--gate-muted":"#DEC9B9","--gate-accent":"#F2C18D","--gate-btn-bg":"#F2C18D","--gate-btn-text":"#382017","--display":"'Syne', sans-serif","--display-weight":"700","--serif":"'Cormorant Garamond', Georgia, serif","--script":"'Pinyon Script', cursive","--sans":"'Jost', system-ui, sans-serif","--body-weight":"400"}},"cumple-sol":{"descripcion":"Naranja coral, amarillo sol y crema. Alegre y luminoso.","vars":{"--bg":"#FFF8E7","--surface":"#FFEDC2","--ink":"#2B1C0D","--muted":"#6E5635","--accent":"#FF7A3D","--accent-2":"#FFD447","--on-accent":"#2B1C0D","--accent-ink":"#B9420F","--line":"rgba(43,28,13,.18)","--dark-bg":"#2B1B12","--dark-text":"#FFF7E8","--dark-muted":"#E2CAB0","--dark-accent":"#FFD447","--gate-bg":"#FF7A3D","--gate-text":"#2B1C0D","--gate-muted":"#5E2F14","--gate-accent":"#FFE27A","--gate-btn-bg":"#2B1C0D","--gate-btn-text":"#FFF8E7","--display":"'Syne', sans-serif","--display-weight":"800","--serif":"'Cormorant Garamond', Georgia, serif","--script":"'Pinyon Script', cursive","--sans":"'Jost', system-ui, sans-serif","--body-weight":"400"}},"xv-fucsia":{"descripcion":"Fucsia eléctrico, amarillo limón y ciruela. Atrevido y juvenil.","vars":{"--bg":"#FFF5F8","--surface":"#FFE1EC","--ink":"#2B0D23","--muted":"#70435D","--accent":"#F0217A","--accent-2":"#FFD43B","--on-accent":"#2B0D23","--accent-ink":"#C40A5A","--line":"rgba(43,13,35,.18)","--dark-bg":"#2A0E2E","--dark-text":"#FFF1F8","--dark-muted":"#DFBDD6","--dark-accent":"#FFD43B","--gate-bg":"#F0217A","--gate-text":"#2B0D23","--gate-muted":"#4E153A","--gate-accent":"#FFD43B","--gate-btn-bg":"#2B0D23","--gate-btn-text":"#FFF1F8","--display":"'Syne', sans-serif","--display-weight":"800","--serif":"'Cormorant Garamond', Georgia, serif","--script":"'Pinyon Script', cursive","--sans":"'Jost', system-ui, sans-serif","--body-weight":"400"}},"xv-turquesa":{"descripcion":"Turquesa menta, azul eléctrico y limón. Fresco y moderno.","vars":{"--bg":"#F0FFFB","--surface":"#D6F8EF","--ink":"#082A27","--muted":"#386860","--accent":"#00B89C","--accent-2":"#FFE45C","--on-accent":"#04211E","--accent-ink":"#007360","--line":"rgba(8,42,39,.18)","--dark-bg":"#053A35","--dark-text":"#F0FFFA","--dark-muted":"#A9DAD0","--dark-accent":"#FFE45C","--gate-bg":"#00B89C","--gate-text":"#04211E","--gate-muted":"#0B3F37","--gate-accent":"#FFE45C","--gate-btn-bg":"#04211E","--gate-btn-text":"#F0FFFA","--display":"'Syne', sans-serif","--display-weight":"800","--serif":"'Cormorant Garamond', Georgia, serif","--script":"'Pinyon Script', cursive","--sans":"'Jost', system-ui, sans-serif","--body-weight":"400"}},"xv-lavanda":{"descripcion":"Violeta eléctrico, rosa chicle y mantequilla. Soñador y vibrante.","vars":{"--bg":"#F9F4FF","--surface":"#ECE1FF","--ink":"#211238","--muted":"#5D4975","--accent":"#6236E8","--accent-2":"#FF7AC8","--on-accent":"#FFFFFF","--accent-ink":"#5229C2","--line":"rgba(33,18,56,.18)","--dark-bg":"#1E0F36","--dark-text":"#FBF4FF","--dark-muted":"#D0BEE9","--dark-accent":"#FFD166","--gate-bg":"#6236E8","--gate-text":"#FBF6FF","--gate-muted":"#E4D8FF","--gate-accent":"#FFD166","--gate-btn-bg":"#FFD166","--gate-btn-text":"#1E0F36","--display":"'Syne', sans-serif","--display-weight":"800","--serif":"'Cormorant Garamond', Georgia, serif","--script":"'Pinyon Script', cursive","--sans":"'Jost', system-ui, sans-serif","--body-weight":"400"}},"negro-dorado":{"descripcion":"Tinta, papel y oro. Clásico y nocturno.","vars":{"--bg":"#F5F2EC","--surface":"#E9E2D5","--ink":"#141210","--muted":"#5E554B","--accent":"#1C1916","--accent-2":"#D8BE87","--on-accent":"#F5F2EC","--accent-ink":"#1C1916","--line":"rgba(20,18,16,.2)","--dark-bg":"#12100E","--dark-text":"#F7F1E5","--dark-muted":"#C1B6A3","--dark-accent":"#D9BF88","--gate-bg":"#12100E","--gate-text":"#F7F1E5","--gate-muted":"#C4B9A6","--gate-accent":"#D9BF88","--gate-btn-bg":"#D9BF88","--gate-btn-text":"#12100E","--display":"'Italiana', Georgia, serif","--display-weight":"400","--serif":"'Cormorant Garamond', Georgia, serif","--script":"'Pinyon Script', cursive","--sans":"'Jost', system-ui, sans-serif","--body-weight":"400"}},"simposium-azul":{"descripcion":"Azul rey, papel frío y coral. Profesional y claro.","vars":{"--bg":"#F5F8FC","--surface":"#E5ECF6","--ink":"#0D1B2C","--muted":"#465A72","--accent":"#1F4FD8","--accent-2":"#FF8E6E","--on-accent":"#FFFFFF","--accent-ink":"#1840A8","--line":"rgba(13,27,44,.18)","--dark-bg":"#0B192B","--dark-text":"#F3F7FC","--dark-muted":"#B0BFD3","--dark-accent":"#FF9B7F","--gate-bg":"#0B192B","--gate-text":"#F3F7FC","--gate-muted":"#B4C3D6","--gate-accent":"#FF9B7F","--gate-btn-bg":"#FF6B4A","--gate-btn-text":"#14110F","--display":"'Syne', sans-serif","--display-weight":"700","--serif":"'Cormorant Garamond', Georgia, serif","--script":"'Pinyon Script', cursive","--sans":"'Jost', system-ui, sans-serif","--body-weight":"400"}},"infantil-dinosaurios":{"descripcion":"Verde selva, limón y crema. Aventurero y alegre.","vars":{"--bg":"#F7FBEF","--surface":"#E2F0D6","--ink":"#183322","--muted":"#49664F","--accent":"#237A4C","--accent-2":"#FFD447","--on-accent":"#FFFFFF","--accent-ink":"#1B6540","--line":"rgba(24,51,34,.18)","--dark-bg":"#0F3324","--dark-text":"#F6FBEF","--dark-muted":"#BBD6C4","--dark-accent":"#FFD447","--gate-bg":"#237A4C","--gate-text":"#FFFFFF","--gate-muted":"#D8F0E0","--gate-accent":"#FFD447","--gate-btn-bg":"#FFD447","--gate-btn-text":"#0F3324","--display":"'Fredoka', sans-serif","--display-weight":"700","--serif":"'Fredoka', sans-serif","--script":"'Pinyon Script', cursive","--sans":"'Nunito', sans-serif","--body-weight":"500"}},"infantil-unicornio":{"descripcion":"Rosa chicle, lila y destellos. Dulce y mágico.","vars":{"--bg":"#FFF5FB","--surface":"#FBE3F2","--ink":"#33203B","--muted":"#6F567B","--accent":"#C84C9B","--accent-2":"#FFD166","--on-accent":"#FFFFFF","--accent-ink":"#A03078","--line":"rgba(51,32,59,.18)","--dark-bg":"#2C1238","--dark-text":"#FFF5FB","--dark-muted":"#E0C4E8","--dark-accent":"#FFD166","--gate-bg":"#C84C9B","--gate-text":"#FFFFFF","--gate-muted":"#FBE0F2","--gate-accent":"#FFE27A","--gate-btn-bg":"#2C1238","--gate-btn-text":"#FFF5FB","--display":"'Fredoka', sans-serif","--display-weight":"700","--serif":"'Fredoka', sans-serif","--script":"'Pinyon Script', cursive","--sans":"'Nunito', sans-serif","--body-weight":"500"}}} || {};
+  const EVENTOS = {"xv":{"tema":"xv-fucsia","tituloEvento":"XV de {nombre}","portada":{"etiqueta":"Mis XV Años","frase":"Nos encantaría compartir contigo","bendicion":"Con la bendición de Dios y de mis padres","boton":"Abrir invitación","nota":"Sube el volumen · la música empieza al abrir"},"nav":{"historia":"Historia","galeria":"Galería","detalles":"Detalles","confirmar":"Confirmar"},"historia":{"kicker":"Con alegría te invito","titulo":"Hay días que se recuerdan","acento":"para siempre"},"countdown":{"kicker":"La cuenta regresiva","titulo":"Falta poco para","acento":"celebrar"},"galeria":{"kicker":"Momentos","titulo":"Nuestra","acento":"galería","nota":"Toca una imagen para verla completa. Arrastra o usa las flechas del teclado."},"musica":{"kicker":"Nuestra canción","titulo":"Baila conmigo","acento":"esta noche","texto":"Elegí una melodía suave para acompañar esta invitación. Puedes pausarla o volver a escucharla cuando quieras.","archivo":"musica.mp3","pista":"Pista instrumental"},"detalles":{"kicker":"Detalles","titulo":"Cuándo y","acento":"dónde"},"rsvp":{"kicker":"¿Nos acompañas?","titulo":"Confirma tu","acento":"asistencia","texto":"Tu presencia es nuestro mejor regalo. Por favor confirma antes de la fecha límite.","pases":true,"pasesDefault":"2","mensajePlaceholder":"Un saludo especial..."},"footer":{"linea1":"Mis XV Años","linea2":"","frase":"Los espero con todo mi cariño."},"marquee":["{etiqueta}","{nombre}","{fechaCorta}","{lugar}","Te espero"]},"boda":{"tema":"boda-nocturna","tituloEvento":"La boda de {nombre}","portada":{"etiqueta":"Nuestra Boda","frase":"Nos encantaría compartir este día contigo","bendicion":"Con la bendición de Dios y de nuestras familias","boton":"Abrir invitación","nota":"Sube el volumen · la música empieza al abrir"},"nav":{"historia":"Historia","galeria":"Galería","detalles":"Detalles","confirmar":"Confirmar"},"historia":{"kicker":"Nuestra historia","titulo":"Nos conocimos y","acento":"elegimos quedarnos","kickerTimeline":"Nuestro camino","tituloTimeline":"Pequeños momentos,","acentoTimeline":"un gran sí"},"countdown":{"kicker":"La cuenta regresiva","titulo":"Falta poco para","acento":"el gran día"},"galeria":{"kicker":"Sesión de compromiso","titulo":"Nuestra","acento":"galería","nota":"Toca una imagen para verla completa. Arrastra o usa las flechas del teclado."},"musica":{"kicker":"Nuestra canción","titulo":"La banda sonora de","acento":"nuestra historia","texto":"Elegimos una melodía especial para acompañar este momento. Puedes pausarla o volver a escucharla cuando quieras.","archivo":"musica.mp3","pista":"Pista instrumental"},"detalles":{"kicker":"El gran día","titulo":"Ceremonia y","acento":"recepción"},"rsvp":{"kicker":"¿Nos acompañas?","titulo":"Confirma tu","acento":"asistencia","texto":"Nos encantaría contar contigo. Por favor confirma antes de la fecha límite.","pases":true,"pasesDefault":"2","mensajePlaceholder":"Un mensaje para los novios..."},"footer":{"linea1":"","linea2":"","frase":"Los esperamos con todo nuestro cariño."},"marquee":["{etiqueta}","{nombre}","{fechaCorta}","{lugar}","Nos casamos"]},"bautizo":{"tema":"marfil-salvia","tituloEvento":"Bautizo de {nombre}","portada":{"etiqueta":"Nuestro Bautizo","frase":"Con mucha alegría te invitamos a celebrar","bendicion":"El bautizo de","boton":"Abrir invitación","nota":"Sube el volumen · música suave al abrir"},"nav":{"historia":"Mensaje","galeria":"Recuerdos","detalles":"Detalles","confirmar":"Confirmar"},"historia":{"kicker":"Nuestro bautizo","titulo":"Un día de fe y","acento":"amor"},"countdown":{"kicker":"La cuenta regresiva","titulo":"Falta poco para","acento":"este día bendito"},"galeria":{"kicker":"Recuerdos","titulo":"Nuestros","acento":"momentos","nota":"Toca una imagen para verla completa."},"musica":{"kicker":"Música para este día","titulo":"Un momento de","acento":"paz","texto":"Una melodía suave acompaña esta invitación. Puedes pausarla o volver a escucharla cuando quieras.","archivo":"musica.mp3","pista":"Pista instrumental"},"detalles":{"kicker":"Detalles","titulo":"Cuándo y","acento":"dónde"},"rsvp":{"kicker":"¿Nos acompañas?","titulo":"Confirma tu","acento":"asistencia","texto":"Tu presencia es un regalo para nuestra familia. Por favor confirma antes de la fecha límite.","pases":false,"pasesDefault":"1","mensajePlaceholder":"Un mensaje para la familia..."},"footer":{"linea1":"Nuestro Bautizo","linea2":"","frase":"Gracias por acompañarnos en este día tan especial."},"marquee":["{etiqueta}","{nombre}","{fechaCorta}","{lugar}","Te esperamos"]},"cumpleanos":{"tema":"cumple-sol","tituloEvento":"Cumpleaños de {nombre}","portada":{"etiqueta":"Mi Cumpleaños","frase":"Estás invitado a celebrar conmigo","bendicion":"Un año más de vida de","boton":"Abrir invitación","nota":"Sube el volumen · la música empieza al abrir"},"nav":{"historia":"Mensaje","galeria":"Fotos","detalles":"Detalles","confirmar":"Confirmar"},"historia":{"kicker":"Un año más","titulo":"Celebremos juntos","acento":"la vida"},"countdown":{"kicker":"La cuenta regresiva","titulo":"Falta poco para","acento":"la fiesta"},"galeria":{"kicker":"Momentos","titulo":"Mis","acento":"fotos","nota":"Toca una imagen para verla completa."},"musica":{"kicker":"Nuestra canción","titulo":"La música de","acento":"esta fiesta","texto":"Una melodía para acompañar la invitación. Puedes pausarla o volver a escucharla cuando quieras.","archivo":"musica.mp3","pista":"Pista instrumental"},"detalles":{"kicker":"Detalles","titulo":"Cuándo y","acento":"dónde"},"rsvp":{"kicker":"¿Nos acompañas?","titulo":"Confirma tu","acento":"asistencia","texto":"Tu presencia es el mejor regalo. Por favor confirma antes de la fecha límite.","pases":true,"pasesDefault":"2","mensajePlaceholder":"Un mensaje especial..."},"footer":{"linea1":"Mi Cumpleaños","linea2":"","frase":"¡Nos vemos en la fiesta!"},"marquee":["{etiqueta}","{nombre}","{fechaCorta}","{lugar}","¡A celebrar!"]},"graduacion":{"tema":"azul-dorado","tituloEvento":"Graduación de {nombre}","portada":{"etiqueta":"Mi Graduación","frase":"Con orgullo te invito a celebrar","bendicion":"La graduación de","boton":"Abrir invitación","nota":"Sube el volumen · la música empieza al abrir"},"nav":{"historia":"Logros","galeria":"Galería","detalles":"Detalles","confirmar":"Confirmar"},"historia":{"kicker":"Mis logros","titulo":"El esfuerzo de hoy,","acento":"el futuro de mañana","kickerTimeline":"El camino","tituloTimeline":"Cada paso","acentoTimeline":"valió la pena"},"countdown":{"kicker":"La cuenta regresiva","titulo":"Falta poco para","acento":"celebrar"},"galeria":{"kicker":"Galería","titulo":"Mis","acento":"momentos","nota":"Toca una imagen para verla completa."},"musica":{"kicker":"Nuestra canción","titulo":"Celebremos","acento":"este logro","texto":"Una melodía para acompañar este momento tan especial. Puedes pausarla o volver a escucharla cuando quieras.","archivo":"musica.mp3","pista":"Pista instrumental"},"detalles":{"kicker":"Detalles","titulo":"Ceremonia y","acento":"recepción"},"rsvp":{"kicker":"¿Nos acompañas?","titulo":"Confirma tu","acento":"asistencia","texto":"Tu presencia hará este logro aún más especial. Por favor confirma antes de la fecha límite.","pases":true,"pasesDefault":"2","mensajePlaceholder":"Una felicitación..."},"footer":{"linea1":"Mi Graduación","linea2":"","frase":"¡Gracias por acompañarme en este logro!"},"marquee":["{etiqueta}","{nombre}","{fechaCorta}","{lugar}","¡Felicidades!"]},"infantil":{"tema":"infantil-dinosaurios","tituloEvento":"Fiesta de {nombre}","portada":{"etiqueta":"¡Mi Fiesta!","frase":"¡Estás invitado a mi fiesta!","bendicion":"Ven a celebrar conmigo","boton":"Abrir invitación","nota":"Sube el volumen · ¡la música empieza al abrir!"},"nav":{"historia":"Mensaje","galeria":"Fotos","detalles":"Fiesta","confirmar":"Confirmar"},"historia":{"kicker":"¡A celebrar!","titulo":"Cumplo años y","acento":"quiero celebrarlo contigo"},"countdown":{"kicker":"La cuenta regresiva","titulo":"¡Ya casi es","acento":"la fiesta!"},"galeria":{"kicker":"Fotos","titulo":"Mis","acento":"momentos","nota":"Toca una imagen para verla completa."},"musica":{"kicker":"La música de la fiesta","titulo":"¡A bailar","acento":"todos!","texto":"Una melodía alegre para acompañar esta invitación. Puedes pausarla o volver a escucharla cuando quieras.","archivo":"musica.mp3","pista":"Pista instrumental"},"detalles":{"kicker":"La fiesta","titulo":"Cuándo y","acento":"dónde"},"rsvp":{"kicker":"¿Vienes a mi fiesta?","titulo":"Confirma tu","acento":"asistencia","texto":"¡Quiero celebrar contigo! Por favor confirma antes de la fecha límite.","pases":false,"pasesDefault":"1","mensajePlaceholder":"Un mensaje para el festejado..."},"footer":{"linea1":"¡Mi Fiesta!","linea2":"","frase":"¡Te espero para celebrar juntos!"},"marquee":["{etiqueta}","{nombre}","{fechaCorta}","{lugar}","¡A celebrar!"]},"reunion":{"tema":"terracota","tituloEvento":"Reunión de {nombre}","portada":{"etiqueta":"Nuestra Reunión","frase":"Nos encantaría volver a verte","bendicion":"Una reunión para recordar viejos tiempos","boton":"Abrir invitación","nota":"Sube el volumen · la música empieza al abrir"},"nav":{"historia":"Mensaje","galeria":"Recuerdos","detalles":"Detalles","confirmar":"Confirmar"},"historia":{"kicker":"Qué gusto coincidir","titulo":"Volver a juntarnos","acento":"es la excusa perfecta"},"countdown":{"kicker":"La cuenta regresiva","titulo":"Falta poco para","acento":"el reencuentro"},"galeria":{"kicker":"Recuerdos","titulo":"Momentos","acento":"compartidos","nota":"Toca una imagen para verla completa."},"musica":{"kicker":"Música para la reunión","titulo":"La banda sonora de","acento":"nuestra historia","texto":"Una melodía para acompañar la invitación. Puedes pausarla o volver a escucharla cuando quieras.","archivo":"musica.mp3","pista":"Pista instrumental"},"detalles":{"kicker":"Detalles","titulo":"Cuándo y","acento":"dónde"},"rsvp":{"kicker":"¿Nos acompañas?","titulo":"Confirma tu","acento":"asistencia","texto":"Tu presencia es lo que hace la reunión. Por favor confirma antes de la fecha límite.","pases":true,"pasesDefault":"1","mensajePlaceholder":"Un saludo para todos..."},"footer":{"linea1":"Nuestra Reunión","linea2":"","frase":"¡Qué gusto volver a vernos!"},"marquee":["{etiqueta}","{nombre}","{fechaCorta}","{lugar}","Nos vemos"]},"simposium":{"tema":"simposium-azul","tituloEvento":"{nombre}","portada":{"etiqueta":"Simposium","frase":"Registro abierto","bendicion":"Te invitamos al","boton":"Ver programa y registro","nota":"Conoce el programa y confirma tu lugar"},"nav":{"historia":"Bienvenida","galeria":"Ediciones","detalles":"Programa","confirmar":"Registro"},"historia":{"kicker":"Bienvenida","titulo":"Ideas que suman,","acento":"personas que hacen"},"countdown":{"kicker":"La cuenta regresiva","titulo":"Falta poco para","acento":"el simposium"},"galeria":{"kicker":"Ediciones anteriores","titulo":"Así se ha vivido","acento":"el simposium","nota":"Toca una imagen para verla completa."},"musica":{"kicker":"Música del evento","titulo":"Un ambiente para","acento":"aprender y conectar","texto":"Una melodía instrumental acompaña esta invitación. Puedes pausarla o volver a escucharla cuando quieras.","archivo":"musica.mp3","pista":"Pista instrumental"},"detalles":{"kicker":"Programa","titulo":"Agenda y","acento":"sede"},"rsvp":{"kicker":"Registro","titulo":"Confirma tu","acento":"asistencia","texto":"Reserva tu lugar y comparte tus datos para acreditarte el día del evento.","pases":false,"pasesDefault":"1","mensajePlaceholder":"Institución, empresa o área..."},"footer":{"linea1":"Simposium","linea2":"","frase":"Nos vemos en el simposium."},"marquee":["{etiqueta}","{nombre}","{fechaCorta}","{lugar}","Regístrate"]}} || {};
+
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const nl2br = v => esc(v).replace(/\n/g, "<br>");
+  const accent = (t, a) => esc(t || "") + (a ? ' <em>' + esc(a) + "</em>" : "");
+  const setText = (sel, v) => { const el = $(sel); if (el) el.textContent = v ?? ""; };
+  const setHTML = (sel, v) => { const el = $(sel); if (el) el.innerHTML = v ?? ""; };
+  const show = (sel, on) => { const el = $(sel); if (el) el.hidden = !on; };
+  const params = new URLSearchParams(location.search);
+  const EDIT = params.get("editar") === "1";
+  const ABIERTA = params.get("abierta") === "1";
+  const EDIT_KEY = "inv_maqueta_" + ((DATA_INICIAL && DATA_INICIAL.slug) || "demo");
+
+  function clonar(v) { return JSON.parse(JSON.stringify(v)); }
+  let DATA = clonar(DATA_INICIAL);
+
+  if (EDIT) {
+    try {
+      const guardado = localStorage.getItem(EDIT_KEY);
+      if (guardado) DATA = JSON.parse(guardado);
+    } catch (_) {}
+  }
+
+  // Aplica el tema activo sobre las variables CSS (permite cambiar de tema en el maquetador)
+  function aplicarTema(slug) {
+    const t = TEMAS && TEMAS[slug];
+    if (!t || !t.vars) return;
+    Object.entries(t.vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t.vars["--gate-bg"] || t.vars["--bg"] || "#FBF8F2");
+  }
+  aplicarTema(DATA.tema);
+  document.documentElement.dataset.tipo = DATA.tipo || "xv";
+
+  // ===================== RENDER DESDE DATOS =====================
+  let p = DATA.portada || {};
+  let h = DATA.historia || {};
+  const g = DATA.galeria || {};
+  const m = DATA.musica || {};
+  const d = DATA.detalles || {};
+  const r = DATA.rsvp || {};
+  const f = DATA.footer || {};
+  const c = DATA.countdown || {};
+  const n = DATA.nav || {};
+  const al = DATA.album || {};
+
+  document.title = DATA.tituloEvento || DATA.nombre || "Invitación";
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute("content", DATA.descripcion || DATA.tituloEvento || "");
+
+  // Portada
+  setText("#gateFrase", p.frase);
+  setText("#gateMono", p.monograma);
+  setText("#gateName", DATA.nombre);
+  setText("#gateDate", p.fechaTexto);
+  setText("#openInviteLabel", p.boton || "Abrir invitación");
+  setText("#gateHint", p.nota);
+  setText("#navMono", p.monograma);
+  setText("#heroEyebrow", p.etiqueta);
+  setText("#heroBendicion", p.bendicion);
+  const heroName = $("#heroName");
+  heroName.textContent = DATA.nombre || "";
+  if ((DATA.nombre || "").length > 14) heroName.classList.add("long");
+  setText("#heroDate", p.fechaHero);
+  setText("#heroPlace", p.lugar);
+  const heroPhoto = $("#heroPhoto");
+  if (heroPhoto) heroPhoto.src = (DATA.fotos && DATA.fotos.hero) || p.fotoHero || "fotos/hero.jpg";
+
+  // Navegación
+  setText("#navHistoria", n.historia || "Historia");
+  setText("#navGaleria", n.galeria || "Galería");
+  setText("#navDetalles", n.detalles || "Detalles");
+  setText("#navConfirmar", n.confirmar || "Confirmar");
+
+  // Marquee
+  const marqueeItems = (DATA.marquee && DATA.marquee.length ? DATA.marquee : [p.etiqueta, DATA.nombre, p.fechaTexto, p.lugar, "Te espero"]).filter(Boolean);
+  const marqueeHtml = marqueeItems.map(t => `<span>${esc(t)}</span><i>✦</i>`).join("");
+  setHTML("#marqueeTrack", marqueeHtml + marqueeHtml);
+
+  // Historia
+  setText("#historiaKicker", h.kicker);
+  setHTML("#historiaTitulo", accent(h.titulo, h.acento));
+  setText("#historiaLead", h.lead);
+  const parrafos = Array.isArray(h.parrafos) ? h.parrafos : (h.parrafos ? [h.parrafos] : []);
+  let parrafosHtml = parrafos.map((t, i) => `<p${i === 0 ? ' class="dropcap"' : ""}>${esc(t)}</p>`).join("");
+  if (h.firma) parrafosHtml += `<p class="signature">${esc(h.firma)}</p>`;
+  setHTML("#historiaParrafos", parrafosHtml);
+  if (h.foto) {
+    const img = $("#historiaFoto");
+    img.src = h.foto;
+    img.alt = h.fotoAlt || "";
+    setText("#historiaCaption", h.fotoCaption || "");
+  } else {
+    show("#historiaFigure", false);
+    $("#messageGrid").classList.add("single");
+  }
+
+  // Timeline
+  const tl = DATA.timeline || {};
+  if (Array.isArray(tl.items) && tl.items.length) {
+    show("#timelineSection", true);
+    setText("#timelineKicker", tl.kicker || h.kickerTimeline || "");
+    setHTML("#timelineTitulo", accent(tl.titulo || h.tituloTimeline || "", tl.acento || h.acentoTimeline || ""));
+    setHTML("#timeline", tl.items.map(it => `
+      <div class="tl-item reveal">
+        <div class="tl-date">${esc(it.fecha)}</div>
+        <h3>${esc(it.titulo)}</h3>
+        <p>${nl2br(it.texto)}</p>
+      </div>`).join(""));
+  }
+
+  // Countdown
+  setText("#countdownKicker", c.kicker || "La cuenta regresiva");
+  setHTML("#countdownTitulo", accent(c.titulo || "Falta poco para", c.acento || "celebrar"));
+
+  // Galería
+  setText("#galeriaKicker", g.kicker);
+  setHTML("#galeriaTitulo", accent(g.titulo, g.acento));
+  setText("#galeriaNota", g.nota);
+  const galItems = Array.isArray(g.items) ? g.items : [];
+  show("#galeria", galItems.length > 0);
+  const navGaleria = document.querySelector('.topnav a[href="#galeria"]');
+  if (navGaleria) navGaleria.hidden = galItems.length === 0;
+  setHTML("#galleryGrid", galItems.map(it => `
+    <figure class="g-item ${it.size === "tall" ? "tall" : it.size === "wide" ? "wide" : ""} reveal" data-src="${esc(it.src)}" data-cap="${esc(it.cap || it.caption || "")}">
+      <img src="${esc(it.src)}" alt="${esc(it.alt || it.caption || "")}" loading="lazy">
+      <figcaption>${esc(it.caption || "")}</figcaption>
+    </figure>`).join(""));
+
+  // Música
+  const musicEnabled = !m.desactivar && !!m.archivo;
+  const audio = $("#bgMusic");
+  if (musicEnabled) {
+    audio.src = m.archivo;
+    setText("#musicKicker", m.kicker);
+    setHTML("#musicTitulo", accent(m.titulo, m.acento));
+    setText("#musicTexto", m.texto);
+  } else {
+    show("#musicSection", false);
+    const mb = $("#musicBtn"); if (mb) mb.hidden = true;
+  }
+
+  // Detalles
+  setText("#detallesKicker", d.kicker);
+  setHTML("#detallesTitulo", accent(d.titulo, d.acento));
+  const tarjetas = Array.isArray(d.tarjetas) ? d.tarjetas : [];
+  setHTML("#detailCards", tarjetas.map(t => `
+    <article class="detail-card reveal">
+      <span class="dc-icon" aria-hidden="true">${esc(t.icono || "✦")}</span>
+      <h3>${esc(t.titulo || "")}</h3>
+      ${t.hora ? `<p class="dc-time">${esc(t.hora)}</p>` : ""}
+      <p>${nl2br(t.lugar || "")}</p>
+      ${t.mapa ? `<a class="link-btn" href="${esc(t.mapa)}" target="_blank" rel="noopener">${esc(t.mapaTexto || "Ver ubicación")}</a>` : ""}
+    </article>`).join(""));
+  if (tarjetas.length === 1) $("#detailCards").classList.add("single");
+  const extras = Array.isArray(d.extras) ? d.extras : [];
+  setHTML("#detailExtras", extras.map(e => `
+    <div class="extra reveal"><b>${esc(e.etiqueta || "")}</b><span>${nl2br(e.valor || "")}</span></div>`).join(""));
+  show("#detailExtras", extras.length > 0);
+  const programa = Array.isArray(d.programa) ? d.programa : [];
+  if (programa.length) {
+    show("#schedule", true);
+    const sch = $("#schedule");
+    sch.style.gridTemplateColumns = "repeat(auto-fit,minmax(150px,1fr))";
+    sch.innerHTML = programa.map(x => `<div class="sch"><b>${esc(x.hora || "")}</b><small>${esc(x.titulo || "")}</small></div>`).join("");
+  }
+  if (d.nota) { show("#detallesNota", true); setText("#detallesNota", d.nota); }
+
+  // Álbum de la fiesta
+  if (al.url) {
+    show("#albumSection", true);
+    setText("#albumTitulo", al.titulo || "Las fotos de la fiesta");
+    setText("#albumTexto", al.texto || "");
+    setText("#albumLink", al.boton || "Subir y ver fotos ↗");
+    const sep = al.url.includes("?") ? "&" : "?";
+    $("#albumLink").href = al.url + sep + "evento=" + encodeURIComponent(DATA.nombre || DATA.tituloEvento || "La fiesta");
+  }
+
+  // RSVP
+  setText("#rsvpKicker", r.kicker);
+  setHTML("#rsvpTitulo", accent(r.titulo, r.acento));
+  setText("#rsvpSub", r.texto);
+  const usesPasses = r.pases !== false;
+  if (!usesPasses) show("#rsvpPassesField", false);
+  if (usesPasses && r.pasesDefault) {
+    const sel = $("#rsvpPasses");
+    if (sel && ["1", "2", "3", "4"].includes(String(r.pasesDefault))) sel.value = String(r.pasesDefault);
+  }
+  if (r.mensajePlaceholder) $("#rsvpMsg").placeholder = r.mensajePlaceholder;
+
+  // Footer
+  setText("#footerMono", p.monograma);
+  setText("#footerLine1", f.linea1 || DATA.tituloEvento || "");
+  setText("#footerLine2", f.linea2 || p.fechaTexto || "");
+  setText("#footerFrase", f.frase || "");
+
+  // ===================== INVITADO POR URL =====================
+  const invitado = params.get("invitado");
+  if (invitado) {
+    const gg = $("#gateGuest");
+    gg.textContent = "Invitación para: " + invitado;
+    gg.hidden = false;
+    $("#rsvpName").value = invitado;
+  }
+  const pasesParam = params.get("pases");
+  if (usesPasses && pasesParam && /^[1-4]$/.test(pasesParam)) $("#rsvpPasses").value = pasesParam;
+
+  // ===================== MÚSICA =====================
+  const musicBtn = $("#musicBtn");
+  const musicSectionBtn = $("#musicSectionBtn");
+  const gate = $("#gate");
+
+  function syncMusicUI() {
+    const on = musicEnabled && !audio.paused && !audio.ended;
+    document.body.classList.toggle("music-on", on);
+    if (musicBtn) musicBtn.classList.toggle("paused", !on);
+    if (musicSectionBtn) musicSectionBtn.textContent = on ? "❚❚ Pausar música" : "▶ Reproducir música";
+  }
+  function playMusic() {
+    if (!musicEnabled) return;
+    const pr = audio.play();
+    if (pr && typeof pr.catch === "function") pr.catch(() => syncMusicUI());
+  }
+  function toggleMusic() {
+    if (!musicEnabled) return;
+    if (audio.paused) playMusic(); else audio.pause();
+  }
+  function abrirInvitacion() {
+    gate.classList.add("hidden");
+    document.body.classList.remove("locked");
+    document.body.classList.add("opened");
+    $$(".hero .reveal").forEach((el, i) => {
+      setTimeout(() => el.classList.add("visible"), 160 + i * 90);
+    });
+  }
+  $("#openInvite").addEventListener("click", () => { abrirInvitacion(); playMusic(); });
+  if (ABIERTA) {
+    gate.classList.add("hidden");
+    document.body.classList.remove("locked");
+    document.body.classList.add("opened");
+    $$(".hero .reveal").forEach(el => el.classList.add("visible"));
+  }
+  if (musicEnabled) {
+    audio.addEventListener("play", syncMusicUI);
+    audio.addEventListener("pause", syncMusicUI);
+    if (musicBtn) musicBtn.addEventListener("click", toggleMusic);
+    if (musicSectionBtn) musicSectionBtn.addEventListener("click", toggleMusic);
+    syncMusicUI();
+  }
+
+  // ===================== SCROLL =====================
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+  $$(".reveal").forEach(el => { if (!el.closest(".hero")) io.observe(el); });
+
+  const topnav = $("#topnav");
+  const bar = $("#progressBar");
+  function onScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (total > 0 ? Math.min(1, y / total) : 0) + ")";
+    topnav.classList.toggle("show", y > window.innerHeight * 0.6);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // ===================== COUNTDOWN =====================
+  const target = new Date(DATA.fechaEvento).getTime();
+  const pad = x => String(x).padStart(2, "0");
+  function tick() {
+    let diff = target - Date.now();
+    if (diff <= 0) {
+      ["cd-d", "cd-h", "cd-m", "cd-s"].forEach(id => { const el = $("#" + id); if (el) el.textContent = "00"; });
+      return;
+    }
+    const days = Math.floor(diff / 86400000); diff -= days * 86400000;
+    const hrs = Math.floor(diff / 3600000); diff -= hrs * 3600000;
+    const mins = Math.floor(diff / 60000); diff -= mins * 60000;
+    const secs = Math.floor(diff / 1000);
+    $("#cd-d").textContent = days;
+    $("#cd-h").textContent = pad(hrs);
+    $("#cd-m").textContent = pad(mins);
+    $("#cd-s").textContent = pad(secs);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ===================== GALERÍA / LIGHTBOX =====================
+  const items = $$(".g-item");
+  const lb = $("#lightbox");
+  const lbImg = $("#lbImg");
+  const lbCap = $("#lbCap");
+  let lbIndex = 0;
+  function openLb(i) {
+    if (!items.length) return;
+    lbIndex = (i + items.length) % items.length;
+    const el = items[lbIndex];
+    lbImg.src = el.dataset.src;
+    lbCap.textContent = el.dataset.cap || "";
+    lb.classList.add("open");
+  }
+  function closeLb() { lb.classList.remove("open"); }
+  items.forEach((el, i) => el.addEventListener("click", () => openLb(i)));
+  $("#lbClose").addEventListener("click", closeLb);
+  $("#lbPrev").addEventListener("click", e => { e.stopPropagation(); openLb(lbIndex - 1); });
+  $("#lbNext").addEventListener("click", e => { e.stopPropagation(); openLb(lbIndex + 1); });
+  lb.addEventListener("click", e => { if (e.target === lb && e.target !== lbImg) closeLb(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") openLb(lbIndex - 1);
+    if (e.key === "ArrowRight") openLb(lbIndex + 1);
+  });
+
+  // ===================== TOAST / COMPARTIR =====================
+  let toastTimer;
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+  }
+  async function shareInvite() {
+    const data = {
+      title: DATA.tituloEvento,
+      text: "Te invito: " + DATA.tituloEvento + " · " + (p.fechaHero || p.fechaTexto || ""),
+      url: DATA.link || location.href
+    };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(data.url); toast("Enlace copiado. ¡Compártelo!"); }
+    } catch (err) {
+      if (err && err.name !== "AbortError") toast("No se pudo compartir. Copia el enlace de la barra.");
+    }
+  }
+  $("#shareBtn").addEventListener("click", shareInvite);
+  $("#shareBtn2").addEventListener("click", shareInvite);
+
+  // ===================== RSVP WHATSAPP =====================
+  $("#rsvpForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const nombre = $("#rsvpName").value.trim();
+    if (!nombre) { toast("Escribe tu nombre para confirmar."); $("#rsvpName").focus(); return; }
+    const asistencia = (document.querySelector('input[name="asistencia"]:checked') || {}).value || "Sí, asistiré";
+    const mensaje = $("#rsvpMsg").value.trim();
+    let texto = "Hola, soy " + nombre + ".\n";
+    texto += "Confirmo mi respuesta para " + DATA.tituloEvento + ": " + asistencia + ".\n";
+    if (asistencia === "Sí, asistiré" && usesPasses) texto += "Pases: " + $("#rsvpPasses").value + ".\n";
+    if (mensaje) texto += "Mensaje: " + mensaje + "\n";
+    texto += "¡Gracias!";
+    window.open("https://wa.me/" + DATA.whatsapp + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+  });
+
+  // ===================== CALENDARIO (.ics) =====================
+  function icsDate(date) { return new Date(date).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z"); }
+  $("#calendarBtn").addEventListener("click", () => {
+    const lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Invitacion Digital//ES", "BEGIN:VEVENT",
+      "UID:" + (DATA.slug || "invitacion") + "-" + Date.now() + "@invitacion",
+      "DTSTAMP:" + icsDate(new Date()), "DTSTART:" + icsDate(DATA.fechaEvento),
+      "DTEND:" + icsDate(DATA.fechaFin || DATA.fechaEvento),
+      "SUMMARY:" + (DATA.tituloEvento || ""), "LOCATION:" + (DATA.lugar || ""),
+      "DESCRIPTION:" + (p.fechaHero || "") + " · " + (DATA.tituloEvento || ""),
+      "END:VEVENT", "END:VCALENDAR"
+    ];
+    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (DATA.slug || "invitacion") + ".ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    toast("Descargando evento para tu calendario...");
+  });
+
+  // ===================== MAQUETADOR / EDITOR (?editar=1) =====================
+  if (EDIT) inicializarEditor();
+
+  function inicializarEditor() {
+    const fab = document.createElement("button");
+    fab.className = "ed-fab"; fab.type = "button"; fab.textContent = "✎ Editar invitación";
+    const panel = document.createElement("aside");
+    panel.className = "ed-panel"; panel.id = "edPanel"; panel.setAttribute("aria-label", "Editor de la invitación");
+    panel.innerHTML = `
+      <button class="ed-close" type="button" aria-label="Cerrar editor">×</button>
+      <h2>Maquetador</h2>
+      <p class="ed-sub">Cambia textos, tema, tipo de evento y fotos. Se guarda en este dispositivo y puedes descargar tu HTML listo.</p>
+      <fieldset><legend>Evento y tema</legend>
+        <label>Tipo de evento<select id="edTipo"></select></label>
+        <label>Tema visual<select id="edTema"></select></label>
+        <button class="btn-outline" type="button" id="edAplicarTipo" style="padding:9px 14px;font-size:10.5px">Aplicar textos del tipo de evento</button>
+      </fieldset>
+      <fieldset><legend>Datos generales</legend>
+        <label>Nombre del festejado / evento<input id="edNombre" type="text"></label>
+        <label>Fecha y hora<input id="edFecha" type="datetime-local"></label>
+        <label>Lugar<input id="edLugar" type="text"></label>
+        <label>WhatsApp (solo dígitos)<input id="edWhats" type="text" inputmode="numeric"></label>
+      </fieldset>
+      <fieldset><legend>Portada</legend>
+        <label>Etiqueta<input id="edEtiqueta" type="text"></label>
+        <label>Frase de arriba<input id="edFrase" type="text"></label>
+        <label>Bendición / introducción<input id="edBendicion" type="text"></label>
+        <div class="ed-row">
+          <label>Fecha corta<input id="edFechaTexto" type="text"></label>
+          <label>Fecha hero<input id="edFechaHero" type="text"></label>
+        </div>
+        <div class="ed-row">
+          <label>Lugar corto<input id="edLugarCorto" type="text"></label>
+          <label>Monograma / iniciales<input id="edMono" type="text"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Historia</legend>
+        <label>Entradilla<input id="edHistLead" type="text"></label>
+        <label>Párrafos (separa con línea en blanco)<textarea id="edHistParrafos"></textarea></label>
+        <label>Firma<input id="edHistFirma" type="text"></label>
+      </fieldset>
+      <fieldset><legend>Fotos</legend>
+        <label>Foto principal (portada de la sección)<input class="ed-file" id="edFotoHero" type="file" accept="image/*"></label>
+        <label>Reemplazar galería (varias fotos)<input class="ed-file" id="edFotoGaleria" type="file" accept="image/*" multiple></label>
+      </fieldset>
+      <fieldset><legend>Álbum de la fiesta</legend>
+        <label>Enlace del álbum (opcional)<input id="edAlbumUrl" type="text" placeholder="album.html"></label>
+      </fieldset>
+      <div class="ed-actions">
+        <button class="ed-save" type="button" id="edGuardar">Guardar y aplicar</button>
+        <button type="button" id="edDescargarHTML">Descargar invitación HTML</button>
+        <button type="button" id="edDescargarJSON">Descargar datos.json</button>
+        <button class="ed-reset" type="button" id="edReset">Restablecer original</button>
+      </div>
+      <p class="ed-note">Sin editor, la invitación se ve normal. El modo edición solo se activa con <code>?editar=1</code>.</p>`;
+    document.body.appendChild(fab);
+    document.body.appendChild(panel);
+    fab.addEventListener("click", () => panel.classList.toggle("open"));
+
+    const tipoSel = $("#edTipo"), temaSel = $("#edTema");
+    if (tipoSel) {
+      Object.keys(EVENTOS).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = k; tipoSel.appendChild(o); });
+      if (!EVENTOS[DATA.tipo]) { const o = document.createElement("option"); o.value = DATA.tipo; o.textContent = DATA.tipo; tipoSel.appendChild(o); }
+      tipoSel.value = DATA.tipo || "xv";
+    }
+    if (temaSel) {
+      Object.keys(TEMAS).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = k + (TEMAS[k].descripcion ? " · " + TEMAS[k].descripcion : ""); temaSel.appendChild(o); });
+      if (!TEMAS[DATA.tema]) { const o = document.createElement("option"); o.value = DATA.tema; o.textContent = DATA.tema; temaSel.appendChild(o); }
+      temaSel.value = DATA.tema || "";
+    }
+    const llenar = () => {
+      $("#edNombre").value = DATA.nombre || "";
+      const fe = (DATA.fechaEvento || "").slice(0, 16);
+      $("#edFecha").value = fe;
+      $("#edLugar").value = DATA.lugar || "";
+      $("#edWhats").value = DATA.whatsapp || "";
+      $("#edEtiqueta").value = p.etiqueta || "";
+      $("#edFrase").value = p.frase || "";
+      $("#edBendicion").value = p.bendicion || "";
+      $("#edFechaTexto").value = p.fechaTexto || "";
+      $("#edFechaHero").value = p.fechaHero || "";
+      $("#edLugarCorto").value = p.lugar || "";
+      $("#edMono").value = p.monograma || "";
+      $("#edHistLead").value = h.lead || "";
+      $("#edHistParrafos").value = (Array.isArray(h.parrafos) ? h.parrafos : (h.parrafos ? [h.parrafos] : [])).join("\n\n");
+      $("#edHistFirma").value = h.firma || "";
+      $("#edAlbumUrl").value = (DATA.album && DATA.album.url) || "";
+    };
+    llenar();
+    temaSel.addEventListener("change", () => { aplicarTema(temaSel.value); });
+    $("#edAplicarTipo").addEventListener("click", () => {
+      const key = tipoSel.value; const pre = EVENTOS[key];
+      if (!pre) return;
+      DATA.tipo = key;
+      DATA.tema = pre.tema || DATA.tema;
+      if (temaSel) temaSel.value = DATA.tema;
+      aplicarTema(DATA.tema);
+      document.documentElement.dataset.tipo = key;
+      // textos base del preset; conserva datos generales del cliente
+      ["portada", "nav", "historia", "countdown", "galeria", "musica", "detalles", "rsvp", "footer", "marquee"].forEach(k => { if (pre[k]) DATA[k] = clonar(pre[k]); });
+      if (pre.tituloEvento) DATA.tituloEvento = pre.tituloEvento.replace("{nombre}", DATA.nombre || "");
+      p = DATA.portada; h = DATA.historia;
+      llenar();
+      toast("Textos del tipo aplicados. Presiona Guardar y aplicar.");
+    });
+    function recolectar() {
+      DATA.nombre = $("#edNombre").value.trim();
+      DATA.fechaEvento = $("#edFecha").value ? $("#edFecha").value + ":00-06:00" : DATA.fechaEvento;
+      DATA.lugar = $("#edLugar").value.trim();
+      DATA.whatsapp = $("#edWhats").value.replace(/\D/g, "");
+      DATA.tipo = tipoSel ? tipoSel.value : DATA.tipo;
+      DATA.tema = temaSel ? temaSel.value : DATA.tema;
+      DATA.portada = Object.assign({}, DATA.portada, {
+        etiqueta: $("#edEtiqueta").value.trim(), frase: $("#edFrase").value.trim(), bendicion: $("#edBendicion").value.trim(),
+        fechaTexto: $("#edFechaTexto").value.trim(), fechaHero: $("#edFechaHero").value.trim(),
+        lugar: $("#edLugarCorto").value.trim(), monograma: $("#edMono").value.trim()
+      });
+      DATA.historia = Object.assign({}, DATA.historia, {
+        lead: $("#edHistLead").value.trim(),
+        parrafos: $("#edHistParrafos").value.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean),
+        firma: $("#edHistFirma").value.trim()
+      });
+      DATA.album = Object.assign({}, DATA.album || {}, { url: $("#edAlbumUrl").value.trim() });
+    }
+    function comprimirImagen(file, maxW, quality) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxW / img.width);
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          resolve(c.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("No se pudo leer la imagen")); };
+        img.src = url;
+      });
+    }
+    $("#edFotoHero").addEventListener("change", async e => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      try {
+        const dataURL = await comprimirImagen(file, 1600, .82);
+        DATA.fotos = Object.assign({}, DATA.fotos, { hero: dataURL });
+        $("#heroPhoto").src = dataURL;
+        toast("Foto principal actualizada. Guarda para conservarla.");
+      } catch (err) { toast(String(err.message || err)); }
+    });
+    $("#edFotoGaleria").addEventListener("change", async e => {
+      const files = Array.from(e.target.files || []); if (!files.length) return;
+      try {
+        const urls = [];
+        for (const file of files) urls.push(await comprimirImagen(file, 1400, .8));
+        DATA.galeria = Object.assign({}, DATA.galeria, { items: urls.map((src, i) => ({ src, alt: "Foto de la galería", caption: "Recuerdo " + (i + 1), cap: "" })) });
+        setHTML("#galleryGrid", DATA.galeria.items.map(it => `<figure class="g-item reveal" data-src="${it.src}" data-cap="${it.cap || it.caption || ""}"><img src="${it.src}" alt="${esc(it.alt)}"><figcaption>${esc(it.caption)}</figcaption></figure>`).join(""));
+        toast("Galería actualizada. Guarda para conservarla.");
+      } catch (err) { toast(String(err.message || err)); }
+    });
+    function guardar() {
+      recolectar();
+      try {
+        localStorage.setItem(EDIT_KEY, JSON.stringify(DATA));
+        location.href = location.pathname + "?abierta=1&editar=1";
+      } catch (err) {
+        toast("No se pudo guardar en este dispositivo (fotos muy pesadas). Descarga el HTML.");
+      }
+    }
+    $("#edGuardar").addEventListener("click", guardar);
+    $("#edDescargarJSON").addEventListener("click", () => {
+      recolectar();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" }));
+      a.download = (DATA.slug || "invitacion") + ".json"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    $("#edDescargarHTML").addEventListener("click", () => {
+      recolectar();
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll(".ed-fab,.ed-panel").forEach(n => n.remove());
+      const body = clone.querySelector("body");
+      if (body) body.className = "locked";
+      const g = clone.querySelector("#gate"); if (g) g.classList.remove("hidden");
+      const sc = clone.querySelector("script:not([src])");
+      if (sc) {
+        const json = JSON.stringify(DATA).replace(/</g, "\\u003c");
+        sc.textContent = sc.textContent.replace(/const DATA_INICIAL = [\s\S]*?;\n/, "const DATA_INICIAL = " + json + ";\n");
+      }
+      const html = "<!doctype html>\n" + clone.outerHTML;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+      a.download = (DATA.slug || "invitacion") + ".html"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      toast("HTML descargado con tus cambios.");
+    });
+    $("#edReset").addEventListener("click", () => {
+      try { localStorage.removeItem(EDIT_KEY); } catch (_) {}
+      location.href = location.pathname + "?abierta=1&editar=1";
+    });
+    fab.hidden = false;
+  }
+</script>
+</body>
+</html>

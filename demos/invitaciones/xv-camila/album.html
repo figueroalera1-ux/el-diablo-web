@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF8F2">
+<title>Álbum de la fiesta · El Diablo de Riosucio</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141210; --paper:#FBF8F2; --card:#FFFDF8; --sunk:#F1EADF;
+    --accent:#E25328; --accent-dark:#B23A15; --accent-soft:#FBE3D8; --teal:#1C6B5A; --line:rgba(20,18,16,.16);
+    --font:'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  button,input{font:inherit}
+  ::selection{background:var(--accent);color:var(--ink)}
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+
+  /* header */
+  .top{background:var(--ink);color:var(--paper);padding:10px 0}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .top-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--paper);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .top-brand i{width:10px;height:10px;background:var(--accent);display:inline-block;border-radius:2px}
+  .top-back{color:var(--paper);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.85}
+  .top-back:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+  .top-back[hidden]{display:none}
+
+  /* hero */
+  .head{padding:46px 0 28px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-dark);margin:0 0 12px}
+  .eyebrow::before{content:"";width:24px;height:3px;background:var(--accent)}
+  h1{font-size:clamp(38px,7vw,72px);line-height:.94;letter-spacing:-.03em;font-weight:800;margin:0 0 14px;max-width:18ch}
+  .sub{font-size:clamp(15px,1.8vw,18px);line-height:1.55;color:#4A4238;margin:0;max-width:54ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+  .pill{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--card)}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
+  .pill.local i{background:var(--accent)}
+
+  /* upload panel */
+  .upload{background:var(--card);border:2px solid var(--ink);border-radius:18px 14px 20px 12px;box-shadow:8px 8px 0 var(--ink);padding:22px;margin:10px 0 34px}
+  .upload-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+  .field{display:flex;flex-direction:column;gap:6px;flex:1 1 190px;min-width:0}
+  .field label{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4A4238}
+  .field input{width:100%;border:2px solid var(--ink);border-radius:10px;background:var(--paper);padding:10px 12px;font-size:15px;color:var(--ink)}
+  .field input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--ink);border-radius:12px;padding:11px 20px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1;cursor:pointer;background:var(--accent);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease;text-decoration:none;white-space:nowrap}
+  .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn--ghost{background:var(--card)}
+  .btn--sm{padding:8px 13px;font-size:11px;box-shadow:3px 3px 0 var(--ink)}
+  .drop{margin-top:16px;border:2px dashed var(--line);border-radius:14px;padding:18px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--paper);transition:border-color .15s ease,background .15s ease}
+  .drop.is-over{border-color:var(--accent);background:var(--accent-soft)}
+  .drop p{margin:0;font-size:14px;color:#4A4238;max-width:46ch}
+  .drop p b{color:var(--ink)}
+  .file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .hint{font-size:12.5px;color:#6E655B;margin:12px 0 0;line-height:1.55}
+  .hint b{color:var(--ink)}
+  .progress-line{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;font-weight:600;color:var(--accent-dark)}
+  .progress-line[hidden]{display:none}
+  .spinner{width:16px;height:16px;border:2.5px solid var(--accent-soft);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* gallery */
+  .gal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .gal-head h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+  .gal-head .count{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6E655B}
+  .gal{columns:4 230px;column-gap:14px;margin:0 0 40px}
+  .ph{break-inside:avoid;margin:0 0 14px;background:var(--card);border:2px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);position:relative;display:inline-block;width:100%}
+  .ph img{width:100%;height:auto;background:var(--sunk);display:block}
+  .ph figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;font-size:12px;border-top:1.5px solid var(--line)}
+  .ph figcaption b{font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ph-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .ph-actions a,.ph-actions button{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-dark);text-decoration:none;background:transparent;border:0;padding:0;cursor:pointer;white-space:nowrap}
+  .ph-actions a:hover,.ph-actions button:hover{text-decoration:underline;text-underline-offset:3px}
+  .empty{border:2px dashed var(--line);border-radius:16px;padding:44px 22px;text-align:center;background:var(--card);margin-bottom:36px}
+  .empty[hidden]{display:none}
+  .empty b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+  .empty span{font-size:14px;color:#6E655B}
+  .note-local{background:var(--sunk);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;font-size:12.5px;line-height:1.6;color:#4A4238;margin:0 0 22px}
+  .note-local[hidden]{display:none}
+  .note-local b{color:var(--ink)}
+  footer{padding:26px 0 46px;border-top:2px solid var(--line);font-size:12px;color:#6E655B;line-height:1.6}
+  footer b{color:var(--ink)}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);border-radius:999px;padding:11px 18px;font-size:13px;font-weight:600;z-index:100;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:700px){
+    .head{padding:32px 0 20px}
+    .upload{padding:16px;box-shadow:5px 5px 0 var(--ink)}
+    .upload-row .btn{flex:1 1 100%}
+    .gal{columns:2 150px;column-gap:10px}
+    .ph{margin-bottom:10px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="top-brand" href="index.html"><i aria-hidden="true"></i> El Diablo de Riosucio · Álbum de la fiesta</a>
+    <a class="top-back" id="backLink" href="index.html">← Volver a la invitación</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="head">
+    <p class="eyebrow">Álbum colaborativo</p>
+    <h1 id="eventTitle">Las fotos de la fiesta</h1>
+    <p class="sub">Sube las fotos que tomes y descarga las de todos. Así nadie se queda sin su recuerdo y compartimos la fiesta entre todos.</p>
+    <div class="meta">
+      <span class="pill" id="modePill"><i></i><span id="modeText">Cargando…</span></span>
+      <span class="pill" id="statPill">0 fotos · 0 invitados</span>
+    </div>
+  </header>
+
+  <section class="upload" aria-label="Subir fotos">
+    <div class="upload-row">
+      <div class="field">
+        <label for="author">¿Cómo te llamas?</label>
+        <input id="author" name="author" type="text" placeholder="Tu nombre o apodo" autocomplete="name" maxlength="28">
+      </div>
+      <button class="btn" type="button" id="pickBtn">Elegir fotos</button>
+      <input class="file-input" id="fileInput" type="file" accept="image/*" multiple>
+    </div>
+    <div class="drop" id="dropZone">
+      <p><b>Arrastra tus fotos aquí</b> o toca “Elegir fotos”. Puedes subir varias de una vez; se optimizan solas antes de subir.</p>
+      <button class="btn btn--ghost btn--sm" type="button" id="pickBtn2">Subir fotos</button>
+    </div>
+    <div class="progress-line" id="progressLine" hidden><span class="spinner" aria-hidden="true"></span><span id="progressText">Subiendo fotos…</span></div>
+    <p class="hint">Máximo 2,000 px por lado · JPG optimizado. Tus fotos se ven en la galería de abajo en cuanto terminan de subir.</p>
+  </section>
+
+  <p class="note-local" id="localNote" hidden><b>Modo demo local:</b> las fotos se guardan solo en este navegador/dispositivo. Para que todos los invitados compartan en vivo, abre este álbum desde el servidor de fiesta (ver README).</p>
+
+  <div class="gal-head">
+    <h2>La galería</h2>
+    <span class="count" id="galCount">0 fotos</span>
+  </div>
+  <div class="empty" id="emptyState">
+    <b>Aún no hay fotos.</b>
+    <span>Sé el primero: elige una o varias fotos y aparecerán aquí para todos.</span>
+  </div>
+  <div class="gal" id="gal" aria-live="polite"></div>
+
+  <footer>
+    <b>El Diablo de Riosucio</b> · Álbum de la fiesta.<br>
+    Sube, comparte y descarga sin complicaciones. Si una foto no carga, recarga la página.
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const params = new URLSearchParams(location.search);
+  const evento = params.get("evento") || "La fiesta";
+  const authorInput = $("#author");
+  const fileInput = $("#fileInput");
+  const gal = $("#gal");
+  const emptyState = $("#emptyState");
+  const progressLine = $("#progressLine");
+  const progressText = $("#progressText");
+  const localNote = $("#localNote");
+  const modePill = $("#modePill");
+  const modeText = $("#modeText");
+  const statPill = $("#statPill");
+  const galCount = $("#galCount");
+  const backLink = $("#backLink");
+  const toastEl = $("#toast");
+  let toastTimer;
+
+  document.title = "Álbum de la fiesta · " + evento;
+  $("#eventTitle").textContent = evento;
+  authorInput.value = localStorage.getItem("album_autor") || "";
+  authorInput.addEventListener("input", () => localStorage.setItem("album_autor", authorInput.value.trim()));
+  // "Volver a la invitación" solo cuando el álbum vive dentro de una invitación (album.html)
+  if (!/\/album\.html$/i.test(location.pathname)) backLink.hidden = true;
+
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3000); }
+  function autor(){ return (authorInput.value.trim() || "Invitado").slice(0, 28); }
+
+  // ---------- Compresión de imagen a JPEG ----------
+  function comprimir(file, maxDim=1800, quality=.82){
+    return new Promise((resolve, reject) => {
+      if (!file.type || !file.type.startsWith("image/")) return reject(new Error("Archivo no es imagen"));
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
+        const c = document.createElement("canvas"); c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        c.toBlob(blob => blob ? resolve(blob) : reject(new Error("No se pudo procesar")), "image/jpeg", quality);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("No se pudo leer la imagen")); };
+      img.src = url;
+    });
+  }
+  function blobADataURL(blob){
+    return new Promise((resolve, reject) => {
+      const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => reject(new Error("No se pudo leer")); r.readAsDataURL(blob);
+    });
+  }
+  const uid = () => (crypto.randomUUID && crypto.randomUUID()) || (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9));
+
+  // ---------- Almacenamiento local (IndexedDB) ----------
+  const DB_NAME = "album_fiesta_db", STORE = "fotos";
+  let dbPromise = null;
+  function db(){
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE, { keyPath: "id" }); };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("IndexedDB no disponible"));
+    });
+    return dbPromise;
+  }
+  async function localTx(mode, fn){
+    const d = await db();
+    return new Promise((resolve, reject) => {
+      const tx = d.transaction(STORE, mode); const st = tx.objectStore(STORE);
+      let result;
+      try { result = fn(st); } catch (e) { reject(e); return; }
+      tx.oncomplete = () => resolve(result && result.result !== undefined ? result.result : result);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  async function localAll(){ return (await localTx("readonly", st => st.getAll())).sort((a,b) => (b.created||0)-(a.created||0)); }
+  async function localAdd(item){ return localTx("readwrite", st => st.put(item)); }
+  async function localDelete(id){ return localTx("readwrite", st => st.delete(id)); }
+
+  // ---------- Servidor remoto (modo fiesta) ----------
+  let REMOTE = false;
+  async function detectRemote(){
+    if (!/^https?:$/.test(location.protocol)) return false;
+    try {
+      const r = await fetch("api/fotos", { cache: "no-store", headers: { "Accept": "application/json" } });
+      if (!r.ok) return false;
+      const j = await r.json();
+      return !!(j && j.ok === true);
+    } catch (_) { return false; }
+  }
+
+  // ---------- Render ----------
+  function photoCard(p){
+    const src = p.src || p.url || p.dataUrl;
+    const who = p.author || "Invitado";
+    const when = p.created ? new Date(p.created).toLocaleString("es-MX", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+    const el = document.createElement("figure");
+    el.className = "ph";
+    el.innerHTML = '<img loading="lazy" alt="Foto subida por ' + esc(who) + '" src="' + esc(src) + '">' +
+      '<figcaption><b>' + esc(who) + '</b><span class="ph-actions">' +
+      '<a download="foto-' + esc(who).replace(/[^a-z0-9]+/gi,"-") + '-" href="' + esc(src) + '">Descargar</a>' +
+      (REMOTE ? '' : '<button type="button" data-del="' + esc(p.id) + '" aria-label="Quitar foto de este dispositivo">Quitar</button>') +
+      '</span></figcaption>';
+    return el;
+  }
+  function render(list){
+    gal.innerHTML = "";
+    list.forEach(p => gal.appendChild(photoCard(p)));
+    const n = list.length;
+    const people = new Set(list.map(p => p.author || "Invitado")).size;
+    emptyState.hidden = n > 0;
+    galCount.textContent = n + (n === 1 ? " foto" : " fotos");
+    statPill.textContent = n + (n === 1 ? " foto" : " fotos") + " · " + people + (people === 1 ? " invitado" : " invitados");
+    gal.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", async () => {
+      await localDelete(b.dataset.del); refresh(); toast("Foto quitada de este dispositivo.");
+    }));
+  }
+  async function refresh(){
+    if (REMOTE) {
+      try {
+        const r = await fetch("api/fotos", { cache: "no-store", headers: { "Accept": "application/json" } });
+        const j = await r.json();
+        render((j.fotos || []).map(f => ({ id: f.id, src: f.url, author: f.author, created: f.created })));
+      } catch (e) { toast("No se pudo actualizar la galería."); }
+    } else {
+      try { render(await localAll()); } catch (e) { toast("No se pudo leer la galería local."); }
+    }
+  }
+  function showProgress(txt){ if (txt) { progressText.textContent = txt; progressLine.hidden = false; } else { progressLine.hidden = true; } }
+
+  // ---------- Subir ----------
+  async function subirArchivos(files){
+    const arr = Array.from(files || []).filter(f => f.type.startsWith("image/"));
+    if (!arr.length) { toast("Elige imágenes (JPG, PNG, WebP…)."); return; }
+    showProgress("Optimizando " + arr.length + (arr.length === 1 ? " foto…" : " fotos…"));
+    let ok = 0;
+    for (let i = 0; i < arr.length; i++) {
+      const file = arr[i];
+      try {
+        const blob = await comprimir(file);
+        const who = autor();
+        if (REMOTE) {
+          const fd = new FormData();
+          fd.append("autor", who);
+          fd.append("foto", blob, "foto-" + Date.now() + "-" + i + ".jpg");
+          const res = await fetch("api/fotos", { method: "POST", body: fd });
+          if (!res.ok) throw new Error("Error del servidor");
+        } else {
+          const dataUrl = await blobADataURL(blob);
+          await localAdd({ id: uid(), author: who, created: Date.now(), dataUrl, name: file.name || "foto.jpg", size: blob.size });
+        }
+        ok++;
+        showProgress("Subiendo " + (i + 1) + " de " + arr.length + "…");
+      } catch (e) { console.warn(e); }
+    }
+    showProgress("");
+    await refresh();
+    if (ok) toast(ok === 1 ? "¡Foto subida!" : "¡" + ok + " fotos subidas!");
+    else toast("No se pudieron subir las fotos. Prueba con JPG o PNG.");
+  }
+
+  // ---------- Eventos UI ----------
+  $("#pickBtn").addEventListener("click", () => fileInput.click());
+  $("#pickBtn2").addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", () => { if (fileInput.files && fileInput.files.length) { subirArchivos(fileInput.files); fileInput.value = ""; } });
+  const dz = $("#dropZone");
+  ["dragenter","dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("is-over"); }));
+  ["dragleave","drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("is-over"); }));
+  dz.addEventListener("drop", e => { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) subirArchivos(e.dataTransfer.files); });
+
+  // ---------- Init ----------
+  (async function init(){
+    REMOTE = await detectRemote();
+    if (REMOTE) {
+      modeText.textContent = "Álbum compartido en vivo";
+      modePill.classList.remove("local");
+      localNote.hidden = true;
+    } else {
+      modeText.textContent = "Modo demo local";
+      modePill.classList.add("local");
+      localNote.hidden = false;
+    }
+    await refresh();
+  })();
+})();
+</script>
+</body>
+</html>

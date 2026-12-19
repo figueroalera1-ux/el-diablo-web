@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Novios en el estudio: Ana y Luis">
+  <defs>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFBF3"/>
+      <stop offset="1" stop-color="#EDE0CD"/>
+    </linearGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#211B16"/>
+      <stop offset="1" stop-color="#0F0C0A"/>
+    </linearGradient>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <g id="mini-flor">
+      <g fill="currentColor">
+        <circle r="5.4" cy="-7"/><circle r="5.4" cx="6.7" cy="-2.2"/><circle r="5.4" cx="4.1" cy="5.7"/>
+        <circle r="5.4" cx="-4.1" cy="5.7"/><circle r="5.4" cx="-6.7" cy="-2.2"/>
+      </g>
+      <circle r="3.2" fill="#F4D28B"/>
+    </g>
+  </defs>
+
+  <!-- sombra en el piso -->
+  <ellipse cx="300" cy="772" rx="132" ry="15" fill="#0A0908" opacity="0.22" filter="url(#blur)"/>
+
+  <!-- ============ NOVIA ============ -->
+  <g id="novia">
+    <!-- velo -->
+    <path d="M338 318 C 386 300 428 352 440 448 C 452 552 442 640 414 700 C 404 646 396 560 380 492 C 368 436 352 376 330 336 Z" fill="#FFF9EE" opacity="0.62"/>
+    <path d="M350 330 C 392 334 416 388 424 470 C 432 552 424 626 408 676" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.75" stroke-dasharray="2 7" stroke-linecap="round"/>
+
+    <!-- cabello recogido -->
+    <circle cx="363" cy="327" r="14" fill="#2B1B13"/>
+    <circle cx="345" cy="350" r="24" fill="#2B1B13"/>
+
+    <!-- cuello y hombros -->
+    <path d="M327 392 Q345 378 363 392 L368 404 L322 404 Z" fill="#E9B996"/>
+    <rect x="339" y="366" width="14" height="24" rx="6" fill="#E7B592"/>
+
+    <!-- brazo izquierdo (sostiene el ramo) -->
+    <path d="M324 402 C 310 430 306 458 318 490" fill="none" stroke="#E9B996" stroke-width="12" stroke-linecap="round"/>
+    <!-- brazo derecho -->
+    <path d="M366 402 C 380 430 383 458 370 490" fill="none" stroke="#E9B996" stroke-width="12" stroke-linecap="round"/>
+    <!-- mangas cortas abullonadas -->
+    <circle cx="322" cy="402" r="13" fill="#FFFBF3"/>
+    <circle cx="368" cy="402" r="13" fill="#FFFBF3"/>
+
+    <!-- vestido: falda -->
+    <path d="M330 468 C 306 544 288 636 276 746 C 302 764 372 768 414 750 C 398 642 378 546 358 468 Z" fill="url(#dress)"/>
+    <path d="M330 476 C 312 560 298 652 292 750 M344 476 C 342 580 340 670 340 762 M356 476 C 370 568 384 660 390 752" fill="none" stroke="#D5C3AB" stroke-width="1.6" opacity="0.75"/>
+    <path d="M276 746 C 302 764 372 768 414 750 L416 760 C 372 778 300 776 272 758 Z" fill="#E6D6C0"/>
+
+    <!-- corpiño -->
+    <path d="M323 396 C 336 386 354 386 367 396 C 366 426 363 452 358 470 L330 470 C 326 450 323 424 323 396 Z" fill="#FFFBF3"/>
+    <path d="M330 462 L358 462 L358 474 L330 474 Z" fill="#E25328"/>
+
+    <!-- ramo -->
+    <g transform="translate(344 492)">
+      <path d="M-2 12 L-11 46 L12 46 L3 12 Z" fill="#F4EFE6" stroke="#0A0908" stroke-width="1.2" stroke-opacity="0.25"/>
+      <path d="M-4 26 L10 26" stroke="#E25328" stroke-width="3.4"/>
+      <path d="M-30 -6 C -22 -24 -8 -30 0 -18 C 8 -32 26 -22 30 -4 C 34 12 20 22 2 20 C -14 22 -32 12 -30 -6 Z" fill="#2F3B2D"/>
+      <use href="#mini-flor" x="-16" y="-6" color="#E25328"/>
+      <use href="#mini-flor" x="12" y="-8" color="#F6E7CF"/>
+      <use href="#mini-flor" x="0" y="6" color="#D9653B"/>
+      <use href="#mini-flor" x="-4" y="-16" color="#F4D28B"/>
+      <use href="#mini-flor" x="20" y="6" color="#7A2E1E"/>
+    </g>
+
+    <!-- manos sobre el ramo -->
+    <ellipse cx="326" cy="486" rx="8" ry="7" fill="#E9B996"/>
+    <ellipse cx="362" cy="486" rx="8" ry="7" fill="#E9B996"/>
+
+    <!-- rostro -->
+    <ellipse cx="346" cy="348" rx="19.5" ry="23.5" fill="#EBC09E"/>
+    <circle cx="326" cy="350" r="4" fill="#DBA986"/>
+    <path d="M326 340 C 325 320 338 312 350 314 C 365 316 371 330 367 343 C 363 331 354 327 344 330 C 336 332 330 336 326 340 Z" fill="#2B1B13"/>
+    <!-- facciones -->
+    <path d="M336 347 q3.5 -2.6 7 0 M351 347 q3.5 -2.6 7 0" fill="none" stroke="#2B1B13" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M341 357 q5 4.4 10 0" fill="none" stroke="#9C4B38" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="333" cy="354" rx="3.6" ry="2.2" fill="#E25328" opacity="0.25"/>
+    <ellipse cx="359" cy="354" rx="3.6" ry="2.2" fill="#E25328" opacity="0.25"/>
+    <circle cx="326" cy="359" r="2.2" fill="#F4D28B"/>
+    <circle cx="366" cy="359" r="2.2" fill="#F4D28B"/>
+    <path d="M338 378 q8 5 16 0" fill="none" stroke="#F4D28B" stroke-width="1.8"/>
+    <circle cx="346" cy="382" r="2.6" fill="#F4D28B"/>
+  </g>
+
+  <!-- ============ NOVIO ============ -->
+  <g id="novio">
+    <!-- piernas -->
+    <path d="M236 548 L224 742 C 223 752 228 758 237 758 L252 758 C 258 758 261 754 261 748 L266 590 Z" fill="#16120E"/>
+    <path d="M292 590 L296 748 C 296 754 299 758 305 758 L320 758 C 328 758 333 752 332 742 L322 548 Z" fill="#16120E"/>
+    <!-- zapatos -->
+    <path d="M222 748 q-8 8 -2 16 q10 4 38 0 l1 -12 q-18 0 -37 -4 Z" fill="#0A0908"/>
+    <path d="M296 750 l0 12 q30 4 40 0 q6 -8 -3 -16 q-18 4 -37 4 Z" fill="#0A0908"/>
+    <path d="M228 760 q16 2 30 0 M304 762 q16 2 30 0" stroke="#4A3F37" stroke-width="1.6" fill="none" opacity="0.7"/>
+
+    <!-- saco -->
+    <path d="M230 378 C 244 364 286 362 302 378 L314 570 L230 570 Z" fill="url(#suit)"/>
+    <path d="M240 572 L230 572 L232 566 L312 566 L314 572 Z" fill="#0A0908" opacity="0.25"/>
+    <!-- solapas -->
+    <path d="M252 368 L268 388 L258 398 L244 378 Z" fill="#2B231C"/>
+    <path d="M282 368 L266 388 L276 398 L290 378 Z" fill="#2B231C"/>
+    <!-- camisa -->
+    <path d="M255 366 L277 366 L271 404 L261 404 Z" fill="#F8F3E9"/>
+    <!-- moño -->
+    <path d="M266 382 l-13 -7 v14 z M266 382 l13 -7 v14 z" fill="#E25328"/>
+    <circle cx="266" cy="382" r="3.6" fill="#B23A15"/>
+    <!-- botones -->
+    <circle cx="266" cy="424" r="2.4" fill="#3A3028"/>
+    <circle cx="266" cy="458" r="2.4" fill="#3A3028"/>
+    <circle cx="266" cy="494" r="2.4" fill="#3A3028"/>
+    <!-- boutonniere -->
+    <g transform="translate(286 412) scale(0.85)">
+      <path d="M0 0 C 8 -8 16 -4 14 4 C 8 8 2 6 0 0Z" fill="#6F7F63"/>
+      <use href="#mini-flor" x="0" y="0" color="#E25328"/>
+    </g>
+
+    <!-- brazos -->
+    <path d="M232 382 C 218 428 212 486 222 530" fill="none" stroke="#1B1612" stroke-width="19" stroke-linecap="round"/>
+    <path d="M300 382 C 316 428 322 486 312 530" fill="none" stroke="#1B1612" stroke-width="19" stroke-linecap="round"/>
+    <!-- puños -->
+    <rect x="214" y="520" width="17" height="9" rx="3" fill="#F8F3E9" transform="rotate(8 222 524)"/>
+    <rect x="303" y="520" width="17" height="9" rx="3" fill="#F8F3E9" transform="rotate(-8 312 524)"/>
+    <ellipse cx="223" cy="538" rx="9" ry="8" fill="#D9A27F"/>
+    <ellipse cx="311" cy="538" rx="9" ry="8" fill="#D9A27F"/>
+
+    <!-- cuello -->
+    <rect x="256" y="344" width="20" height="26" rx="6" fill="#D29C79"/>
+    <!-- rostro -->
+    <ellipse cx="266" cy="326" rx="22.5" ry="26" fill="#DBA783"/>
+    <circle cx="244" cy="330" r="4.6" fill="#C9926F"/>
+    <!-- cabello -->
+    <path d="M243 324 C 238 298 260 290 282 298 C 294 304 292 322 288 328 C 286 316 278 310 266 312 C 254 314 247 317 243 324 Z" fill="#14110F"/>
+    <!-- facciones -->
+    <path d="M253 326 q3.8 -2.6 7.6 0 M271 326 q3.8 -2.6 7.6 0" fill="none" stroke="#14110F" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M257 340 q9 6 18 0" fill="none" stroke="#8A4A35" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M252 334 q14 8 28 0" fill="none" stroke="#14110F" stroke-width="0" />
+    <ellipse cx="250" cy="335" rx="3.4" ry="2" fill="#B23A15" opacity="0.2"/>
+    <ellipse cx="281" cy="335" rx="3.4" ry="2" fill="#B23A15" opacity="0.2"/>
+    <!-- barba ligera -->
+    <path d="M248 336 C 252 356 280 356 284 336 C 280 352 270 358 266 358 C 262 358 252 352 248 336 Z" fill="#14110F" opacity="0.16"/>
+  </g>
+</svg>

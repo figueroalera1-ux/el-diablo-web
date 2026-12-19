@@ -1,0 +1,27 @@
+# Dependencias y salidas de desarrollo
+node_modules/
+tools/node_modules/
+.shots/
+audit.txt
+audit.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Archivo generado de auditorías
+docs/archivo/auditoria/
+
+# Configuración local de herramientas
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/*.png
+.impeccable/review/
+.impeccable/live/
+.impeccable/questions/
+node_modules/
+.DS_Store
+Thumbs.db
+*.zip

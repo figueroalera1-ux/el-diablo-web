@@ -1,0 +1,75 @@
+/* El Diablo de Riosucio · Publicidad con Inteligencia
+   Tokens del sistema. Se importa en toda página antes del CSS propio.
+   Fuente de verdad: design-tokens.json (mismos nombres). */
+
+:root {
+  /* Tinta · Papel · Acento */
+  --ink-900:#0A0908; --ink-800:#16130F; --ink-700:#221E18; --ink-600:#332D24;
+  --ink-500:#4A4238; --ink-400:#6B6053; --ink-300:#A79C8B;
+  --paper-50:#FBF8F2; --paper-100:#F4EFE6; --paper-200:#E8E0D1; --paper-300:#D6CAB5; --paper-400:#B8A98F;
+  --accent-700:#9E3111; --accent-600:#C43F17; --accent-500:#E25328; --accent-300:#F08A66; --accent-100:#FBE3D8;
+
+  /* Roles sobre papel */
+  --surface:var(--paper-50); --surface-raised:#FFFDF8; --surface-sunk:var(--paper-100);
+  --surface-inverse:var(--ink-900); --surface-inverse-raised:var(--ink-800);
+  --text:var(--ink-900); --text-muted:var(--ink-500); --text-faint:var(--ink-400);
+  --text-inverse:var(--paper-50); --text-inverse-muted:var(--ink-300);
+  --border:rgba(10,9,8,.16); --border-strong:var(--ink-900); --border-inverse:rgba(251,248,242,.18);
+  --accent:var(--accent-500);
+  --accent-text:var(--accent-700);    /* texto naranja sobre claro (6.3:1) */
+  --accent-on-ink:var(--accent-300);  /* texto naranja sobre tinta (8:1) */
+  --focus:var(--accent-500);
+
+  /* Tipografía: una sola familia, Barlow (Regular para todo, pesos alternados en titulares y botones) */
+  --font-display:"Barlow","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-body:"Barlow","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-label:"Barlow","Helvetica Neue",Helvetica,Arial,sans-serif;
+
+  --size-display-1:clamp(2.75rem,7vw,6.5rem); --size-display-2:clamp(2rem,3.3vw,2.9375rem);
+  --size-h3:1.5rem; --size-h4:1.125rem; --size-body-lg:clamp(1.125rem,1.55vw,1.375rem); --size-body:1rem;
+  --size-small:.8125rem; --size-label:.75rem; --size-micro:.75rem;
+
+  --leading-display:1.1; --leading-tight:1.2; --leading-base:1.65; --leading-loose:1.35;
+  --tracking-display:-.03em; --tracking-tight:-.01em; --tracking-base:0; --tracking-label:.14em;
+
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px;
+  --space-8:32px; --space-12:48px; --space-16:64px; --space-24:96px; --space-32:128px; --space-40:160px;
+
+  --radius-xs:2px; --radius-sm:4px; --radius-md:6px; --radius-full:999px;
+
+  --shadow-hairline:0 1px 0 rgba(10,9,8,.08);
+  --shadow-offset:6px 6px 0 var(--ink-900);
+  --shadow-offset-sm:3px 3px 0 var(--ink-900);
+  --shadow-inset:inset 0 0 0 1px var(--border);
+
+  --dur-instant:90ms; --dur-fast:120ms; --dur-base:180ms; --dur-slow:240ms;
+  --dur-reveal:520ms; --dur-curtain:900ms;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --ease-standard:cubic-bezier(.2,0,0,1); --ease-linear:linear;
+  --distance-reveal:20px; --stagger:70ms;
+
+  --layout-max:1200px; --gutter:24px; --measure:62ch;
+  --z-sticky:100; --z-overlay:200; --z-modal:300; --z-toast:400;
+
+  color-scheme: light;
+}
+
+/* Bloques sobre tinta: invierte texto, bordes y acento */
+.on-ink {
+  --surface:var(--ink-900); --surface-raised:var(--ink-800); --surface-sunk:var(--ink-700);
+  --text:var(--paper-50); --text-muted:var(--ink-300); --text-faint:var(--ink-400);
+  --border:var(--border-inverse); --border-strong:var(--paper-50);
+  --accent-text:var(--accent-on-ink);
+  --shadow-offset:6px 6px 0 var(--paper-50);
+  --shadow-offset-sm:3px 3px 0 var(--paper-50);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-instant:1ms; --dur-fast:1ms; --dur-base:1ms; --dur-slow:1ms; --dur-reveal:1ms; --dur-curtain:1ms; --distance-reveal:0px; }
+  *,*::before,*::after { animation-duration:1ms !important; transition-duration:1ms !important; scroll-behavior:auto !important; }
+}
+
+/* Títulos: contraste de pesos (altas y bajas) y equilibrio de línea */
+h1, h2, h3 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }

@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>Automatización con CRM · Demo interactiva · El Diablo de Riosucio</title>
+<meta name="description" content="Demo interactiva de automatización para empresas: call center y WhatsApp que contestan, toman pedidos y reservas, y actualizan tu CRM. Ejemplos para pizzería, hotel y restaurante.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/logos/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Bowlby+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0908;
+    --ink-2:#15110F;
+    --ink-3:#1E1916;
+    --paper:#F4EFE6;
+    --paper-2:#E8E1D6;
+    --card:#FFFDF8;
+    --orange:#E25328;
+    --orange-2:#F0714A;
+    --orange-deep:#B23A15;
+    --green:#2F8F6B;
+    --green-2:#39B588;
+    --muted:#6E655B;
+    --line:rgba(10,9,8,.16);
+    --display:'Bowlby One', Impact, 'Arial Black', sans-serif;
+    --sans:'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --greca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='24' viewBox='0 0 52 24'%3E%3Cpath d='M0 21.5H9V5.5H43V18.5H22V11.5H33' fill='none' stroke='%23E25328' stroke-width='3'/%3E%3Cpath d='M43 2.5H52' fill='none' stroke='%23E25328' stroke-width='3'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:86px}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button,select,input{font:inherit}
+  ::selection{background:var(--orange);color:var(--ink)}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* HEADER */
+  .top{position:sticky;top:0;z-index:80;background:var(--ink);border-bottom:3px solid var(--orange)}
+  .top .wrap{display:flex;align-items:center;gap:18px;padding-top:11px;padding-bottom:11px}
+  .top-brand{display:flex;align-items:center;text-decoration:none;flex:0 0 auto}
+  .top-brand img{height:46px;width:auto}
+  .top-tag{font-size: 11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#D8CEC1;border-left:2px solid rgba(244,239,230,.25);padding-left:16px;line-height:1.45}
+  .top-tag b{color:var(--orange-2);display:block}
+  .top-back{margin-left:auto;font-size: 11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:2px;white-space:nowrap}
+  .top-back:hover{color:var(--orange-2)}
+
+  /* BOTONES */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:3px solid var(--ink);background:var(--orange);color:var(--ink);text-decoration:none;font-weight:900;font-size:12px;letter-spacing:.09em;text-transform:uppercase;padding:13px 20px;border-radius:12px 14px 11px 13px;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+  .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+  .btn.ghost{background:var(--card)}
+  .btn.ghost:hover{background:var(--paper-2)}
+  .btn.on-dark{box-shadow:5px 5px 0 var(--paper)}
+  .btn.on-dark:hover{box-shadow:3px 3px 0 var(--paper)}
+  .btn.paper{background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 var(--orange)}
+  .btn.paper:hover{box-shadow:3px 3px 0 var(--orange)}
+
+  /* HERO */
+  .hero{position:relative;background:var(--ink);color:var(--paper);padding:70px 0 64px;overflow:clip;border-bottom:3px solid var(--ink)}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(55% 60% at 85% 20%, rgba(226,83,40,.28), transparent 70%),
+    radial-gradient(40% 50% at 8% 85%, rgba(226,83,40,.14), transparent 70%)}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:46px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--orange);color:var(--ink);border:2.5px solid var(--ink);padding:7px 12px;border-radius:10px 12px 9px 11px;transform:rotate(-1deg);margin:0 0 20px;box-shadow:3px 3px 0 var(--paper)}
+  .kicker i{width:8px;height:8px;border-radius:50%;background:var(--ink);display:inline-block}
+  .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,6.3vw,86px);line-height:.93;text-transform:uppercase;letter-spacing:-.008em;margin:0 0 20px}
+  .hero h1 em{font-style:normal;color:var(--orange)}
+  .hero-lead{font-size:clamp(16px,1.6vw,18.5px);line-height:1.62;color:#D8D0C4;margin:0 0 26px;max-width:560px}
+  .hero-lead b{color:var(--paper)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:13px;margin-bottom:24px}
+  .hero-pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+  .hero-pills li{font-size: 11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;border:2px solid rgba(244,239,230,.38);padding:5px 10px;border-radius:8px}
+  .hero-pills li:nth-child(odd){background:var(--orange);border-color:var(--orange);color:var(--ink)}
+
+  .hero-card{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:20px 16px 22px 15px;box-shadow:12px 12px 0 var(--orange);padding:22px 20px 18px;transform:rotate(1.2deg);position:relative}
+  .hero-card::before{content:"";position:absolute;left:-3px;right:-3px;top:-3px;height:14px;background:var(--ink);border-radius:18px 14px 0 0}
+  .hero-card-top{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+  .live-dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(47,143,107,.2);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(47,143,107,0)}}
+  .hero-card-top b{font-size: 11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+  .hero-card-top span{margin-left:auto;font-size: 11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .hero-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .hero-stat{border:2.5px solid var(--ink);border-radius:13px;background:var(--paper);padding:12px 12px 10px}
+  .hero-stat b{display:block;font-family:var(--display);font-weight:400;font-size:27px;line-height:1;color:var(--orange-deep)}
+  .hero-stat span{display:block;font-size: 11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#40382F;margin-top:4px;line-height:1.35}
+  .hero-card-note{font-size: 11px;line-height:1.55;color:var(--muted);margin:12px 0 0}
+  .hero-card-bubble{margin-top:13px;background:var(--ink);color:var(--paper);border-radius:12px 12px 12px 4px;padding:10px 12px;font-size:12px;line-height:1.5}
+  .hero-card-bubble b{color:var(--orange-2)}
+
+  /* SECCIONES */
+  .sec{padding:84px 0;border-bottom:3px solid var(--ink)}
+  .sec.dark{background:var(--ink);color:var(--paper);border-bottom-color:var(--orange)}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-deep);margin:0 0 14px}
+  .eyebrow::before{content:"";width:11px;height:11px;background:var(--orange);display:inline-block;border-radius:2px}
+  .sec.dark .eyebrow{color:var(--orange-2)}
+  .sec h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.8vw,62px);line-height:.97;text-transform:uppercase;letter-spacing:-.008em;margin:0 0 16px;max-width:900px}
+  .sec h2 em{font-style:normal;color:var(--orange)}
+  .sec .lead{max-width:660px;font-size:clamp(15.5px,1.5vw,18px);line-height:1.64;color:#40382F;margin:0}
+  .sec.dark .lead{color:#D0C7BB}
+  .sec-head{margin-bottom:38px}
+
+  /* SIMULADOR */
+  .sim-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:22px}
+  .sim-tabs{display:flex;flex-wrap:wrap;gap:9px}
+  .sim-tab{border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 15px;border-radius:11px 13px 10px 12px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+  .sim-tab:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--ink)}
+  .sim-tab.is-active{background:var(--orange);}
+  .sim-hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:7px}
+  .sim-hint i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+  .sim-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:start}
+
+  /* TELÉFONO */
+  .phone-col{display:flex;flex-direction:column;align-items:center;gap:16px}
+  .phone{width:min(330px,100%);background:#000;border:10px solid #221D19;border-radius:44px;padding:6px;box-shadow:10px 10px 0 var(--orange);position:relative}
+  .phone-screen{border-radius:30px;overflow:hidden;background:#0F0C0A;color:var(--paper);position:relative;min-height:590px;display:flex;flex-direction:column}
+  .phone-notch{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:82px;height:20px;border-radius:999px;background:#000;z-index:4}
+  .call-head{padding:38px 16px 14px;background:linear-gradient(180deg,#241B16,#17120F);border-bottom:1px solid rgba(244,239,230,.12);text-align:center;position:relative}
+  .call-avatar{width:58px;height:58px;border-radius:50%;margin:0 auto 8px;background:var(--orange);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:24px;border:2.5px solid var(--paper)}
+  .call-name{font-weight:900;font-size:15px;letter-spacing:.02em;margin:0}
+  .call-sub{font-size: 11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#B7ADA0;margin:3px 0 0}
+  .call-status{display:inline-flex;align-items:center;gap:7px;margin-top:9px;font-size: 11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(57,181,136,.16);color:var(--green-2);border:1.5px solid rgba(57,181,136,.5);border-radius:999px;padding:4px 10px}
+  .call-status i{width:7px;height:7px;border-radius:50%;background:var(--green-2);display:inline-block;animation:pulse 1.6s infinite}
+  .call-status.is-done{background:rgba(226,83,40,.16);color:var(--orange-2);border-color:rgba(226,83,40,.5)}
+  .call-status.is-done i{background:var(--orange-2);animation:none}
+  .call-timer{position:absolute;right:14px;top:12px;font-size: 11px;font-weight:800;font-variant-numeric:tabular-nums;color:#B7ADA0;z-index:5}
+
+  .chat{flex:1;padding:14px 12px 8px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;max-height:330px;scrollbar-width:thin;scrollbar-color:rgba(244,239,230,.25) transparent}
+  .msg{max-width:86%;padding:9px 11px;border-radius:14px;font-size:12.5px;line-height:1.48;animation:msgIn .32s cubic-bezier(.2,.9,.3,1) both;overflow-wrap:anywhere}
+  .msg.cliente{align-self:flex-start;background:#26201C;color:var(--paper);border:1px solid rgba(244,239,230,.14);border-bottom-left-radius:4px}
+  .msg.bot{align-self:flex-end;background:var(--orange);color:var(--ink);border-bottom-right-radius:4px;font-weight:600}
+  .msg small{display:block;font-size: 11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.62;margin-bottom:2px}
+  @keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+  .typing{align-self:flex-end;display:inline-flex;gap:4px;background:rgba(226,83,40,.3);border-radius:14px;padding:10px 12px;margin-bottom:2px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:var(--orange-2);animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.16s}
+  .typing i:nth-child(3){animation-delay:.32s}
+  @keyframes blink{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .call-foot{padding:10px 12px 14px;border-top:1px solid rgba(244,239,230,.12);display:flex;align-items:center;justify-content:center;gap:9px;background:#14100D}
+  .call-btn{border:2px solid rgba(244,239,230,.36);background:transparent;color:var(--paper);border-radius:999px;padding:8px 13px;font-size: 11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .call-btn:hover{border-color:var(--orange);color:var(--orange-2)}
+  .call-btn.rec{border-color:var(--orange);color:var(--orange-2)}
+  .phone-caption{font-size:11px;line-height:1.55;color:var(--muted);text-align:center;max-width:310px;margin:0}
+
+  /* PANEL DERECHO */
+  .dash{display:grid;gap:15px}
+  .panel{background:var(--card);border:3px solid var(--ink);border-radius:16px 14px 18px 13px;box-shadow:6px 6px 0 var(--ink);padding:17px 16px 15px}
+  .panel.dark-panel{background:var(--ink-2);color:var(--paper);border-color:var(--ink);box-shadow:6px 6px 0 var(--orange)}
+  .panel-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .panel-head span{font-size: 11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-deep)}
+  .panel.dark-panel .panel-head span{color:var(--orange-2)}
+  .panel-head b{margin-left:auto;font-size: 11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+  .panel.dark-panel .panel-head b{color:#B7ADA0}
+  .panel-head b i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .step{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:#6E655B;padding:8px 10px;border:2px dashed rgba(10,9,8,.18);border-radius:10px;transition:background .3s ease,border-color .3s ease,color .3s ease,transform .3s ease}
+  .step .dot{width:22px;height:22px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:11px;font-weight:900;flex:0 0 auto;transition:background .3s ease,color .3s ease,border-color .3s ease}
+  .step .dot::before{content:"•"}
+  .step.is-on{background:rgba(47,143,107,.12);border-style:solid;border-color:var(--green);color:var(--ink);transform:translateX(2px)}
+  .step.is-on .dot{background:var(--green);border-color:var(--green);color:#fff}
+  .step.is-on .dot::before{content:"✓"}
+  .step em{margin-left:auto;font-style:normal;font-size: 11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--green);opacity:0;transition:opacity .3s ease}
+  .step.is-on em{opacity:1}
+
+  .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .sum-box{background:rgba(244,239,230,.07);border:1.5px solid rgba(244,239,230,.2);border-radius:11px;padding:10px 11px;min-height:60px}
+  .sum-box small{display:block;font-size: 11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--orange-2);margin-bottom:3px}
+  .sum-box b{display:block;font-size:13px;font-weight:800;line-height:1.38;color:var(--paper);overflow-wrap:anywhere}
+  .sum-box.wide{grid-column:1/-1}
+  .sum-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .sum-list li{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:600;line-height:1.45;color:#E2D8CB}
+  .sum-list li b{font-weight:800;white-space:nowrap;color:var(--paper)}
+  .sum-total{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:7px;padding-top:7px;border-top:1.5px dashed rgba(244,239,230,.25);font-size:12px;font-weight:800;color:var(--paper)}
+  .sum-total b{font-family:var(--display);font-weight:400;font-size:19px;color:var(--orange-2)}
+  .sum-empty{font-size:11.5px !important;font-weight:600 !important;color:#9C9285 !important;font-style:italic}
+
+  .crm-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .crm-field{border-bottom:1.5px solid rgba(10,9,8,.12);padding-bottom:6px}
+  .crm-field small{display:block;font-size: 11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+  .crm-field b{display:block;font-size:12.5px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+  .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{font-size: 11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:var(--paper-2);border:1.5px solid var(--ink);border-radius:999px;padding:4px 9px}
+  .tag.hot{background:var(--orange);}
+
+  .wa-sent{display:flex;gap:10px;align-items:flex-start;background:#0F2A20;border:1.5px solid rgba(57,181,136,.5);border-radius:12px;padding:11px 12px;color:#D9F2E8;font-size:12px;line-height:1.5}
+  .wa-sent b{display:block;color:#7BE0BB;font-size: 11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+  .wa-ico{width:26px;height:26px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:0 0 auto;color:#fff;font-weight:900;font-size:13px}
+
+  /* BENEFICIOS */
+  .benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:42px}
+  .benefit{background:var(--card);border:3px solid var(--ink);border-radius:16px 14px 18px 12px;box-shadow:7px 7px 0 var(--ink);padding:22px 18px 18px;display:flex;flex-direction:column;gap:9px}
+  .benefit:nth-child(2n){box-shadow:7px 7px 0 var(--orange)}
+  .benefit-ico{width:48px;height:48px;border-radius:12px;background:var(--orange);border:2.5px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:19px;color:var(--ink)}
+  .benefit h3{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.05;text-transform:uppercase;margin:2px 0 0}
+  .benefit p{font-size:13.5px;line-height:1.58;color:#40382F;margin:0}
+
+  /* CAPACIDADES */
+  .caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+  .cap{background:rgba(244,239,230,.06);border:2px solid rgba(244,239,230,.24);border-radius:16px;padding:22px 20px}
+  .cap h3{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.06;text-transform:uppercase;margin:0 0 10px;color:var(--orange-2)}
+  .cap ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .cap li{font-size:13.5px;line-height:1.5;color:#D8D0C4;padding-left:18px;position:relative}
+  .cap li::before{content:"◆";position:absolute;left:0;top:0;font-size: 11px;color:var(--orange);line-height:2}
+
+  /* PASOS */
+  .impl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+  .impl-step{position:relative;background:var(--card);border:3px solid var(--ink);border-radius:16px 14px 18px 12px;box-shadow:7px 7px 0 var(--ink);padding:24px 18px 18px;overflow:hidden}
+  .impl-step::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--orange);border-bottom:3px solid var(--ink)}
+  .impl-step:nth-child(even)::before{background:var(--ink)}
+  .impl-step b{display:block;font-family:var(--display);font-weight:400;font-size:36px;line-height:1;color:var(--orange);margin:4px 0 6px}
+  .impl-step h3{font-family:var(--display);font-weight:400;font-size:18px;line-height:1.06;text-transform:uppercase;margin:0 0 6px}
+  .impl-step p{font-size:13.5px;line-height:1.58;color:#40382F;margin:0}
+
+  /* CTA */
+  .cta{position:relative;background:var(--orange);color:var(--ink);padding:70px 0;border-bottom:3px solid var(--ink);overflow:clip}
+  .cta::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:var(--ink) var(--greca) repeat-x;background-size:52px 24px}
+  .cta-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:36px;align-items:center}
+  .cta h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,5vw,64px);line-height:.96;text-transform:uppercase;margin:0 0 14px}
+  .cta p{font-size:16px;line-height:1.62;color:#2A120A;margin:0 0 24px;max-width:560px}
+  .cta .btn{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:5px 5px 0 var(--paper)}
+  .cta .btn:hover{box-shadow:3px 3px 0 var(--paper)}
+  .cta-card{background:var(--ink);color:var(--paper);border:3px solid var(--ink);border-radius:18px 15px 20px 14px;box-shadow:10px 10px 0 var(--paper);padding:24px 22px;transform:rotate(1deg)}
+  .cta-card h3{font-family:var(--display);font-weight:400;font-size:20px;text-transform:uppercase;margin:0 0 12px;color:var(--orange-2)}
+  .cta-card ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+  .cta-card li{font-size:13px;line-height:1.5;color:#D8D0C4;padding-left:18px;position:relative}
+  .cta-card li::before{content:"◆";position:absolute;left:0;color:var(--orange);font-size: 11px;line-height:2}
+  .cta-card a{display:inline-flex;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:2px}
+  .cta-card a:hover{color:var(--orange-2)}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:var(--paper);padding:38px 0 26px;border-top:3px solid var(--orange)}
+  .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+  .foot img{height:52px;width:auto}
+  .foot p{font-size:11px;line-height:1.65;color:#9C9285;margin:0;max-width:520px}
+  .foot a{color:#D8D0C4;text-decoration:none;border-bottom:1.5px solid var(--orange)}
+  .foot a:hover{color:var(--orange-2)}
+  .foot-note{width:100%;border-top:1px solid rgba(244,239,230,.16);padding-top:16px;font-size: 11px;color:#8B8175;font-style:italic}
+
+  @media (max-width:1040px){
+    .hero .wrap{grid-template-columns:1fr;gap:36px}
+    .hero-card{max-width:520px;transform:none}
+    .sim-grid{grid-template-columns:1fr;gap:30px}
+    .benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .caps{grid-template-columns:1fr}
+    .impl{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cta-grid{grid-template-columns:1fr}
+    .cta-card{transform:none;max-width:520px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .hero{padding:48px 0 50px}
+    .sec{padding:58px 0}
+    .top-tag{display:none}
+    .top-brand img{height:38px}
+    .benefits,.impl{grid-template-columns:1fr}
+    .summary-grid,.crm-grid{grid-template-columns:1fr}
+    .sim-hint{margin-left:0}
+    .phone{border-width:8px;box-shadow:7px 7px 0 var(--orange)}
+    .phone-screen{min-height:560px}
+    .chat{max-height:300px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s !important;animation-delay:0s !important;transition-duration:.001s !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="top-brand" href="../../index.html" aria-label="El Diablo de Riosucio, inicio">
+      <img src="../../img/logos/logo-completo-horizontal-blanco.png" alt="El Diablo de Riosucio — Publicidad digital impresa">
+    </a>
+    <span class="top-tag"><b>Demo interactiva</b>Automatización + CRM</span>
+    <a class="top-back" href="../../index.html#ia">← Volver a la web</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker"><i aria-hidden="true"></i> Automatización para empresas · Demo en vivo</span>
+        <h1>Tu call center <em>contestando solo.</em></h1>
+        <p class="hero-lead">Así trabaja una automatización bien hecha: el asistente contesta la llamada o el WhatsApp, entiende lo que el cliente quiere, <b>toma el pedido o la reserva</b>, lo manda a cocina o recepción y <b>actualiza tu CRM</b>. Tú solo revisas el tablero.</p>
+        <div class="hero-cta">
+          <a class="btn on-dark" href="#simulador">▶ Probar la demo</a>
+          <a class="btn paper" data-wa="Hola, me interesa una automatización con CRM para mi negocio (quiero ver cómo funcionaría)." href="https://wa.me/525619219350" target="_blank" rel="noopener">Quiero esto en mi negocio</a>
+        </div>
+        <ul class="hero-pills" aria-label="Lo que hace la automatización">
+          <li>Contesta 24/7</li><li>Pedidos y reservas</li><li>WhatsApp automático</li><li>CRM al día</li><li>Reportes claros</li>
+        </ul>
+      </div>
+
+      <aside class="hero-card" aria-label="Resumen del ejemplo">
+        <div class="hero-card-top"><span class="live-dot" aria-hidden="true"></span><b>Ejemplo: Pizzería Don Diablo</b><span>En vivo</span></div>
+        <div class="hero-stat-grid">
+          <div class="hero-stat"><b>0 s</b><span>Tiempo de respuesta</span></div>
+          <div class="hero-stat"><b>24/7</b><span>Sin descansar</span></div>
+          <div class="hero-stat"><b>#1042</b><span>Pedido capturado solo</span></div>
+          <div class="hero-stat"><b>CRM ✓</b><span>Cliente actualizado</span></div>
+        </div>
+        <p class="hero-card-bubble"><b>Asistente:</b> “¡Listo, Ana! Pedido #1042 confirmado. Te llega en 30 a 35 minutos. Te mandé el seguimiento por WhatsApp.”</p>
+        <p class="hero-card-note">Los datos, nombres y cifras de esta demo son de ejemplo. Abajo puedes cambiar entre pizzería, hotel y restaurante.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SIMULADOR -->
+  <section class="sec" id="simulador">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Pruébalo tú</p>
+        <h2>Elige el negocio y <em>mira la llamada.</em></h2>
+        <p class="lead">Escucha (bueno, lee) cómo el asistente atiende una llamada real de principio a fin: conversación, acciones automáticas, pedido capturado y CRM actualizado. Sin instalar nada.</p>
+      </div>
+
+      <div class="sim-bar">
+        <div class="sim-tabs" role="tablist" aria-label="Elige el giro del negocio">
+          <button class="sim-tab is-active" type="button" role="tab" aria-selected="true" data-scenario="pizzeria">Pizzería</button>
+          <button class="sim-tab" type="button" role="tab" aria-selected="false" data-scenario="hotel">Hotel</button>
+          <button class="sim-tab" type="button" role="tab" aria-selected="false" data-scenario="restaurante">Restaurante</button>
+        </div>
+        <span class="sim-hint"><i aria-hidden="true"></i> <span id="simHint">Demostración ilustrativa · datos de ejemplo</span></span>
+      </div>
+
+      <div class="sim-grid">
+        <!-- TELÉFONO -->
+        <div class="phone-col">
+          <div class="phone">
+            <div class="phone-screen">
+              <span class="phone-notch" aria-hidden="true"></span>
+              <span class="call-timer" id="callTimer">00:00</span>
+              <div class="call-head">
+                <div class="call-avatar" id="callAvatar" aria-hidden="true">AD</div>
+                <p class="call-name" id="callBiz">Pizzería Don Diablo</p>
+                <p class="call-sub" id="callSub">Llamada entrante · Asistente automático</p>
+                <span class="call-status" id="callStatus"><i aria-hidden="true"></i> <span id="callStatusText">Marcando…</span></span>
+              </div>
+              <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Transcripción de la llamada de ejemplo"></div>
+              <div class="call-foot">
+                <button class="call-btn rec" id="playBtn" type="button">▶ Iniciar llamada</button>
+                <button class="call-btn" id="restartBtn" type="button">↻ Repetir</button>
+              </div>
+            </div>
+          </div>
+          <p class="phone-caption" id="phoneCaption">Ejemplo: una clienta llama para pedir dos pizzas. El asistente contesta, toma el pedido y lo confirma por WhatsApp.</p>
+        </div>
+
+        <!-- TABLERO -->
+        <div class="dash">
+          <section class="panel" aria-label="Pasos que ejecuta la automatización">
+            <div class="panel-head"><span>Lo que hace el asistente</span><b><i aria-hidden="true"></i> en tiempo real</b></div>
+            <ol class="steps" id="steps"></ol>
+          </section>
+
+          <section class="panel dark-panel" aria-label="Pedido o reserva capturada">
+            <div class="panel-head"><span id="orderLabel">Pedido capturado</span><b id="orderState">esperando llamada</b></div>
+            <div class="summary-grid">
+              <div class="sum-box wide" id="orderMain"><b class="sum-empty">Aquí verás el pedido completo en cuanto el asistente lo capture.</b></div>
+              <div class="sum-box" id="orderExtra1"><small>—</small><b class="sum-empty">—</b></div>
+              <div class="sum-box" id="orderExtra2"><small>—</small><b class="sum-empty">—</b></div>
+            </div>
+            <div id="orderItemsWrap" style="margin-top:11px" hidden>
+              <ul class="sum-list" id="orderItems"></ul>
+              <div class="sum-total"><span id="orderTotalLabel">Total</span><b id="orderTotal">$0</b></div>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="Ficha del CRM actualizada">
+            <div class="panel-head"><span>CRM · ficha del cliente</span><b id="crmState">sin actualizar</b></div>
+            <div class="crm-grid">
+              <div class="crm-field"><small>Nombre</small><b id="crmName">—</b></div>
+              <div class="crm-field"><small>Teléfono</small><b id="crmPhone">—</b></div>
+              <div class="crm-field"><small>Último movimiento</small><b id="crmLast">—</b></div>
+              <div class="crm-field"><small>Canal</small><b id="crmChannel">—</b></div>
+              <div class="crm-field" style="grid-column:1/-1"><small>Nota automática</small><b id="crmNote">Cuando termine la llamada, aquí se guarda la ficha completa.</b></div>
+            </div>
+            <div class="tag-row" id="crmTags"></div>
+          </section>
+
+          <div class="wa-sent" id="waBox" hidden>
+            <span class="wa-ico" aria-hidden="true">✓</span>
+            <div><b>WhatsApp enviado automáticamente</b><span id="waText"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Por qué conviene</p>
+        <h2>Menos llamadas perdidas. <em>Más ventas cerradas.</em></h2>
+        <p class="lead">Una empresa que contesta rápido y no olvida a sus clientes vende más. La automatización se encarga de lo repetitivo; tu equipo se concentra en lo que de verdad necesita manos y criterio humano.</p>
+      </div>
+      <div class="benefits">
+        <article class="benefit">
+          <span class="benefit-ico" aria-hidden="true">24</span>
+          <h3>Contesta siempre</h3>
+          <p>Llamadas y mensajes fuera de horario, en hora pico o cuando tu equipo está ocupado. Ningún cliente se queda sin respuesta.</p>
+        </article>
+        <article class="benefit">
+          <span class="benefit-ico" aria-hidden="true">$</span>
+          <h3>Toma pedidos y reservas</h3>
+          <p>Entiende el menú, los precios, la disponibilidad y las políticas que tú definas. Confirma, cobra o manda el link de pago.</p>
+        </article>
+        <article class="benefit">
+          <span class="benefit-ico" aria-hidden="true">◎</span>
+          <h3>CRM siempre al día</h3>
+          <p>Cada llamada deja ficha: quién es, qué pidió, cuánto gastó, cuándo vuelve y qué le gusta. Sin capturar nada a mano.</p>
+        </article>
+        <article class="benefit">
+          <span class="benefit-ico" aria-hidden="true">↗</span>
+          <h3>Decides con datos</h3>
+          <p>Un tablero sencillo con llamadas atendidas, pedidos, reservas, ticket promedio y clientes frecuentes. Sin hojas de cálculo perdidas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPACIDADES -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Qué se puede automatizar</p>
+        <h2>Se arma a la medida <em>de tu empresa.</em></h2>
+        <p class="lead">No vendemos un robot genérico: diseñamos el flujo contigo, con tu tono de voz y tus procesos. Estos son los módulos que más se usan.</p>
+      </div>
+      <div class="caps">
+        <div class="cap">
+          <h3>Canales</h3>
+          <ul>
+            <li>Call center telefónico (contesta, transfiere y cuelga solo)</li>
+            <li>WhatsApp Business: respuestas, pedidos y seguimiento</li>
+            <li>Chat del sitio web y redes sociales</li>
+            <li>Recordatorios y confirmaciones automáticas</li>
+          </ul>
+        </div>
+        <div class="cap">
+          <h3>Operaciones</h3>
+          <ul>
+            <li>Pedidos a domicilio o para recoger, con envío a cocina</li>
+            <li>Reservas de mesas, habitaciones, citas y eventos</li>
+            <li>Cotizaciones, preguntas frecuentes y horarios</li>
+            <li>Encuestas de satisfacción y campañas de regreso</li>
+          </ul>
+        </div>
+        <div class="cap">
+          <h3>CRM e integraciones</h3>
+          <ul>
+            <li>CRM a la medida o conexión con el que ya usas</li>
+            <li>Google Sheets, Calendar, Gmail y WhatsApp</li>
+            <li>Punto de venta, cocina, agenda o sistema propio por API</li>
+            <li>Tablero del dueño con métricas claras</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO SE IMPLEMENTA -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Cómo lo montamos</p>
+        <h2>De la idea al piloto, <em>sin enredos.</em></h2>
+        <p class="lead">Empezamos con un proceso acotado (por ejemplo, las llamadas de pedidos) y lo hacemos crecer cuando ya está funcionando y midiendo resultados.</p>
+      </div>
+      <div class="impl">
+        <article class="impl-step">
+          <b>01</b>
+          <h3>Diagnóstico</h3>
+          <p>Mapeamos las llamadas y mensajes que más recibes, qué información das y dónde se te escapan clientes.</p>
+        </article>
+        <article class="impl-step">
+          <b>02</b>
+          <h3>Guion y tono</h3>
+          <p>Entrenamos al asistente con tu menú, precios, horarios, políticas y la personalidad de tu marca.</p>
+        </article>
+        <article class="impl-step">
+          <b>03</b>
+          <h3>Integración</h3>
+          <p>Conectamos WhatsApp, tu CRM, cocina, agenda o punto de venta. Si tu sistema es propio, lo enlazamos por API.</p>
+        </article>
+        <article class="impl-step">
+          <b>04</b>
+          <h3>Pruebas y lanzamiento</h3>
+          <p>Hacemos pruebas con casos reales, medimos y ajustamos. Cuando está listo, se prende y tú ves el tablero.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap cta-grid">
+      <div>
+        <h2>¿Lo montamos <br>en tu negocio?</h2>
+        <p>Cuéntanos qué tipo de llamadas o mensajes recibes más y cuántas personas atienden hoy. Te decimos con claridad qué se puede automatizar, qué conviene dejar en manos de tu equipo y cuánto toma el piloto.</p>
+        <a class="btn" data-wa="Hola, me interesa una automatización con CRM para mi negocio. ¿Me ayudan a cotizarla?" href="https://wa.me/525619219350" target="_blank" rel="noopener">Cotizar mi automatización ↗</a>
+      </div>
+      <aside class="cta-card">
+        <h3>Lo que te llevas</h3>
+        <ul>
+          <li>Asistente entrenado con tu información y tu tono</li>
+          <li>Flujo conectado a WhatsApp y a tu CRM</li>
+          <li>Tablero sencillo para ver llamadas, pedidos y clientes</li>
+          <li>Capacitación para tu equipo y soporte para ajustes</li>
+        </ul>
+        <a href="../../index.html#contacto">Ver más servicios de El Diablo de Riosucio →</a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../../img/logos/logo-completo-horizontal-blanco.png" alt="El Diablo de Riosucio — Publicidad digital impresa">
+    <p><a href="../../index.html">El Diablo de Riosucio</a> · Publicidad digital impresa · Diseño, software y automatización con toque humano. WhatsApp <a href="https://wa.me/525619219350" target="_blank" rel="noopener">+52 561 921 9350</a>.</p>
+    <p class="foot-note">Demo ilustrativa. Los negocios, nombres, conversaciones y cifras mostrados son ejemplos para explicar el servicio; no corresponden a clientes reales. La implementación real se diseña a la medida de cada empresa.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const WHATSAPP = "525619219350";
+
+  const SCENARIOS = {
+    pizzeria: {
+      biz: "Pizzería Don Diablo",
+      avatar: "PD",
+      subtitle: "Llamada entrante · Asistente automático",
+      caller: "Ana López",
+      phone: "+52 55 1234 5678",
+      customer: true,
+      caption: "Ejemplo: una clienta llama para pedir dos pizzas. El asistente contesta, toma el pedido y lo confirma por WhatsApp.",
+      orderLabel: "Pedido capturado",
+      orderMainLabel: "Pedido #1042 · Para entrega",
+      orderMain: "2 pizzas grandes + envío a domicilio",
+      extra1: ["Dirección", "Calle Hidalgo 12, Centro"],
+      extra2: ["Pago", "Tarjeta al recibir"],
+      itemsLabel: "Detalle",
+      items: [
+        ["1 Pizza grande de pepperoni", "$179"],
+        ["1 Pizza grande de margarita", "$149"],
+        ["Envío a domicilio", "$30"]
+      ],
+      totalLabel: "Total del pedido",
+      total: "$358",
+      steps: ["Contestó la llamada", "Entendió y capturó el pedido", "Envió el pedido a cocina", "Registró al cliente en el CRM", "Mandó confirmación por WhatsApp"],
+      stepAt: [0, 2, 4, 6, 6],
+      dialog: [
+        ["bot", "¡Hola! Buenas tardes, Pizzería Don Diablo. ¿En qué te ayudo?"],
+        ["cliente", "Hola, quiero una pizza grande de pepperoni y una grande de margarita."],
+        ["bot", "¡Claro! ¿Para recoger o a domicilio?"],
+        ["cliente", "A domicilio, a la calle Hidalgo 12, colonia Centro."],
+        ["bot", "Perfecto. Serían $358 con envío. ¿Confirmo tu pedido y te lo mando por WhatsApp?"],
+        ["cliente", "Sí, por favor. Pago con tarjeta al recibir."],
+        ["bot", "¡Listo, Ana! Pedido #1042 confirmado. Te llega en 30 a 35 minutos. ¡Gracias!"]
+      ],
+      crmLast: "Pedido #1042 · $358",
+      crmChannel: "Llamada telefónica",
+      crmNote: "Cliente frecuente. Pide pepperoni grande. Dirección: Calle Hidalgo 12, Centro. Pago con tarjeta.",
+      crmTags: ["Cliente frecuente", "Le gusta el pepperoni", "Pide a domicilio"],
+      wa: "“Hola Ana, tu pedido #1042 está confirmado: 2 pizzas grandes + envío. Total $358. Llega en 30–35 min. Te avisamos cuando salga.”",
+      crmName: "Ana López"
+    },
+    hotel: {
+      biz: "Hotel Mirador del Bosque",
+      avatar: "HM",
+      subtitle: "Llamada entrante · Asistente de reservas",
+      caller: "Carlos Ruiz",
+      phone: "+52 55 8765 4321",
+      customer: false,
+      caption: "Ejemplo: un huésped llama para reservar un fin de semana de aniversario. El asistente cotiza, aparta y manda el link de pago.",
+      orderLabel: "Reserva capturada",
+      orderMainLabel: "Reserva #P-204 · 2 noches",
+      orderMain: "Habitación King con vista al bosque",
+      extra1: ["Fechas", "Vie 11 – Dom 13 de junio"],
+      extra2: ["Huéspedes", "2 adultos · Aniversario"],
+      itemsLabel: "Detalle de la reserva",
+      items: [
+        ["Noche 1 · Habitación King", "$1,850"],
+        ["Noche 2 · Habitación King", "$1,850"],
+        ["Desayuno buffet incluido", "$0"]
+      ],
+      totalLabel: "Total de la estancia",
+      total: "$3,700",
+      steps: ["Contestó la llamada", "Consultó disponibilidad", "Cotizó y apartó la habitación", "Registró al huésped en el CRM", "Mandó link de pago por WhatsApp"],
+      stepAt: [0, 2, 4, 6, 6],
+      dialog: [
+        ["bot", "¡Hola! Gracias por llamar al Hotel Mirador del Bosque. ¿En qué puedo ayudarle?"],
+        ["cliente", "Buenas tardes. Quiero reservar una habitación para nuestro aniversario, del 11 al 13 de junio."],
+        ["bot", "¡Felicidades por el aniversario! Tenemos habitación King con vista al bosque a $1,850 la noche. ¿Le confirmo las dos noches?"],
+        ["cliente", "Sí, me parece perfecto. ¿Incluye desayuno?"],
+        ["bot", "Sí, desayuno buffet para dos incluido. Serían $3,700 en total. ¿La aparto a su nombre?"],
+        ["cliente", "Sí, confirmo. Carlos Ruiz."],
+        ["bot", "¡Listo, Carlos! Reserva #P-204 confirmada. Le acabo de enviar el link de pago por WhatsApp. ¡Los esperamos!"]
+      ],
+      crmLast: "Reserva #P-204 · $3,700",
+      crmChannel: "Llamada telefónica",
+      crmNote: "Viaja en pareja para celebrar aniversario. Prefiere vista al bosque. Enviar promoción de spa antes de su llegada.",
+      crmTags: ["Huésped nuevo", "Aniversario", "Vista al bosque"],
+      wa: "“Hola Carlos, tu reserva #P-204 está apartada: 2 noches del 11 al 13 de junio, habitación King con desayuno incluido. Total $3,700. Aquí está tu link de pago.”",
+      crmName: "Carlos Ruiz"
+    },
+    restaurante: {
+      biz: "Restaurante La Brasa",
+      avatar: "LB",
+      subtitle: "Llamada entrante · Asistente de reservas",
+      caller: "Familia Hernández",
+      phone: "+52 55 2468 1357",
+      customer: false,
+      caption: "Ejemplo: una familia reserva mesa para un cumpleaños. El asistente verifica disponibilidad, anota el festejo y confirma.",
+      orderLabel: "Reserva capturada",
+      orderMainLabel: "Mesa #R-118 · Sábado 20 de marzo",
+      orderMain: "Mesa para 6 personas · 8:30 pm",
+      extra1: ["Ocasión", "Cumpleaños de la abuela"],
+      extra2: ["Zona", "Terraza · Junto a la ventana"],
+      itemsLabel: "Detalle de la reserva",
+      items: [
+        ["Reserva de mesa (sin costo)", "$0"],
+        ["Pastel personalizado (opcional)", "Se confirma en mesa"],
+        ["Servicio en terraza", "$0"]
+      ],
+      totalLabel: "Apartado",
+      total: "$0",
+      steps: ["Contestó la llamada", "Revisó disponibilidad", "Apartó la mesa y la ocasión", "Registró preferencias en el CRM", "Mandó confirmación por WhatsApp"],
+      stepAt: [0, 2, 4, 6, 6],
+      dialog: [
+        ["bot", "¡Hola! Buenas tardes, Restaurante La Brasa. ¿En qué le puedo atender?"],
+        ["cliente", "Hola, quiero reservar una mesa para 6 el sábado, es el cumpleaños de mi abuela."],
+        ["bot", "¡Muchas felicidades a la abuela! Tengo mesa para 6 en la terraza a las 8:30 pm. ¿Le acomoda?"],
+        ["cliente", "Sí, perfecto. ¿Podemos llevar un pastel?"],
+        ["bot", "Claro que sí. Lo anoto para preparar la mesa y la vela. ¿A nombre de quién hago la reserva?"],
+        ["cliente", "Familia Hernández."],
+        ["bot", "¡Listo! Mesa #R-118 para 6 personas, sábado 20 de marzo a las 8:30 pm, terraza. Ya les mandé la confirmación por WhatsApp. ¡Los esperamos!"]
+      ],
+      crmLast: "Reserva #R-118 · Mesa para 6",
+      crmChannel: "Llamada telefónica",
+      crmNote: "Celebración de cumpleaños. Llevan pastel propio. Prefieren terraza. Familias con niños.",
+      crmTags: ["Reserva familiar", "Cumpleaños", "Terraza"],
+      wa: "“¡Hola Familia Hernández! Su mesa #R-118 está confirmada: sábado 20 de marzo, 8:30 pm, terraza, 6 personas. Anotamos el cumpleaños y el pastel. ¡Los esperamos!”",
+      crmName: "Familia Hernández"
+    }
+  };
+
+  const chat = document.getElementById("chat");
+  const stepsEl = document.getElementById("steps");
+  const playBtn = document.getElementById("playBtn");
+  const restartBtn = document.getElementById("restartBtn");
+  const callTimer = document.getElementById("callTimer");
+  const callStatus = document.getElementById("callStatus");
+  const callStatusText = document.getElementById("callStatusText");
+  const callBiz = document.getElementById("callBiz");
+  const callSub = document.getElementById("callSub");
+  const callAvatar = document.getElementById("callAvatar");
+  const orderLabel = document.getElementById("orderLabel");
+  const orderState = document.getElementById("orderState");
+  const orderMain = document.getElementById("orderMain");
+  const orderExtra1 = document.getElementById("orderExtra1");
+  const orderExtra2 = document.getElementById("orderExtra2");
+  const orderItemsWrap = document.getElementById("orderItemsWrap");
+  const orderItems = document.getElementById("orderItems");
+  const orderTotalLabel = document.getElementById("orderTotalLabel");
+  const orderTotal = document.getElementById("orderTotal");
+  const crmState = document.getElementById("crmState");
+  const crmName = document.getElementById("crmName");
+  const crmPhone = document.getElementById("crmPhone");
+  const crmLast = document.getElementById("crmLast");
+  const crmChannel = document.getElementById("crmChannel");
+  const crmNote = document.getElementById("crmNote");
+  const crmTags = document.getElementById("crmTags");
+  const waBox = document.getElementById("waBox");
+  const waText = document.getElementById("waText");
+  const phoneCaption = document.getElementById("phoneCaption");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let current = "pizzeria";
+  let runId = 0;
+  let timerId = null;
+  let startedAt = 0;
+  let playing = false;
+
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function stopTimer(){
+    if (timerId){ clearInterval(timerId); timerId = null; }
+  }
+  function startTimer(){
+    stopTimer();
+    startedAt = Date.now();
+    callTimer.textContent = "00:00";
+    if (reduced) return;
+    timerId = setInterval(() => {
+      const sec = Math.floor((Date.now() - startedAt) / 1000);
+      callTimer.textContent = pad(Math.floor(sec / 60)) + ":" + pad(sec % 60);
+    }, 500);
+  }
+
+  function renderSteps(sc){
+    stepsEl.innerHTML = "";
+    sc.steps.forEach((label, i) => {
+      const li = document.createElement("li");
+      li.className = "step";
+      li.dataset.i = i;
+      li.innerHTML = '<span class="dot" aria-hidden="true"></span><span>' + label + '</span><em>hecho</em>';
+      stepsEl.appendChild(li);
+    });
+  }
+
+  function resetPanels(sc){
+    orderLabel.textContent = sc.orderLabel;
+    orderState.textContent = "esperando llamada";
+    orderMain.innerHTML = '<b class="sum-empty">Aquí verás ' + (current === "pizzeria" ? "el pedido" : "la reserva") + ' completa en cuanto el asistente la capture.</b>';
+    orderExtra1.innerHTML = '<small>—</small><b class="sum-empty">—</b>';
+    orderExtra2.innerHTML = '<small>—</small><b class="sum-empty">—</b>';
+    orderItemsWrap.hidden = true;
+    orderItems.innerHTML = "";
+    crmState.textContent = "sin actualizar";
+    crmName.textContent = "—";
+    crmPhone.textContent = "—";
+    crmLast.textContent = "—";
+    crmChannel.textContent = "—";
+    crmNote.textContent = "Cuando termine la llamada, aquí se guarda la ficha completa.";
+    crmTags.innerHTML = "";
+    waBox.hidden = true;
+    waText.textContent = "";
+  }
+
+  function fillPanels(sc){
+    orderState.textContent = "capturado ✓";
+    orderLabel.textContent = sc.orderLabel;
+    orderMain.innerHTML = '<small>' + sc.orderMainLabel + '</small><b>' + sc.orderMain + '</b>';
+    orderExtra1.innerHTML = '<small>' + sc.extra1[0] + '</small><b>' + sc.extra1[1] + '</b>';
+    orderExtra2.innerHTML = '<small>' + sc.extra2[0] + '</small><b>' + sc.extra2[1] + '</b>';
+    orderItems.innerHTML = "";
+    sc.items.forEach(it => {
+      const li = document.createElement("li");
+      li.innerHTML = "<span>" + it[0] + "</span><b>" + it[1] + "</b>";
+      orderItems.appendChild(li);
+    });
+    orderTotalLabel.textContent = sc.totalLabel;
+    orderTotal.textContent = sc.total;
+    orderItemsWrap.hidden = false;
+
+    crmState.textContent = "actualizado ✓";
+    crmName.textContent = sc.crmName;
+    crmPhone.textContent = sc.phone;
+    crmLast.textContent = sc.crmLast;
+    crmChannel.textContent = sc.crmChannel;
+    crmNote.textContent = sc.crmNote;
+    crmTags.innerHTML = "";
+    sc.crmTags.forEach((t, i) => {
+      const s = document.createElement("span");
+      s.className = "tag" + (i === 0 ? " hot" : "");
+      s.textContent = t;
+      crmTags.appendChild(s);
+    });
+
+    waText.textContent = sc.wa;
+    waBox.hidden = false;
+  }
+
+  function turnOnStep(sc, upto){
+    sc.steps.forEach((label, i) => {
+      if (sc.stepAt[i] <= upto){
+        const el = stepsEl.querySelector('.step[data-i="' + i + '"]');
+        if (el && !el.classList.contains("is-on")){
+          el.classList.add("is-on");
+          el.querySelector("em").textContent = i === sc.stepAt[i] && sc.stepAt[i] === upto ? "hecho" : "hecho";
+        }
+      }
+    });
+  }
+
+  function showAllImmediate(sc){
+    chat.innerHTML = "";
+    sc.dialog.forEach(([who, text]) => appendMsg(who, text));
+    stepsEl.querySelectorAll(".step").forEach(s => s.classList.add("is-on"));
+    fillPanels(sc);
+    callStatus.classList.add("is-done");
+    callStatusText.textContent = "Llamada atendida ✓";
+    callTimer.textContent = "00:38";
+    playBtn.textContent = "▶ Reproducir de nuevo";
+    playing = false;
+  }
+
+  function appendMsg(who, text){
+    const div = document.createElement("div");
+    div.className = "msg " + who;
+    const tag = who === "bot" ? "Asistente" : "Cliente";
+    const small = document.createElement("small");
+    small.textContent = tag;
+    div.appendChild(small);
+    div.appendChild(document.createTextNode(text));
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function startScenario(name, useImmediate){
+    const sc = SCENARIOS[name];
+    current = name;
+    runId++;
+    const myRun = runId;
+    stopTimer();
+    playing = true;
+
+    // UI cabecera
+    callBiz.textContent = sc.biz;
+    callSub.textContent = sc.subtitle;
+    callAvatar.textContent = sc.avatar;
+    phoneCaption.textContent = sc.caption;
+    callStatus.classList.remove("is-done");
+    callStatusText.textContent = "En llamada · contestó el asistente";
+    chat.innerHTML = "";
+    resetPanels(sc);
+    renderSteps(sc);
+    playBtn.textContent = "▶ Reproduciendo…";
+    playBtn.disabled = false;
+
+    document.querySelectorAll(".sim-tab").forEach(t => {
+      const on = t.dataset.scenario === name;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+
+    if (useImmediate || reduced){
+      showAllImmediate(sc);
+      return;
+    }
+
+    startTimer();
+    let t = 500;
+
+    sc.dialog.forEach(([who, text], idx) => {
+      // burbuja de "escribiendo" antes de la respuesta del asistente
+      if (who === "bot"){
+        const typingDelay = 520;
+        window.setTimeout(() => {
+          if (myRun !== runId) return;
+          const typing = document.createElement("div");
+          typing.className = "typing";
+          typing.innerHTML = "<i></i><i></i><i></i>";
+          chat.appendChild(typing);
+          chat.scrollTop = chat.scrollHeight;
+        }, t - 360);
+        t += typingDelay - 360;
+        window.setTimeout(() => {
+          if (myRun !== runId) return;
+          const typing = chat.querySelector(".typing");
+          if (typing) typing.remove();
+        }, t - 10);
+      }
+      window.setTimeout(() => {
+        if (myRun !== runId) return;
+        appendMsg(who, text);
+        turnOnStep(sc, idx);
+        if (idx === sc.dialog.length - 1){
+          window.setTimeout(() => {
+            if (myRun !== runId) return;
+            fillPanels(sc);
+            callStatus.classList.add("is-done");
+            callStatusText.textContent = "Llamada atendida ✓";
+            stopTimer();
+            playing = false;
+            playBtn.textContent = "▶ Reproducir de nuevo";
+          }, 650);
+        }
+      }, t);
+      t += (who === "bot" ? 1500 : 1250) + 200;
+    });
+  }
+
+  // Controles
+  document.querySelectorAll(".sim-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      startScenario(tab.dataset.scenario, false);
+    });
+  });
+  playBtn.addEventListener("click", () => {
+    if (playing) return;
+    startScenario(current, false);
+  });
+  restartBtn.addEventListener("click", () => startScenario(current, false));
+
+  // data-wa → WhatsApp real
+  document.querySelectorAll("[data-wa]").forEach(el => {
+    el.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(el.dataset.wa);
+  });
+
+  // Auto-inicio de la demo (una vez al cargar)
+  renderSteps(SCENARIOS.pizzeria);
+  resetPanels(SCENARIOS.pizzeria);
+  window.setTimeout(() => startScenario("pizzeria", false), reduced ? 0 : 700);
+})();
+</script>
+</body>
+</html>

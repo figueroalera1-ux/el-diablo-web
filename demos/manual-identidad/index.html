@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>Manual de identidad gráfica · El Diablo de Riosucio</title>
+<meta name="description" content="Manual de identidad gráfica de El Diablo de Riosucio: versiones del logo, colores, tipografía, usos correctos y guía para registrar tu marca ante el IMPI. Demo hecha a medida.">
+<link rel="icon" type="image/svg+xml" href="../../img/logos/FAVCON.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/logos/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/logos/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Bowlby+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0908;
+    --ink-2:#1D1916;
+    --paper:#F4EFE6;
+    --paper-2:#E8E1D6;
+    --card:#FFFDF8;
+    --orange:#E25328;
+    --orange-2:#F0714A;
+    --orange-deep:#B23A15;
+    --muted:#6E655B;
+    --line:rgba(10,9,8,.18);
+    --display:'Bowlby One', Impact, 'Arial Black', sans-serif;
+    --sans:'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --greca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='24' viewBox='0 0 52 24'%3E%3Cpath d='M0 21.5H9V5.5H43V18.5H22V11.5H33' fill='none' stroke='%23E25328' stroke-width='3'/%3E%3Cpath d='M43 2.5H52' fill='none' stroke='%23E25328' stroke-width='3'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:82px}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button,input{font:inherit}
+  ::selection{background:var(--orange);color:var(--ink)}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ===== HEADER ===== */
+  .top{position:sticky;top:0;z-index:80;background:var(--ink);border-bottom:3px solid var(--orange)}
+  .top .wrap{display:flex;align-items:center;gap:18px;padding-top:11px;padding-bottom:11px}
+  .top-brand{display:flex;align-items:center;text-decoration:none;flex:0 0 auto}
+  .top-brand img{height:46px;width:auto}
+  .top-tag{font-size: 11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#CFC6BA;border-left:2px solid rgba(244,239,230,.25);padding-left:16px;line-height:1.45}
+  .top-tag b{display:block;color:var(--orange-2)}
+  .top-back{margin-left:auto;font-size: 11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:2px;white-space:nowrap}
+  .top-back:hover{color:var(--orange-2)}
+
+  /* ===== BOTONES ===== */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:3px solid var(--ink);background:var(--orange);color:var(--ink);text-decoration:none;font-weight:900;font-size:12px;letter-spacing:.09em;text-transform:uppercase;padding:13px 20px;border-radius:12px 14px 11px 13px;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease,background .15s ease;line-height:1.1}
+  .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+  .btn.ink{background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 var(--orange)}
+  .btn.ink:hover{box-shadow:3px 3px 0 var(--orange)}
+  .btn.paper{background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 var(--orange)}
+  .btn.paper:hover{box-shadow:3px 3px 0 var(--orange)}
+  .btn.sm{padding:9px 14px;font-size: 11px}
+  .btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+  /* ===== PORTADA ===== */
+  .cover{position:relative;background:var(--ink);color:var(--paper);padding:74px 0 66px;overflow:clip}
+  .cover::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:var(--ink) var(--greca) repeat-x;background-size:52px 24px;border-bottom:2px solid rgba(244,239,230,.12)}
+  .cover::after{content:"";position:absolute;right:-140px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(226,83,40,.22);pointer-events:none}
+  .cover .wrap{position:relative;z-index:2}
+  .cover-kicker{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--orange-2);margin:14px 0 20px}
+  .cover-kicker::before{content:"";width:26px;height:2.5px;background:var(--orange)}
+  .cover h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,94px);line-height:.94;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 22px;max-width:900px}
+  .cover h1 em{font-style:normal;color:var(--orange)}
+  .cover-lead{max-width:620px;font-size:clamp(16px,1.6vw,19px);line-height:1.62;color:#D0C7BB;margin:0 0 30px}
+  .cover-meta{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0;padding:0}
+  .cover-meta li{font-size: 11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border:2px solid rgba(244,239,230,.34);border-radius:999px;padding:6px 12px;color:var(--paper)}
+  .cover-meta li:first-child{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+
+  /* índice */
+  .toc{background:var(--ink-2);border-bottom:3px solid var(--ink);border-top:2px solid rgba(244,239,230,.12);position:relative;z-index:3}
+  .toc .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+  .toc .wrap::-webkit-scrollbar{display:none}
+  .toc a{flex:0 0 auto;text-decoration:none;color:var(--paper);font-size: 11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:2px solid rgba(244,239,230,.24);border-radius:999px;padding:6px 12px;white-space:nowrap;transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .toc a:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+
+  /* ===== SECCIONES ===== */
+  .sec{padding:72px 0;border-bottom:3px solid var(--ink);position:relative}
+  .sec.kraft{background:var(--paper-2)}
+  .sec.dark{background:var(--ink);color:var(--paper);border-bottom-color:var(--orange)}
+  .num{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-deep);margin:0 0 12px}
+  .num b{display:inline-grid;place-items:center;min-width:30px;height:26px;padding:0 7px;border:2px solid var(--ink);background:var(--orange);color:var(--ink);border-radius:8px 10px 7px 9px;font-family:var(--display);font-weight:400;font-size:12px;letter-spacing:0}
+  .sec.dark .num{color:var(--orange-2)}
+  .sec.dark .num b{border-color:var(--paper);background:var(--orange);color:var(--ink)}
+  .sec h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.6vw,58px);line-height:.98;letter-spacing:-.008em;text-transform:uppercase;margin:0 0 16px;max-width:900px}
+  .sec h2 em{font-style:normal;color:var(--orange)}
+  .sec .lead{max-width:680px;font-size:clamp(15.5px,1.5vw,17.5px);line-height:1.64;color:#40382F;margin:0}
+  .sec.dark .lead{color:#D0C7BB}
+  .sec-head{margin-bottom:36px}
+
+  /* 01 por qué */
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+  .why-card{background:var(--card);border:3px solid var(--ink);border-radius:18px 14px 20px 13px;box-shadow:7px 7px 0 var(--ink);padding:26px 24px 22px}
+  .why-card:nth-child(2){box-shadow:7px 7px 0 var(--orange)}
+  .why-card span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:2.5px solid var(--ink);background:var(--orange);font-family:var(--display);font-size:19px;margin-bottom:12px}
+  .why-card h3{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.05;text-transform:uppercase;margin:0 0 8px}
+  .why-card p{font-size:14.5px;line-height:1.62;color:#40382F;margin:0}
+  .why-card p b{color:var(--ink)}
+  .why-quote{margin:28px 0 0;padding:20px 24px;border-left:6px solid var(--orange);background:var(--card);border-top:2px solid var(--ink);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);border-radius:0 16px 16px 0;font-size:15px;line-height:1.65;color:#40382F;max-width:780px}
+  .why-quote b{font-weight:900;color:var(--ink)}
+
+  /* 02 versiones */
+  .vers-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .ver{background:var(--card);border:3px solid var(--ink);border-radius:18px 14px 20px 13px;box-shadow:7px 7px 0 var(--ink);padding:22px 20px 20px;display:flex;flex-direction:column;gap:10px}
+  .ver.wide{grid-column:1/-1}
+  .ver:nth-child(3){box-shadow:7px 7px 0 var(--orange)}
+  .ver-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size: 11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep)}
+  .ver-top em{font-style:normal;border:1.5px solid var(--ink);border-radius:999px;padding:2px 8px;color:var(--ink);background:var(--paper)}
+  .ver h3{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.05;text-transform:uppercase;margin:0}
+  .ver p{font-size:13.5px;line-height:1.58;color:#40382F;margin:0}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .tile{display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:13px;min-height:172px;padding:16px 14px;position:relative}
+  .tile.t-light{background:#FFFDF8}
+  .tile.t-dark{background:var(--ink)}
+  .tile img{max-width:88%;max-height:128px;width:auto;height:auto}
+  .tile.wide-img img{max-height:108px}
+  .tile-cap{display:flex;justify-content:space-between;gap:8px;font-size: 11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:-4px}
+  .tile-cap span:last-child{color:var(--orange-deep)}
+  .vers-note{display:flex;gap:12px;align-items:flex-start;margin-top:26px;background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.6;color:#40382F;max-width:860px}
+  .vers-note b{color:var(--ink)}
+  .vers-note .x{flex:0 0 auto;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--orange);font-weight:900;font-size:13px;margin-top:1px}
+
+  /* 03 color */
+  .swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+  .sw{background:var(--card);border:3px solid var(--ink);border-radius:16px 13px 18px 12px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+  .sw:nth-child(even){box-shadow:6px 6px 0 var(--orange)}
+  .sw i{display:block;height:92px;border-bottom:3px solid var(--ink)}
+  .sw-info{padding:12px 13px 13px}
+  .sw-info b{display:block;font-family:var(--display);font-weight:400;font-size:15px;line-height:1.1;text-transform:uppercase}
+  .sw-info code{display:block;font-family:var(--sans);font-size:12px;font-weight:800;margin-top:4px;letter-spacing:.03em}
+  .sw-info span{display:block;font-size: 11px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+  .color-note{margin:24px 0 0;font-size:13px;line-height:1.65;color:#40382F;border-left:5px solid var(--orange);padding:4px 0 4px 14px;max-width:780px}
+  .color-note b{color:var(--ink)}
+
+  /* 04 tipografía */
+  .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+  .type-card{background:var(--card);border:3px solid var(--ink);border-radius:18px 14px 20px 13px;box-shadow:7px 7px 0 var(--ink);padding:24px 22px 20px}
+  .type-card:nth-child(2){box-shadow:7px 7px 0 var(--orange)}
+  .type-card .aa{font-size:clamp(62px,8vw,96px);line-height:.9;margin:0 0 10px;color:var(--ink)}
+  .type-card.display .aa{font-family:var(--display);font-weight:400}
+  .type-card.sans .aa{font-family:var(--sans);font-weight:900;letter-spacing:-.04em}
+  .type-card h3{font-family:var(--display);font-weight:400;font-size:20px;text-transform:uppercase;margin:0 0 4px}
+  .type-card .meta{font-size: 11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep);margin:0 0 10px}
+  .type-card .alphabet{font-size:13.5px;line-height:1.55;color:#40382F;margin:0 0 12px;overflow-wrap:anywhere}
+  .type-card.display .alphabet{font-family:var(--display);font-weight:400;font-size:15px;line-height:1.5}
+  .type-uses{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .type-uses span{font-size: 11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:4px 9px;background:var(--paper)}
+
+  /* 05 reglas */
+  .rules-ok{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+  .rule-ok{background:var(--card);border:3px solid var(--ink);border-radius:16px 13px 18px 12px;padding:14px 14px 14px;display:flex;flex-direction:column;gap:9px}
+  .rule-ok .tile{min-height:132px}
+  .rule-ok .tile img{max-height:84px}
+  .rule-ok p{font-size:12px;line-height:1.5;color:#40382F;margin:0;display:flex;gap:7px;align-items:flex-start}
+  .rule-ok p b{flex:0 0 auto;display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--ink);color:var(--paper);font-size: 11px;margin-top:1px}
+  .rules-no{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+  .rule-no{display:flex;gap:12px;align-items:flex-start;background:rgba(10,9,8,.05);border:2px dashed var(--ink);border-radius:13px;padding:13px 15px;font-size:13.5px;line-height:1.55;color:#40382F}
+  .rule-no::before{content:"✗";flex:0 0 auto;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--orange);border:2px solid var(--ink);color:var(--ink);font-weight:900;font-size:12px;margin-top:1px}
+  .rule-no b{color:var(--ink)}
+  .clearspace{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;margin-top:26px;align-items:center;background:var(--card);border:3px solid var(--ink);border-radius:18px 14px 20px 13px;box-shadow:7px 7px 0 var(--ink);padding:22px}
+  .cs-demo{position:relative;background:#FFFDF8;border:2px dashed var(--orange);border-radius:10px;padding:34px 30px;display:grid;place-items:center;overflow:hidden}
+  .cs-demo::before,.cs-demo::after{content:"";position:absolute;background:rgba(226,83,40,.22)}
+  .cs-demo::before{left:0;right:0;top:16px;height:2px}
+  .cs-demo::after{top:0;bottom:0;left:16px;width:2px}
+  .cs-demo img{max-height:84px;width:auto;position:relative;z-index:2}
+  .cs-demo span{position:absolute;left:22px;top:6px;font-size: 11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-deep)}
+  .clearspace h3{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.05;text-transform:uppercase;margin:0 0 8px}
+  .clearspace p{font-size:14px;line-height:1.62;color:#40382F;margin:0 0 8px}
+  .clearspace p:last-child{margin:0}
+  .clearspace ul{margin:10px 0 0;padding:0 0 0 18px;font-size:13.5px;line-height:1.65;color:#40382F}
+
+  /* 06 aplicaciones */
+  .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px}
+  .app-card{background:var(--card);border:3px solid var(--ink);border-radius:18px 14px 20px 13px;box-shadow:7px 7px 0 var(--ink);padding:16px;display:flex;flex-direction:column;gap:12px}
+  .app-card:nth-child(2n){box-shadow:7px 7px 0 var(--orange)}
+  .app-card h3{font-family:var(--display);font-weight:400;font-size:18px;text-transform:uppercase;line-height:1.05;margin:0}
+  .app-card p{font-size:12.5px;line-height:1.55;color:var(--muted);margin:0}
+  .mock{border:2.5px solid var(--ink);border-radius:14px;min-height:228px;position:relative;overflow:hidden;display:grid;place-items:center;padding:18px}
+  .mock.paper{background:#FFFDF8;background-image:radial-gradient(rgba(10,9,8,.1) 1.2px, transparent 1.4px);background-size:18px 18px}
+  .mock.ink{background:var(--ink);background-image:radial-gradient(rgba(244,239,230,.14) 1.2px, transparent 1.4px);background-size:18px 18px}
+  .mock-biz{width:min(300px,92%);aspect-ratio:1.68;background:#FFFDF8;border:2px solid var(--ink);border-radius:8px;padding:15px 16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:6px 6px 0 var(--orange)}
+  .mock-biz img{height:46px;width:auto;max-width:100%;object-fit:contain;object-position:left center}
+  .mock-biz-line{border-top:2px solid var(--orange);padding-top:6px;display:flex;justify-content:space-between;gap:10px;font-size:7.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);line-height:1.45}
+  .mock-post{width:min(196px,80%);aspect-ratio:1;background:var(--ink);border:2px solid var(--ink);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:6px 6px 0 var(--orange);padding:14px}
+  .mock-post img{max-height:122px;width:auto}
+  .mock-post span{font-size:7px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);text-align:center}
+  .mock-sticker{width:min(178px,72%);aspect-ratio:1;border-radius:50%;background:var(--ink);border:3px solid var(--paper);outline:2.5px solid var(--ink);display:grid;place-items:center;padding:22px;box-shadow:6px 6px 0 var(--orange)}
+  .mock-sticker img{max-height:106px;width:auto}
+  .mock-sign{width:min(290px,94%);background:#FFFDF8;border:2px solid var(--ink);border-radius:8px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:6px 6px 0 var(--ink)}
+  .mock-sign img{height:50px;width:auto;flex:0 0 auto}
+  .mock-sign div{font-size:8px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;line-height:1.55;color:var(--muted);border-left:2px solid var(--orange);padding-left:11px}
+
+  /* 07 IMPI */
+  .impi-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:26px;align-items:start;margin-top:34px}
+  .impi-steps{display:grid;gap:14px}
+  .impi-step{display:grid;grid-template-columns:auto 1fr;gap:16px;background:var(--card);border:3px solid var(--ink);border-radius:16px 13px 18px 12px;padding:18px 20px 18px 18px;box-shadow:6px 6px 0 var(--ink)}
+  .impi-step:nth-child(even){box-shadow:6px 6px 0 var(--orange)}
+  .impi-step > b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--orange-2);font-family:var(--display);font-weight:400;font-size:15px;border:2px solid var(--ink)}
+  .impi-step h3{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.06;text-transform:uppercase;margin:0 0 4px}
+  .impi-step p{font-size:13.5px;line-height:1.62;color:#40382F;margin:0 0 6px}
+  .impi-step p:last-child{margin:0}
+  .impi-step p b{color:var(--ink)}
+  .impi-step small{display:block;font-size:11px;line-height:1.55;color:var(--muted);margin-top:4px}
+  .class-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+  .class-chip{display:inline-flex;flex-direction:column;gap:1px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);padding:7px 10px;font-size: 11px;line-height:1.42;font-weight:600;color:#40382F;max-width:230px}
+  .class-chip b{font-size: 11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--orange-deep)}
+  .impi-side{display:grid;gap:18px;position:sticky;top:86px}
+  .check-card{background:var(--card);border:3px solid var(--ink);border-radius:18px 14px 20px 13px;box-shadow:8px 8px 0 var(--ink);padding:22px 20px}
+  .check-card h3{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.05;text-transform:uppercase;margin:0 0 4px}
+  .check-card .check-sub{font-size:11.5px;line-height:1.5;color:var(--muted);margin:0 0 14px}
+  .check-progress{height:10px;border:2px solid var(--ink);border-radius:99px;background:var(--paper);overflow:hidden;margin-bottom:12px}
+  .check-progress i{display:block;height:100%;width:0;background:var(--orange);transition:width .25s ease}
+  .check-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  .check-list li{border-bottom:1.5px dashed rgba(10,9,8,.16);padding:7px 0}
+  .check-list li:last-child{border-bottom:0}
+  .check-list label{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;font-weight:600;color:#40382F;cursor:pointer}
+  .check-list input{width:18px;height:18px;flex:0 0 auto;accent-color:#E25328;margin:2px 0 0}
+  .check-list label span{transition:color .15s ease}
+  .check-list input:checked + span{text-decoration:line-through;color:var(--muted)}
+  .check-count{font-size: 11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-deep);margin:12px 0 0}
+  .impi-warn{background:var(--ink);color:var(--paper);border:3px solid var(--ink);border-radius:16px 13px 18px 12px;box-shadow:6px 6px 0 var(--orange);padding:18px 18px;font-size:12.5px;line-height:1.65}
+  .impi-warn b{color:var(--orange-2)}
+  .impi-warn p{margin:0 0 8px}
+  .impi-warn p:last-child{margin:0}
+  .impi-warn .r{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--orange);color:var(--ink);font-weight:900;font-size:13px;margin-right:5px;line-height:1}
+  .impi-src{font-size:11px;line-height:1.62;color:var(--muted);margin:0}
+  .impi-src a{color:var(--orange-deep);font-weight:800}
+
+  /* CTA */
+  .cta{background:var(--ink);color:var(--paper);padding:66px 0;position:relative;overflow:clip}
+  .cta::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:var(--ink) var(--greca) repeat-x;background-size:52px 24px;border-bottom:2px solid rgba(244,239,230,.12)}
+  .cta-inner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:36px;align-items:center;position:relative;z-index:2}
+  .cta h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,56px);line-height:.98;text-transform:uppercase;margin:0 0 14px}
+  .cta h2 em{font-style:normal;color:var(--orange)}
+  .cta p{font-size:16px;line-height:1.64;color:#D0C7BB;margin:0 0 24px;max-width:560px}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .cta-list{background:rgba(244,239,230,.06);border:2px solid rgba(244,239,230,.28);border-radius:18px 14px 20px 13px;padding:24px 22px}
+  .cta-list h3{font-family:var(--display);font-weight:400;font-size:18px;text-transform:uppercase;line-height:1.05;margin:0 0 12px;color:var(--orange-2)}
+  .cta-list ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .cta-list li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.55;color:#D8D0C4}
+  .cta-list li::before{content:"◆";position:absolute;left:0;top:0;font-size: 11px;color:var(--orange);line-height:2.1}
+
+  /* PIE */
+  footer{background:var(--ink);color:var(--paper);border-top:3px solid var(--orange);padding:44px 0 26px}
+  .foot{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+  .foot img{height:52px;width:auto}
+  .foot p{font-size:11.5px;line-height:1.65;color:#9C9285;margin:0;max-width:420px}
+  .foot a{color:#D8D0C4;text-decoration:none;font-weight:700}
+  .foot a:hover{color:var(--orange-2)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size: 11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+  .foot-note{width:100%;border-top:1px solid rgba(244,239,230,.16);padding-top:16px;margin-top:26px;font-size: 11px;line-height:1.65;color:#8B8175;font-style:italic}
+
+  @media (max-width:980px){
+    .apps{grid-template-columns:1fr 1fr}
+    .impi-grid{grid-template-columns:1fr}
+    .impi-side{position:static}
+    .cta-inner{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    .apps{grid-template-columns:1fr}
+    .impi-step{grid-template-columns:1fr;gap:10px}
+    .impi-step > b{width:38px;height:38px;font-size:13px}
+    .cta{padding:52px 0}
+    .foot img{height:44px}
+  }
+  @media (max-width:980px){
+    .why-grid,.vers-grid,.type-grid{grid-template-columns:1fr}
+    .ver.wide{grid-column:auto}
+    .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .rules-ok{grid-template-columns:1fr}
+    .rules-no{grid-template-columns:1fr}
+    .clearspace{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    .wrap{padding:0 16px}
+    .top-tag{display:none}
+    .top-brand img{height:38px}
+    .cover{padding:52px 0 46px}
+    .sec{padding:54px 0}
+    .tiles{grid-template-columns:1fr 1fr}
+    .tile{min-height:140px;padding:12px}
+    .tile img{max-height:100px}
+    .swatches{grid-template-columns:1fr 1fr;gap:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="top-brand" href="../../index.html" aria-label="El Diablo de Riosucio, inicio">
+      <img src="../../img/logos/logo-completo-horizontal-blanco.png" alt="El Diablo de Riosucio — Publicidad digital impresa">
+    </a>
+    <span class="top-tag"><b>Manual de identidad gráfica</b>Versión 1.0 · uso interno y proveedores</span>
+    <a class="top-back" href="../../index.html#marca">← Volver a la web</a>
+  </div>
+</header>
+
+<!-- ===== PORTADA ===== -->
+<section class="cover">
+  <div class="wrap">
+    <p class="cover-kicker">El Diablo de Riosucio · Publicidad digital impresa</p>
+    <h1>Manual de <em>identidad</em> gráfica</h1>
+    <p class="cover-lead">Cómo se ve, se escribe y se usa la marca: versiones del logo, colores, tipografía, reglas de aplicación y una guía práctica para registrar tu logo ante el IMPI. Todo en un solo lugar para tu equipo, tus proveedores y tus imprentas.</p>
+    <ul class="cover-meta">
+      <li>Versión 1.0</li>
+      <li>Logo · color · tipografía</li>
+      <li>Guía de registro IMPI</li>
+      <li>El Diablo está en los detalles</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="toc" aria-label="Contenido del manual">
+  <div class="wrap">
+    <a href="#marca">01 La marca</a>
+    <a href="#versiones">02 Versiones</a>
+    <a href="#color">03 Color</a>
+    <a href="#tipografia">04 Tipografía</a>
+    <a href="#usos">05 Usos</a>
+    <a href="#aplicaciones">06 Aplicaciones</a>
+    <a href="#impi">07 Registro IMPI</a>
+  </div>
+</nav>
+
+<main>
+  <!-- ===== 01 LA MARCA ===== -->
+  <section class="sec" id="marca">
+    <div class="wrap">
+      <p class="num"><b>01</b> La marca</p>
+      <h2>Un diablo que sabe, <em>un pueblo que celebra.</em></h2>
+      <p class="lead">El Diablo de Riosucio es una empresa de diseño y publicidad que junta dos cosas: oficio artesanal y software. El nombre no es casualidad: resume de dónde viene la marca y cómo trabaja.</p>
+
+      <div class="why-grid">
+        <article class="why-card">
+          <span aria-hidden="true">D</span>
+          <h3>El Diablo</h3>
+          <p>Es el ente de la <b>sabiduría y el talento</b>: el que conoce el oficio, domina la técnica y lo pone al servicio de tu marca. Picardía sí, pero también criterio, detalle y trabajo bien hecho.</p>
+        </article>
+        <article class="why-card">
+          <span aria-hidden="true">R</span>
+          <h3>Riosucio</h3>
+          <p>Es el municipio de <b>Caldas, Colombia</b>, donde cada Carnaval se celebra al Diablo con música, color, comparsas y creatividad. De ahí viene el nombre: fiesta, identidad y orgullo por lo hecho a mano.</p>
+        </article>
+      </div>
+
+      <p class="why-quote"><b>Cómo suena la marca:</b> cercana, segura y con chispa. Habla claro, presume el oficio sin arrogancia y siempre aterriza en resultados para el cliente. Nunca usa al Diablo como algo negativo: aquí es ingenio y talento.</p>
+    </div>
+  </section>
+
+  <!-- ===== 02 VERSIONES ===== -->
+  <section class="sec kraft" id="versiones">
+    <div class="wrap">
+      <p class="num"><b>02</b> El logotipo y sus versiones</p>
+      <h2>Tres versiones completas, <em>un mismo diablo.</em></h2>
+      <p class="lead">La marca se usa siempre completa: la máscara y el nombre <b>“El Diablo de Riosucio”</b> van juntos. Cada versión tiene su versión negra para fondos claros y su versión blanca para fondos oscuros.</p>
+
+      <div class="vers-grid" style="margin-top:32px">
+        <article class="ver wide">
+          <div class="ver-top"><span>Versión 01 · Principal</span><em>Cabecera y pie de página</em></div>
+          <h3>Logo completo horizontal</h3>
+          <p>Máscara a la izquierda + nombre “El Diablo de Riosucio” + “Publicidad digital impresa”. Es la versión principal: se usa en la cabecera, el pie de página, membretes, rótulos horizontales y lonas.</p>
+          <div class="tiles">
+            <div>
+              <div class="tile t-light wide-img"><img src="../../img/logos/logo-completo-horizontal-negro.png" alt="Logo completo horizontal en negro sobre fondo claro"></div>
+              <div class="tile-cap"><span>Fondo claro · blanco o papel</span><span>Versión negra</span></div>
+            </div>
+            <div>
+              <div class="tile t-dark wide-img"><img src="../../img/logos/logo-completo-horizontal-blanco.png" alt="Logo completo horizontal en blanco sobre fondo oscuro"></div>
+              <div class="tile-cap"><span>Fondo oscuro · tinta o negro</span><span>Versión blanca</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ver">
+          <div class="ver-top"><span>Versión 02 · Vertical</span><em>Sellos y redes</em></div>
+          <h3>Logo completo vertical</h3>
+          <p>Máscara arriba + bloque de nombre y lema. Ideal para stickers, sellos, perfiles de red social, reconocimientos y espacios verticales.</p>
+          <div class="tiles">
+            <div>
+              <div class="tile t-light"><img src="../../img/logos/logo-completo-vertical-negro.png" alt="Logo completo vertical en negro sobre fondo claro"></div>
+              <div class="tile-cap"><span>Fondo claro</span><span>Negra</span></div>
+            </div>
+            <div>
+              <div class="tile t-dark"><img src="../../img/logos/logo-completo-vertical-blanco.png" alt="Logo completo vertical en blanco sobre fondo oscuro"></div>
+              <div class="tile-cap"><span>Fondo oscuro</span><span>Blanca</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ver">
+          <div class="ver-top"><span>Versión 03 · Bloque</span><em>Espacios cuadrados</em></div>
+          <h3>Bloque de marca cuadrado</h3>
+          <p>Nombre “El Diablo de Riosucio” + “Publicidad digital impresa” en bloque compacto, sin máscara. Para formatos cuadrados donde la máscara ya vive aparte o el espacio es muy justo.</p>
+          <div class="tiles">
+            <div>
+              <div class="tile t-light"><img src="../../img/logos/imagotipo-cuadrado-negro.png" alt="Bloque de marca cuadrado en negro sobre fondo claro"></div>
+              <div class="tile-cap"><span>Fondo claro</span><span>Negra</span></div>
+            </div>
+            <div>
+              <div class="tile t-dark"><img src="../../img/logos/imagotipo-cuadrado-blanco.png" alt="Bloque de marca cuadrado en blanco sobre fondo oscuro"></div>
+              <div class="tile-cap"><span>Fondo oscuro</span><span>Blanca</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="vers-note">
+        <span class="x" aria-hidden="true">!</span>
+        <div><b>Regla de oro:</b> el Diablo nunca va solo. La máscara siempre acompaña al nombre “El Diablo de Riosucio” y el logo solo se monta en su versión negra sobre fondos blancos o claros (papel) o en su versión blanca sobre fondos negros u oscuros. <b>Nunca sobre naranja, fotos, degradados ni otros colores.</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 COLOR ===== -->
+  <section class="sec" id="color">
+    <div class="wrap">
+      <p class="num"><b>03</b> Paleta de color</p>
+      <h2>Tinta, papel y <em>un rojo que muerde.</em></h2>
+      <p class="lead">La marca vive en dos fondos: tinta casi negra y papel hueso. El naranja es solo acento (botones, líneas, detalles), nunca fondo del logotipo. La máscara toma su color del naranja de la casa.</p>
+
+      <div class="swatches">
+        <div class="sw">
+          <i style="background:#0A0908"></i>
+          <div class="sw-info"><b>Tinta</b><code>#0A0908</code><span>RGB 10 · 9 · 8</span><span>Fondo oscuro · texto</span></div>
+        </div>
+        <div class="sw">
+          <i style="background:#F4EFE6"></i>
+          <div class="sw-info"><b>Papel</b><code>#F4EFE6</code><span>RGB 244 · 239 · 230</span><span>Fondo claro principal</span></div>
+        </div>
+        <div class="sw">
+          <i style="background:#FFFDF8"></i>
+          <div class="sw-info"><b>Hueso</b><code>#FFFDF8</code><span>RGB 255 · 253 · 248</span><span>Tarjetas sobre papel</span></div>
+        </div>
+        <div class="sw">
+          <i style="background:#E8E1D6"></i>
+          <div class="sw-info"><b>Papel 2</b><code>#E8E1D6</code><span>RGB 232 · 225 · 214</span><span>Bloques alternos</span></div>
+        </div>
+        <div class="sw">
+          <i style="background:#E25328"></i>
+          <div class="sw-info"><b>Diablo</b><code>#E25328</code><span>RGB 226 · 83 · 40</span><span>Acento · máscara</span></div>
+        </div>
+        <div class="sw">
+          <i style="background:#F0714A"></i>
+          <div class="sw-info"><b>Diablo claro</b><code>#F0714A</code><span>RGB 240 · 113 · 74</span><span>Acento sobre tinta</span></div>
+        </div>
+        <div class="sw">
+          <i style="background:#B23A15"></i>
+          <div class="sw-info"><b>Diablo profundo</b><code>#B23A15</code><span>RGB 178 · 58 · 21</span><span>Texto de acento en claro</span></div>
+        </div>
+        <div class="sw">
+          <i style="background:#6E655B"></i>
+          <div class="sw-info"><b>Piedra</b><code>#6E655B</code><span>RGB 110 · 101 · 91</span><span>Texto secundario</span></div>
+        </div>
+      </div>
+
+      <p class="color-note"><b>Reglas de color:</b> el fondo del logotipo solo puede ser tinta/negro (logo blanco) o papel/blanco (logo negro). El naranja es acento: si necesitas un fondo naranja para un botón o una etiqueta, el logo va fuera de ese bloque, a solas sobre tinta o papel. Para imprenta, pide pruebas físicas: los HEX son referencia de pantalla y cada papel o vinilo cambia el tono.</p>
+    </div>
+  </section>
+
+  <!-- ===== 04 TIPOGRAFÍA ===== -->
+  <section class="sec kraft" id="tipografia">
+    <div class="wrap">
+      <p class="num"><b>04</b> Tipografía</p>
+      <h2>Una voz fuerte y <em>un cuerpo claro.</em></h2>
+      <p class="lead">Dos familias gratuitas de Google Fonts bastan para todo: una display con carácter para titulares y una sans versátil para leer. No se necesita comprar fuentes para ser constante.</p>
+
+      <div class="type-grid">
+        <article class="type-card display">
+          <p class="aa" aria-hidden="true">Aa</p>
+          <h3>Bowlby One</h3>
+          <p class="meta">Display · un solo peso (400) · mayúsculas o altas</p>
+          <p class="alphabet">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>0123456789 ¡! ¿? &amp; · “”</p>
+          <div class="type-uses"><span>Titulares</span><span>Portadas</span><span>Lemas</span><span>Rótulos</span></div>
+        </article>
+        <article class="type-card sans">
+          <p class="aa" aria-hidden="true">Aa</p>
+          <h3>Archivo</h3>
+          <p class="meta">Cuerpo · 400 / 500 / 600 / 700 / 800 / 900 · itálica</p>
+          <p class="alphabet">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz<br>0123456789 ¡! ¿? &amp; · “” —</p>
+          <div class="type-uses"><span>Párrafos</span><span>Botones</span><span>Etiquetas</span><span>Datos</span></div>
+        </article>
+      </div>
+
+      <p class="color-note"><b>Jerarquía sugerida:</b> titular en Bowlby One con mayúsculas o como viene, sin estirarlo ni agregarle contorno; el antetítulo o kicker en Archivo 800 en mayúsculas con mucho espaciado; el cuerpo en Archivo 400/500 a 15–18 px en pantalla o 10–11 pt en impreso. El Diablo <b>no</b> se escribe en la tipografía del logo: el nombre solo se usa dentro del archivo oficial.</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 USOS ===== -->
+  <section class="sec" id="usos">
+    <div class="wrap">
+      <p class="num"><b>05</b> Usos correctos e incorrectos</p>
+      <h2>El Diablo está en <em>los detalles.</em></h2>
+      <p class="lead">La marca se defiende con constancia: los mismos archivos, los mismos fondos y las mismas proporciones en cada pieza, sea un post, una tarjeta o un rótulo de tres metros.</p>
+
+      <div class="rules-ok">
+        <article class="rule-ok">
+          <div class="tile t-dark"><img src="../../img/logos/logo-completo-horizontal-blanco.png" alt="Uso correcto: logo blanco sobre fondo tinta"></div>
+          <p><b>✓</b><span><b>Logo blanco sobre tinta o negro.</b> Máxima presencia en cabeceras, lonas oscuras y redes.</span></p>
+        </article>
+        <article class="rule-ok">
+          <div class="tile t-light"><img src="../../img/logos/logo-completo-vertical-negro.png" alt="Uso correcto: logo negro sobre fondo papel o blanco"></div>
+          <p><b>✓</b><span><b>Logo negro sobre papel o blanco.</b> Para impresos, membretes y fondos claros.</span></p>
+        </article>
+        <article class="rule-ok">
+          <div class="tile t-dark"><img src="../../img/logos/logo-completo-vertical-blanco.png" alt="Uso correcto: versión vertical blanca sobre fondo oscuro"></div>
+          <p><b>✓</b><span><b>Versión vertical en formatos cuadrados.</b> Sellos, stickers y perfiles.</span></p>
+        </article>
+      </div>
+
+      <div class="clearspace">
+        <div>
+          <div class="cs-demo">
+            <span>Área de respiro = X</span>
+            <img src="../../img/logos/logo-completo-horizontal-negro.png" alt="Demostración del área de respiro del logo">
+          </div>
+        </div>
+        <div>
+          <h3>Área de respiro y tamaño</h3>
+          <p>Deja libre alrededor del logo una distancia equivalente a la altura de la máscara (X). Nada —texto, fotos, líneas, bordes— entra en esa zona.</p>
+          <ul>
+            <li><b>Horizontal digital:</b> mínimo 180 px de ancho.</li>
+            <li><b>Horizontal impreso:</b> mínimo 35 mm de ancho.</li>
+            <li><b>Vertical:</b> mínimo 110 px (digital) o 22 mm (impreso).</li>
+            <li>Si el espacio no alcanza, cambia de versión; nunca recortes el lema.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rules-no">
+        <div class="rule-no"><span><b>Nunca uses al Diablo solo:</b> la máscara sin “El Diablo de Riosucio” no es la marca.</span></div>
+        <div class="rule-no"><span><b>Nunca montes el logo sobre naranja</b> ni sobre fotos, degradados, texturas o metales.</span></div>
+        <div class="rule-no"><span><b>No cambies los colores:</b> no lo pintes de naranja sobre negro, ni lo inviertas a capricho.</span></div>
+        <div class="rule-no"><span><b>No deformes ni rotes:</b> conserva la proporción original y la línea horizontal.</span></div>
+        <div class="rule-no"><span><b>No agregues efectos:</b> sin sombras, contornos, brillos, biseles ni terceros colores.</span></div>
+        <div class="rule-no"><span><b>No reescribas el nombre</b> ni lo compongas con otras fuentes: usa siempre los archivos oficiales.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 APLICACIONES ===== -->
+  <section class="sec kraft" id="aplicaciones">
+    <div class="wrap">
+      <p class="num"><b>06</b> Aplicaciones</p>
+      <h2>Así se ve <em>en la calle y en pantalla.</em></h2>
+      <p class="lead">Cada aplicación respeta la misma regla: logo blanco sobre tinta, logo negro sobre papel o blanco. El naranja aparece como acento fuera del logo.</p>
+
+      <div class="apps">
+        <article class="app-card">
+          <div class="mock paper">
+            <div class="mock-biz">
+              <img src="../../img/logos/logo-completo-horizontal-negro.png" alt="Tarjeta de presentación con logo negro sobre papel">
+              <div class="mock-biz-line"><span>Diseño · Publicidad</span><span>Riosucio · Colombia</span></div>
+            </div>
+          </div>
+          <h3>Tarjeta de presentación</h3>
+          <p>Papel hueso o kraft claro, logo negro y datos en Archivo. El canto puede ir en naranja.</p>
+        </article>
+        <article class="app-card">
+          <div class="mock ink">
+            <div class="mock-post">
+              <img src="../../img/logos/logo-completo-vertical-blanco.png" alt="Publicación de red social con logo blanco sobre fondo oscuro">
+              <span>El Diablo está en los detalles</span>
+            </div>
+          </div>
+          <h3>Redes sociales</h3>
+          <p>Perfil con la versión vertical blanca sobre tinta. En publicaciones, el acento naranja va en textos y marcos, no detrás del logo.</p>
+        </article>
+        <article class="app-card">
+          <div class="mock paper">
+            <div class="mock-sticker">
+              <img src="../../img/logos/logo-completo-vertical-blanco.png" alt="Calcomanía circular con logo blanco sobre fondo oscuro">
+            </div>
+          </div>
+          <h3>Calcomanía y sello</h3>
+          <p>Círculo en tinta con logo blanco al centro. Para troquelados, vinilos y sellos de papel.</p>
+        </article>
+        <article class="app-card">
+          <div class="mock ink">
+            <div class="mock-sign">
+              <img src="../../img/logos/logo-completo-horizontal-negro.png" alt="Rótulo con logo negro sobre fondo blanco">
+              <div>Taller de diseño<br>y publicidad<br>Riosucio</div>
+            </div>
+          </div>
+          <h3>Rótulo de fachada</h3>
+          <p>Fondo blanco o acrílico claro con logo negro; interior en tinta con logo blanco. El naranja, solo en detalles.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 IMPI ===== -->
+  <section class="sec dark" id="impi">
+    <div class="wrap">
+      <p class="num"><b>07</b> Registro ante el IMPI</p>
+      <h2>Tu logo, <em>blindado por ley.</em></h2>
+      <p class="lead">El diseño ya es tuyo por derecho de autor, pero registrar la marca ante el Instituto Mexicano de la Propiedad Industrial (IMPI) te da el derecho exclusivo a usarla en tu giro y a defenderla frente a copias. Este es el camino completo, en lenguaje claro.</p>
+
+      <div class="impi-grid">
+        <div class="impi-steps">
+          <article class="impi-step">
+            <b>01</b>
+            <div>
+              <h3>Búsqueda de antecedentes</h3>
+              <p>Antes de imprimir nada, revisa en el buscador de marcas del IMPI que no exista una marca igual o parecida ya registrada o en trámite. Si hay parecido, ajusta el nombre o el lema antes de solicitar.</p>
+              <small>Recomendado: haz la búsqueda fonética y por clase para no llevarte sorpresas.</small>
+            </div>
+          </article>
+          <article class="impi-step">
+            <b>02</b>
+            <div>
+              <h3>Elige el signo y tu clase</h3>
+              <p>El logo se registra como <b>marca mixta</b> (nombre + diseño) o como <b>marca nominativa</b> (solo el nombre) o <b>innominada</b> (solo el símbolo). Lo habitual es mixta: protege el conjunto “El Diablo de Riosucio” con su máscara.</p>
+              <div class="class-chips">
+                <span class="class-chip"><b>Clase 35</b>Publicidad, gestión de negocios, marketing</span>
+                <span class="class-chip"><b>Clase 40</b>Impresión, tratamientos de materiales</span>
+                <span class="class-chip"><b>Clase 42</b>Diseño gráfico, diseño web, software</span>
+              </div>
+              <small>Puedes solicitar una o varias clases; cada clase se cobra por separado. Confirma con un especialista cuáles cubren tus servicios reales.</small>
+            </div>
+          </article>
+          <article class="impi-step">
+            <b>03</b>
+            <div>
+              <h3>Reúne los datos y la representación</h3>
+              <p>Necesitas tus datos como titular (persona física o moral), el nombre exacto del signo, la representación del logo (el archivo del logo completo con “Riosucio”, el mismo de este manual) y la lista de productos o servicios por clase.</p>
+              <small>Usa el archivo oficial del logo, no capturas de pantalla ni versiones sin lema.</small>
+            </div>
+          </article>
+          <article class="impi-step">
+            <b>04</b>
+            <div>
+              <h3>Presenta la solicitud y paga derechos</h3>
+              <p>La solicitud se presenta en línea en el portal del IMPI o en sus oficinas. Al ingresarla se genera una línea de captura: paga la tarifa vigente según el tabulador del IMPI y por cada clase. Sin pago, el trámite no avanza.</p>
+              <small>Guarda tu acuse, número de expediente y comprobante de pago.</small>
+            </div>
+          </article>
+          <article class="impi-step">
+            <b>05</b>
+            <div>
+              <h3>Examen formal y examen de fondo</h3>
+              <p>El IMPI revisa que los documentos estén completos (examen formal). Si falta algo, te da un plazo para corregirlo. Después revisa que la marca pueda registrarse: que no sea genérica, descriptiva ni parecida a una ya registrada (examen de fondo).</p>
+              <small>Si hay algún impedimento, recibirás un oficio con el plazo para responder; conviene tener el logo listo para ajustes menores.</small>
+            </div>
+          </article>
+          <article class="impi-step">
+            <b>06</b>
+            <div>
+              <h3>Resolución y título</h3>
+              <p>Si el examen es favorable, se publica la concesión y recibes tu título o certificado de registro. Desde entonces puedes usar la marca en tu giro y marcarla con <span class="r">®</span>.</p>
+              <small>El registro dura 10 años desde la fecha de concesión y se puede renovar por periodos iguales.</small>
+            </div>
+          </article>
+          <article class="impi-step">
+            <b>07</b>
+            <div>
+              <h3>Declaración de uso</h3>
+              <p>Estás obligado a presentar la declaración de uso de la marca durante los tres meses siguientes al vencimiento de cada periodo de tres años desde la concesión. También debes avisar cambios de titular o de domicilio.</p>
+              <small>El incumplimiento puede hacer que el registro caduque aunque hayas pagado todo.</small>
+            </div>
+          </article>
+        </div>
+
+        <aside class="impi-side">
+          <div class="check-card">
+            <h3>Checklist de expediente</h3>
+            <p class="check-sub">Marca lo que ya tienes listo. Es tu lista previa a la cita o al trámite en línea.</p>
+            <div class="check-progress" aria-hidden="true"><i id="checkBar"></i></div>
+            <ul class="check-list">
+              <li><label><input type="checkbox" data-check><span>Búsqueda de antecedentes hecha</span></label></li>
+              <li><label><input type="checkbox" data-check><span>Nombre exacto y signo definidos (mixta)</span></label></li>
+              <li><label><input type="checkbox" data-check><span>Clase o clases de Niza identificadas</span></label></li>
+              <li><label><input type="checkbox" data-check><span>Archivo oficial del logo completo</span></label></li>
+              <li><label><input type="checkbox" data-check><span>Datos e INE o acta constitutiva del titular</span></label></li>
+              <li><label><input type="checkbox" data-check><span>Lista de productos y servicios redactada</span></label></li>
+              <li><label><input type="checkbox" data-check><span>Tarifa y línea de captura del IMPI pagadas</span></label></li>
+              <li><label><input type="checkbox" data-check><span>Acuse y número de expediente guardados</span></label></li>
+              <li><label><input type="checkbox" data-check><span>Recordatorio para declaración de uso (3 años)</span></label></li>
+            </ul>
+            <p class="check-count" id="checkCount" aria-live="polite">0 de 9 listos</p>
+          </div>
+
+          <div class="impi-warn">
+            <p><b>Importante:</b> la mención <span class="r">®</span> solo puede usarse cuando la marca esté registrada y concedida. Mientras el trámite esté en proceso, usa <span class="r" style="background:transparent;border:2px solid var(--orange-2);color:var(--orange-2)">™</span> o simplemente el logo sin símbolo.</p>
+            <p>Este manual es una guía informativa con base en la Ley Federal de Protección a la Propiedad Industrial. No sustituye una asesoría legal: tarifas, plazos y requisitos pueden cambiar, revisa siempre el tabulador y la página oficial del IMPI.</p>
+          </div>
+          <p class="impi-src">Fuente oficial: <a href="https://www.gob.mx/impi" target="_blank" rel="noopener">gob.mx/impi</a> · Buzón y folios: <a href="https://www.gob.mx/impi/acciones-y-programas/registra-tu-marca" target="_blank" rel="noopener">Registra tu marca</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>¿Le ponemos <em>orden</em> a tu marca?</h2>
+        <p>Armamos el manual de identidad completo de tu negocio —logo, versiones, colores, tipografía, aplicaciones y guía de registro IMPI— en un documento listo para tu equipo, tus proveedores y tu imprenta.</p>
+        <div class="cta-actions">
+          <a class="btn" href="https://wa.me/525619219350?text=Hola%2C%20quiero%20un%20manual%20de%20identidad%20gr%C3%A1fica%20para%20mi%20marca%20%28vi%20la%20demo%29." target="_blank" rel="noopener">Cotizar mi manual por WhatsApp ↗</a>
+          <a class="btn paper" href="../../index.html#publicidad">Ver todos los servicios</a>
+        </div>
+      </div>
+      <aside class="cta-list">
+        <h3>Qué incluye</h3>
+        <ul>
+          <li>Versiones oficiales del logo y sus fondos permitidos</li>
+          <li>Paleta de color en HEX, RGB y referencias de impresión</li>
+          <li>Tipografías, jerarquía y tamaños mínimos</li>
+          <li>Aplicaciones: tarjetas, redes, sellos y rótulos</li>
+          <li>Guía paso a paso de registro ante el IMPI</li>
+          <li>Archivos editables y versión PDF para proveedores</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <img src="../../img/logos/logo-completo-horizontal-blanco.png" alt="El Diablo de Riosucio — Publicidad digital impresa">
+      <p>Manual de identidad gráfica de El Diablo de Riosucio. Demo ilustrativa armada como muestra de nuestro servicio de identidad.</p>
+      <nav class="foot-links" aria-label="Enlaces del pie">
+        <a href="../../index.html">Web principal</a>
+        <a href="../../index.html#publicidad">Servicios</a>
+        <a href="../../index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+    <p class="foot-note">El Diablo de Riosucio · Riosucio, Caldas, Colombia · Esta demo es de ejemplo: el contenido de IMPI es orientativo y no constituye asesoría legal. La marca El Diablo de Riosucio es de sus autores.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var checks = Array.prototype.slice.call(document.querySelectorAll("[data-check]"));
+  var bar = document.getElementById("checkBar");
+  var count = document.getElementById("checkCount");
+  function update(){
+    var done = checks.filter(function(c){ return c.checked; }).length;
+    if (bar) bar.style.width = (checks.length ? (done / checks.length * 100) : 0) + "%";
+    if (count){
+      count.textContent = done === checks.length && done > 0
+        ? "¡Todo listo para iniciar tu trámite!"
+        : done + " de " + checks.length + " listos";
+    }
+  }
+  checks.forEach(function(c){ c.addEventListener("change", update); });
+  update();
+})();
+</script>
+</body>
+</html>

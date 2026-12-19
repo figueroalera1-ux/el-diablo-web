@@ -1,0 +1,19 @@
+{
+  "name": "el_diablo_web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "shots": "node scripts/shots.mjs",
+    "audit": "npx impeccable detect --no-advisory ..",
+    "audit:json": "npx impeccable detect --no-advisory --json .. > audit.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

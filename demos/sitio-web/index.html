@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12271F">
+<title>Café La Palma · Café de altura, tostado aquí</title>
+<meta name="description" content="Café de especialidad, pan de masa madre y desayunos en Pachuca, Hidalgo. Demo de sitio web hecha a medida por El Diablo de Riosucio.">
+<link rel="icon" type="image/svg+xml" href="../../img/logos/FAVCON.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/logos/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../img/logos/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1E3F33;
+    --forest-deep:#11251E;
+    --cream:#F4EFE6;
+    --cream-2:#EAE2D3;
+    --terra:#E25328;
+    --gold:#D9A441;
+    --ink:#0A0908;
+    --brown:#3B2A20;
+    --muted:#6B6258;
+    --line:rgba(10,9,8,.16);
+    --display:'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans:'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  body.has-cart{padding-bottom:86px}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  ::selection{background:var(--terra);color:var(--cream)}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ===== BARRA SUPERIOR ===== */
+  .announce{background:var(--forest-deep);color:var(--cream);font-size: 11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px 16px;line-height:1.5}
+  .announce b{color:var(--gold)}
+
+  /* ===== HEADER ===== */
+  .top{position:sticky;top:0;z-index:70;background:rgba(244,239,230,.94);backdrop-filter:blur(10px);border-bottom:2.5px solid var(--ink)}
+  .top .wrap{display:flex;align-items:center;gap:22px;padding-top:11px;padding-bottom:11px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
+  .brand-mark{width:38px;height:38px;border-radius:50%;background:var(--forest);display:grid;place-items:center;flex:0 0 auto}
+  .brand-mark svg{width:23px;height:23px}
+  .brand b{font-family:var(--display);font-weight:900;font-size:22px;line-height:1;letter-spacing:-.01em;display:block}
+  .brand small{display:block;font-size: 11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .nav{display:flex;gap:22px;margin-left:auto}
+  .nav a{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:5px 0;border-bottom:2.5px solid transparent}
+  .nav a:hover{color:var(--terra);border-color:var(--terra)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2.5px solid var(--ink);background:var(--terra);color:var(--cream);text-decoration:none;font-family:var(--sans);font-weight:900;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;border-radius:999px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease,background .15s ease;cursor:pointer;line-height:1.1}
+  .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);background:#c9451f}
+  .btn.ink{background:var(--ink);color:var(--cream)}
+  .btn.ink:hover{background:var(--forest)}
+  .btn.gold{background:var(--gold);color:var(--ink)}
+  .btn.line{background:transparent;color:var(--ink)}
+  .btn.line:hover{background:var(--ink);color:var(--cream)}
+  .btn.sm{padding:9px 14px;font-size: 11px}
+  .top .btn{margin-left:4px;flex:0 0 auto}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;padding:64px 0 72px;overflow:clip;background:
+    radial-gradient(60% 55% at 88% 18%, rgba(217,164,65,.24), transparent 65%),
+    radial-gradient(50% 45% at 6% 92%, rgba(30,63,51,.12), transparent 70%),
+    var(--cream)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:48px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--forest);margin:0 0 18px}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--terra)}
+  .hero h1{font-family:var(--display);font-weight:900;font-size:clamp(48px,7.2vw,96px);line-height:.93;letter-spacing:-.028em;margin:0 0 22px}
+  .hero h1 em{font-style:italic;font-weight:600;color:var(--terra)}
+  .hero h1 .ul{position:relative;display:inline-block}
+  .hero h1 .ul::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.12em;background:var(--gold);border-radius:99px;z-index:-1}
+  .hero-lead{max-width:530px;font-size:clamp(16px,1.6vw,18.5px);line-height:1.62;color:#41372E;margin:0 0 28px}
+  .hero-lead b{color:var(--ink)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none;margin:0;padding:0}
+  .hero-meta li{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--brown)}
+  .hero-meta li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--terra);flex:0 0 auto}
+  .hero-meta li:nth-child(2)::before{background:var(--gold)}
+  .hero-meta li:nth-child(3)::before{background:var(--forest)}
+
+  .hero-art{position:relative;display:grid;place-items:center;min-height:430px}
+  .hero-art-bg{position:absolute;width:min(410px,92%);aspect-ratio:1;border-radius:50%;background:var(--forest);box-shadow:16px 16px 0 var(--gold)}
+  .hero-art-ring{position:absolute;width:min(470px,104%);aspect-ratio:1;border:2px dashed rgba(30,63,51,.34);border-radius:50%;animation:spin 70s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cup{position:relative;z-index:2;width:min(330px,78%);filter:drop-shadow(0 22px 24px rgba(10,9,8,.28))}
+  .steam{animation:steam 3.6s ease-in-out infinite;transform-origin:center bottom}
+  .steam.s2{animation-delay:.8s}
+  .steam.s3{animation-delay:1.6s}
+  @keyframes steam{0%,100%{opacity:.25;transform:translateY(6px) scaleY(.92)}50%{opacity:.95;transform:translateY(-6px) scaleY(1.05)}}
+  .sticker{position:absolute;z-index:3;top:6%;right:2%;width:118px;height:118px;border-radius:50%;background:var(--gold);border:2.5px solid var(--ink);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.05;transform:rotate(9deg);box-shadow:5px 5px 0 var(--ink);padding:10px}
+  .sticker small{display:block;font-family:var(--sans);font-size:8px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+  .price-tag{position:absolute;z-index:3;left:0;bottom:9%;background:var(--cream);border:2.5px solid var(--ink);border-radius:14px;padding:10px 14px;box-shadow:5px 5px 0 var(--terra);transform:rotate(-4deg)}
+  .price-tag b{font-family:var(--display);font-weight:900;font-size:24px;line-height:1;display:block}
+  .price-tag span{font-size: 11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+
+  /* ===== CINTA ===== */
+  .strip{background:var(--forest);color:var(--cream);overflow:hidden;border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);padding:13px 0}
+  .strip-track{display:flex;width:max-content;animation:strip 26s linear infinite;gap:0}
+  .strip-group{display:flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(17px,2vw,23px);white-space:nowrap}
+  .strip-group i{font-style:normal;font-family:var(--sans);font-size:13px;color:var(--gold);transform:translateY(-1px)}
+  .strip:hover .strip-track{animation-play-state:paused}
+  @keyframes strip{to{transform:translateX(-50%)}}
+
+  /* ===== SECCIONES ===== */
+  .sec{padding:84px 0;border-bottom:2.5px solid var(--ink);position:relative}
+  .sec.dark{background:var(--forest-deep);color:var(--cream);border-bottom-color:var(--ink)}
+  .sec.sand{background:var(--cream-2)}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin:0 0 14px}
+  .eyebrow::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--terra)}
+  .sec.dark .eyebrow{color:var(--gold)}
+  .sec.dark .eyebrow::before{background:var(--gold)}
+  .sec h2{font-family:var(--display);font-weight:900;font-size:clamp(34px,4.8vw,62px);line-height:.98;letter-spacing:-.022em;margin:0 0 16px;max-width:760px}
+  .sec h2 em{font-style:italic;font-weight:600;color:var(--terra)}
+  .sec.dark h2 em{color:var(--gold)}
+  .sec .lead{max-width:620px;font-size:clamp(15.5px,1.5vw,17.5px);line-height:1.62;color:#41372E;margin:0}
+  .sec.dark .lead{color:#CFC7BA}
+  .sec-head{margin-bottom:38px}
+
+  /* ===== MENÚ ===== */
+  .menu-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:28px}
+  .filter{border:2.5px solid var(--ink);background:var(--cream);color:var(--ink);font-weight:800;font-size:11px;letter-spacing:.09em;text-transform:uppercase;padding:9px 16px;border-radius:999px;transition:background .15s ease,color .15s ease,transform .15s ease}
+  .filter:hover{transform:translateY(-2px)}
+  .filter.is-on{background:var(--ink);color:var(--cream);box-shadow:3px 3px 0 var(--gold)}
+  .menu-count{margin-left:auto;font-size: 11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .dish{position:relative;background:var(--cream);border:2.5px solid var(--ink);border-radius:18px 14px 20px 13px;padding:22px 20px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:6px 6px 0 var(--ink);transition:transform .18s ease,box-shadow .18s ease}
+  .dish:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--forest)}
+  .dish[hidden]{display:none}
+  .dish-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .dish h3{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.05;letter-spacing:-.01em;margin:0}
+  .dish-price{font-family:var(--display);font-weight:900;font-size:21px;line-height:1;color:var(--terra);white-space:nowrap}
+  .dish p{font-size:13.5px;line-height:1.56;color:#4B4137;margin:0}
+  .dish-tag{align-self:flex-start;font-size: 11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;background:var(--cream-2);border:1.5px solid var(--ink);border-radius:999px;padding:3px 9px;color:var(--brown)}
+  .dish .add{margin-top:8px;align-self:flex-start;border:2.5px solid var(--ink);background:var(--gold);color:var(--ink);font-weight:900;font-size: 11px;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:12px 14px 11px 13px;box-shadow:3px 3px 0 var(--ink);transition:transform .14s ease,box-shadow .14s ease,background .14s ease}
+  .dish .add:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);background:var(--terra);color:var(--cream)}
+  .dish .add.is-added{background:var(--forest);color:var(--cream)}
+  .menu-note{font-size:11.5px;font-weight:600;color:var(--muted);margin:22px 0 0}
+
+  /* BARRA DE PEDIDO */
+  .cart{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120%);z-index:90;width:min(560px,calc(100% - 28px));background:var(--ink);color:var(--cream);border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 16px 40px rgba(10,9,8,.35),5px 5px 0 var(--terra);padding:11px 12px 11px 18px;display:flex;align-items:center;gap:12px;transition:transform .32s cubic-bezier(.2,.9,.25,1)}
+  .cart.is-on{transform:translate(-50%,0)}
+  .cart-info{min-width:0;flex:1}
+  .cart-info b{display:block;font-size:12px;font-weight:900;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cart-info span{display:block;font-size: 11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:1px}
+  .cart-clear{background:none;border:none;color:#B7ADA0;font-size: 11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 4px;text-decoration:underline}
+  .cart-clear:hover{color:var(--cream)}
+  .cart .btn{flex:0 0 auto;box-shadow:none;padding:11px 16px}
+  .cart .btn:hover{transform:none;box-shadow:none}
+
+  /* ===== HISTORIA ===== */
+  .hist-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:center}
+  .hist-quote{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(21px,2.4vw,28px);line-height:1.35;color:var(--cream);margin:24px 0 0;padding-left:20px;border-left:4px solid var(--gold)}
+  .hist-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+  .hist-num{border:2px solid rgba(244,239,230,.26);border-radius:14px;padding:15px 14px;background:rgba(244,239,230,.05)}
+  .hist-num b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(24px,3vw,34px);line-height:1;color:var(--gold)}
+  .hist-num span{display:block;font-size: 11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#CFC7BA;margin-top:7px;line-height:1.45}
+  .hist-art{position:relative;background:var(--forest);border:2.5px solid var(--cream);border-radius:26px 20px 28px 18px;box-shadow:12px 12px 0 var(--gold);padding:26px 24px;overflow:hidden}
+  .hist-art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(244,239,230,.16) 1.4px, transparent 1.6px);background-size:20px 20px;pointer-events:none}
+  .hist-art svg{position:relative;width:100%;height:auto}
+  .hist-cap{position:relative;display:flex;justify-content:space-between;gap:12px;border-top:2px dashed rgba(244,239,230,.28);margin-top:18px;padding-top:12px;font-size: 11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#CFC7BA}
+  .hist-cap b{color:var(--gold)}
+
+  /* ===== VISÍTANOS ===== */
+  .visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;margin-top:38px;align-items:stretch}
+  .visit-card{background:var(--cream);border:2.5px solid var(--ink);border-radius:20px 16px 22px 15px;box-shadow:7px 7px 0 var(--ink);padding:28px 26px 24px}
+  .visit-card h3{font-family:var(--display);font-weight:900;font-size:28px;line-height:1;margin:0 0 16px}
+  .visit-list{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:13px}
+  .visit-list li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;font-size:14.5px;line-height:1.5;color:#41372E}
+  .visit-list b{display:block;font-size: 11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:2px}
+  .visit-list .ico{width:34px;height:34px;border-radius:10px;background:var(--forest);color:var(--cream);display:grid;place-items:center;font-size:15px;margin-top:2px}
+  .visit-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .map-card{position:relative;border:2.5px solid var(--ink);border-radius:20px 16px 22px 15px;background:
+    linear-gradient(var(--cream) 0 0) padding-box,
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(10,9,8,.09) 46px 48px),
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(10,9,8,.09) 46px 48px),
+    var(--cream-2);
+    box-shadow:7px 7px 0 var(--terra);overflow:hidden;min-height:360px}
+  .map-road{position:absolute;background:var(--cream);border-top:2px solid rgba(10,9,8,.16);border-bottom:2px solid rgba(10,9,8,.16)}
+  .map-road.r1{left:-10%;right:-10%;top:34%;height:44px;transform:rotate(-7deg)}
+  .map-road.r2{top:-10%;bottom:-10%;left:58%;width:38px;transform:rotate(12deg)}
+  .map-park{position:absolute;right:8%;top:10%;width:120px;height:92px;border-radius:20px;background:rgba(30,63,51,.24);border:2px dashed rgba(30,63,51,.5)}
+  .map-pin{position:absolute;left:38%;top:38%;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 8px 8px rgba(10,9,8,.28))}
+  .map-pin i{width:40px;height:40px;border-radius:50% 50% 50% 0;background:var(--terra);border:2.5px solid var(--ink);transform:rotate(-45deg);display:grid;place-items:center}
+  .map-pin i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--cream);border:2px solid var(--ink)}
+  .map-pin span{margin-top:12px;background:var(--ink);color:var(--cream);font-size: 11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .map-label{position:absolute;font-size: 11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:rgba(10,9,8,.5)}
+  .map-label.l1{left:6%;top:8%}
+  .map-label.l2{right:6%;bottom:7%}
+
+  /* ===== PIE ===== */
+  footer{background:var(--ink);color:var(--cream);padding:52px 0 28px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:34px;align-items:start}
+  .foot-brand{font-family:var(--display);font-weight:900;font-size:34px;line-height:1;margin:0 0 10px}
+  .foot-brand em{font-style:italic;font-weight:600;color:var(--gold)}
+  .foot p{font-size:13px;line-height:1.65;color:#B7ADA0;margin:0;max-width:360px}
+  .foot h4{font-size: 11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin:4px 0 12px}
+  .foot a{display:block;font-size:13px;color:#D8D0C4;text-decoration:none;padding:3px 0}
+  .foot a:hover{color:var(--cream)}
+  .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;border-top:1px solid rgba(244,239,230,.18);margin-top:38px;padding-top:18px;font-size: 11px;font-weight:600;line-height:1.6;color:#94897B}
+  .foot-bottom a{display:inline;color:var(--gold);text-decoration:underline;padding:0}
+
+  @media (max-width:980px){
+    .hero-grid,.hist-grid{grid-template-columns:1fr;gap:44px}
+    .hero-art{min-height:390px;order:2}
+    .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .visit-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .foot-grid > div:first-child{grid-column:1/-1}
+  }
+  @media (max-width:760px){
+    .nav{display:none}
+    .top .btn{margin-left:auto}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 18px}
+    .sec{padding:60px 0}
+    .hero{padding:42px 0 54px}
+    .announce{font-size: 11px;letter-spacing:.1em}
+    .brand b{font-size:19px}
+    .menu-grid{grid-template-columns:1fr}
+    .menu-count{margin-left:0;width:100%}
+    .hist-nums{grid-template-columns:1fr}
+    .hero-art{min-height:330px}
+    .sticker{width:96px;height:96px;font-size:13px;top:0;right:0}
+    .price-tag{padding:8px 11px;bottom:2%}
+    .cart{flex-wrap:wrap;padding:11px 12px}
+    .cart .btn{width:100%}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .strip-track{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">Tostado de la semana: <b>Colombia · Huila</b> · lavado · notas de panela y naranja</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Café La Palma, inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F4EFE6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-1-5 0-9 3-13"/><path d="M12 21c-4-1-7-4-8-9 4-.4 7 1.5 9 5"/><path d="M12 21c4-1 7-4 8-9-4-.4-7 1.5-8 5"/><path d="M15 8c2-2 4-3 7-3-0 3-2 5-5 6"/><path d="M15 8c-2-2-4-3-7-3 0 3 2 5 5 6"/></svg>
+      </span>
+      <span><b>Café La Palma</b><small>Tostado en casa · Pachuca</small></span>
+    </a>
+    <nav class="nav" aria-label="Secciones del sitio">
+      <a href="#menu">Menú</a>
+      <a href="#historia">Historia</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <a class="btn sm ink" data-wa="Hola, quiero hacer un pedido a Café La Palma (demo de sitio web)." href="#menu">Pedir por WhatsApp</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Café de especialidad · Pachuca, Hidalgo</p>
+        <h1>Café de altura, <em>tostado aquí.</em></h1>
+        <p class="hero-lead">Grano de <b>Huila y Veracruz</b> tostado en tandas pequeñas cada semana, pan de masa madre que sale del horno a las 7:00 y desayunos sin prisa. <b>Para llevar, en mesa o a domicilio.</b></p>
+        <div class="hero-cta">
+          <a class="btn" href="#menu">Ver el menú <span aria-hidden="true">↓</span></a>
+          <a class="btn line" data-wa="Hola, me gustaría pedir café a domicilio en Café La Palma (demo de sitio web)." href="#visitanos">Pedir a domicilio</a>
+        </div>
+        <ul class="hero-meta" aria-label="Lo que nos distingue">
+          <li>Tueste artesanal</li>
+          <li>Pan del día</li>
+          <li>Pet friendly</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <span class="hero-art-ring"></span>
+        <span class="hero-art-bg"></span>
+        <svg class="cup" viewBox="0 0 320 320" fill="none">
+          <g class="steam">
+            <path d="M118 102c-14-18 10-28 -2-48" stroke="#F4EFE6" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <g class="steam s2">
+            <path d="M160 98c-16-20 12-32 -2-54" stroke="#D9A441" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <g class="steam s3">
+            <path d="M202 102c-14-18 10-28 -2-48" stroke="#F4EFE6" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="160" cy="258" rx="118" ry="20" fill="#0A0908" opacity=".3"/>
+          <ellipse cx="160" cy="246" rx="118" ry="24" fill="#F4EFE6" stroke="#0A0908" stroke-width="5"/>
+          <ellipse cx="160" cy="241" rx="80" ry="13" fill="#EAE2D3" stroke="#0A0908" stroke-width="4"/>
+          <path d="M80 150h150l-14 80c-3 18-18 28-36 28h-50c-18 0-33-10-36-28z" fill="#F4EFE6" stroke="#0A0908" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M98 168h114l-9 54c-2 9-9 14-18 14h-60c-9 0-16-5-18-14z" fill="#E25328"/>
+          <path d="M232 164c34-4 48 14 44 36-4 22-24 32-54 30" stroke="#F4EFE6" stroke-width="12" stroke-linecap="round"/>
+          <path d="M232 164c34-4 48 14 44 36-4 22-24 32-54 30" stroke="#0A0908" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+          <path d="M128 196c16-12 46-12 62 0-8 26-20 40-31 40s-23-14-31-40z" fill="#F4EFE6" opacity=".92"/>
+          <path d="M146 208c6-14 20-14 26 0" stroke="#1E3F33" stroke-width="4" stroke-linecap="round"/>
+          <path d="M140 150c4-6 12-6 16 0M166 150c4-6 12-6 16 0" stroke="#0A0908" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+          <g transform="rotate(-14 72 118)">
+            <ellipse cx="72" cy="118" rx="24" ry="15" fill="#3B2A20" stroke="#0A0908" stroke-width="4"/>
+            <path d="M72 105c4 8 4 18 0 26" stroke="#F4EFE6" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="sticker">Hecho<br>en casa<small>Tostado aquí</small></div>
+        <div class="price-tag"><b>$48</b><span>Espresso de casa</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <div class="strip-group">
+        <span>Espresso de casa</span><i>◆</i><span>Masa madre</span><i>◆</i><span>Cold brew de jamaica</span><i>◆</i><span>Conchas de temporada</span><i>◆</i><span>Chilaquiles verdes</span><i>◆</i><span>Matcha latte</span><i>◆</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MENÚ ===== -->
+  <section class="sec" id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">El menú</p>
+        <h2>Lo que sale de <em>la barra y el horno.</em></h2>
+        <p class="lead">Todo se prepara al momento. Elige lo tuyo, agrégalo al pedido y mándanoslo por WhatsApp: te confirmamos tiempo de entrega al instante.</p>
+      </div>
+
+      <div class="menu-bar">
+        <div role="group" aria-label="Filtrar el menú por categoría">
+          <button class="filter is-on" type="button" data-filter="todo">Todo</button>
+          <button class="filter" type="button" data-filter="cafe">Café</button>
+          <button class="filter" type="button" data-filter="pan">Panadería</button>
+          <button class="filter" type="button" data-filter="desayuno">Desayunos</button>
+        </div>
+        <span class="menu-count" id="menuCount" aria-live="polite">9 platillos</span>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <article class="dish" data-cat="cafe">
+          <span class="dish-tag">Café</span>
+          <div class="dish-top"><h3>Espresso de casa</h3><span class="dish-price">$48</span></div>
+          <p>Blend de la semana: chocolate, naranja y piloncillo. Doble shot.</p>
+          <button class="add" type="button" data-add="Espresso de casa" data-price="48">+ Agregar</button>
+        </article>
+        <article class="dish" data-cat="cafe">
+          <span class="dish-tag">Café</span>
+          <div class="dish-top"><h3>Capuchino La Palma</h3><span class="dish-price">$65</span></div>
+          <p>Doble shot, leche vaporizada y un toque de canela de Veracruz.</p>
+          <button class="add" type="button" data-add="Capuchino La Palma" data-price="65">+ Agregar</button>
+        </article>
+        <article class="dish" data-cat="cafe">
+          <span class="dish-tag">Café</span>
+          <div class="dish-top"><h3>Cold brew de jamaica</h3><span class="dish-price">$70</span></div>
+          <p>18 horas en frío, flor de jamaica y cáscara de naranja. Muy refrescante.</p>
+          <button class="add" type="button" data-add="Cold brew de jamaica" data-price="70">+ Agregar</button>
+        </article>
+        <article class="dish" data-cat="cafe">
+          <span class="dish-tag">Café</span>
+          <div class="dish-top"><h3>Matcha latte</h3><span class="dish-price">$78</span></div>
+          <p>Matcha ceremonial batido a mano con leche entera o de avena.</p>
+          <button class="add" type="button" data-add="Matcha latte" data-price="78">+ Agregar</button>
+        </article>
+        <article class="dish" data-cat="pan">
+          <span class="dish-tag">Panadería</span>
+          <div class="dish-top"><h3>Concha de temporada</h3><span class="dish-price">$32</span></div>
+          <p>Rellena de crema de avellana. La cubierta cambia cada semana.</p>
+          <button class="add" type="button" data-add="Concha de temporada" data-price="32">+ Agregar</button>
+        </article>
+        <article class="dish" data-cat="pan">
+          <span class="dish-tag">Panadería</span>
+          <div class="dish-top"><h3>Pan de masa madre</h3><span class="dish-price">$85</span></div>
+          <p>Hogaza pequeña de fermentación lenta, 24 horas. Corteza crujiente.</p>
+          <button class="add" type="button" data-add="Pan de masa madre" data-price="85">+ Agregar</button>
+        </article>
+        <article class="dish" data-cat="pan">
+          <span class="dish-tag">Panadería</span>
+          <div class="dish-top"><h3>Roles de canela</h3><span class="dish-price">$45</span></div>
+          <p>Recién horneados, con glaseado de queso crema. Salen a las 8:00 y 12:00.</p>
+          <button class="add" type="button" data-add="Roles de canela" data-price="45">+ Agregar</button>
+        </article>
+        <article class="dish" data-cat="desayuno">
+          <span class="dish-tag">Desayuno</span>
+          <div class="dish-top"><h3>Chilaquiles verdes</h3><span class="dish-price">$115</span></div>
+          <p>Con pollo, crema, queso fresco y huevo estrellado. Con café de casa.</p>
+          <button class="add" type="button" data-add="Chilaquiles verdes" data-price="115">+ Agregar</button>
+        </article>
+        <article class="dish" data-cat="desayuno">
+          <span class="dish-tag">Desayuno</span>
+          <div class="dish-top"><h3>Molletes de frijol</h3><span class="dish-price">$85</span></div>
+          <p>Pan de masa madre, frijoles negros, queso gratinado y pico de gallo.</p>
+          <button class="add" type="button" data-add="Molletes de frijol" data-price="85">+ Agregar</button>
+        </article>
+      </div>
+      <p class="menu-note">Demo ilustrativa: el menú, los precios y el negocio son de ejemplo. El sitio real se arma con tu carta, tus fotos y tu marca.</p>
+    </div>
+  </section>
+
+  <!-- ===== HISTORIA ===== -->
+  <section class="sec dark" id="historia">
+    <div class="wrap hist-grid">
+      <div>
+        <p class="eyebrow">Nuestra historia</p>
+        <h2>De un patio en Pachuca <em>a tu taza.</em></h2>
+        <p class="lead">Abrimos en 2016 con una máquina de segunda mano y una idea fija: que el buen café no tiene por qué ser un lujo. Hoy tostamos nuestro propio grano, horneamos cada mañana y seguimos conociendo a los vecinos por su nombre.</p>
+        <p class="hist-quote">“El café no se apura: se cuida. Como todo lo que vale la pena.”</p>
+        <div class="hist-nums">
+          <div class="hist-num"><b>2016</b><span>Abrimos la primera barra</span></div>
+          <div class="hist-num"><b>2021</b><span>Tostadora propia en casa</span></div>
+          <div class="hist-num"><b>7:00</b><span>Sale el primer pan del día</span></div>
+        </div>
+      </div>
+
+      <div class="hist-art">
+        <svg viewBox="0 0 420 320" role="img" aria-label="Ilustración de una rama de café con hojas y cerezas">
+          <path d="M24 292 C 110 262 190 190 262 74" stroke="#F4EFE6" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M262 74 C 292 40 330 26 380 24" stroke="#F4EFE6" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M96 264 C 60 250 44 212 60 176 C 98 190 116 226 96 264Z" fill="#D9A441" stroke="#0A0908" stroke-width="3"/>
+          <path d="M62 182 C 72 210 82 236 92 258" stroke="#0A0908" stroke-width="2" opacity=".38" fill="none"/>
+          <path d="M150 218 C 150 176 178 146 222 138 C 224 182 198 212 150 218Z" fill="#F4EFE6" stroke="#0A0908" stroke-width="3"/>
+          <path d="M162 210 C 180 186 198 164 218 144" stroke="#0A0908" stroke-width="2" opacity=".3" fill="none"/>
+          <path d="M196 150 C 214 112 254 96 296 104 C 280 142 242 162 196 150Z" fill="#D9A441" stroke="#0A0908" stroke-width="3"/>
+          <path d="M208 146 C 232 128 258 114 288 106" stroke="#0A0908" stroke-width="2" opacity=".38" fill="none"/>
+          <path d="M276 82 C 302 58 342 52 378 66 C 354 96 314 104 276 82Z" fill="#F4EFE6" stroke="#0A0908" stroke-width="3"/>
+          <path d="M288 82 C 312 70 340 64 370 66" stroke="#0A0908" stroke-width="2" opacity=".3" fill="none"/>
+          <path d="M120 232 C 96 198 104 160 138 140 C 154 176 148 212 120 232Z" fill="#F4EFE6" stroke="#0A0908" stroke-width="3" opacity=".92"/>
+          <g stroke="#0A0908" stroke-width="3">
+            <path d="M196 196 C 186 226 188 246 196 264" fill="none" stroke="#F4EFE6" stroke-width="3"/>
+            <circle cx="198" cy="274" r="18" fill="#E25328"/>
+            <circle cx="162" cy="256" r="15" fill="#E25328"/>
+            <circle cx="232" cy="252" r="16" fill="#E25328"/>
+            <circle cx="300" cy="130" r="14" fill="#E25328"/>
+            <circle cx="330" cy="146" r="12" fill="#E25328"/>
+          </g>
+          <g fill="#F4EFE6" opacity=".6">
+            <ellipse cx="192" cy="267" rx="5" ry="3" transform="rotate(-32 192 267)"/>
+            <ellipse cx="157" cy="250" rx="4" ry="2.6" transform="rotate(-32 157 250)"/>
+            <ellipse cx="227" cy="246" rx="4.4" ry="2.8" transform="rotate(-32 227 246)"/>
+            <ellipse cx="296" cy="125" rx="3.6" ry="2.4" transform="rotate(-32 296 125)"/>
+          </g>
+        </svg>
+        <div class="hist-cap"><span><b>Tostado en casa</b> · tandas pequeñas</span><span>Lote 042 · 250 g</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISÍTANOS ===== -->
+  <section class="sec sand" id="visitanos">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Visítanos</p>
+        <h2>Estamos a la vuelta <em>de la plaza.</em></h2>
+        <p class="lead">Ven por un café, quédate a trabajar o pide a domicilio. Si vienes en fin de semana, llega antes de las 11 para agarrar mesa en la terraza.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-card">
+          <h3>La casa</h3>
+          <ul class="visit-list">
+            <li><span class="ico" aria-hidden="true">⌖</span><div><b>Dirección</b>Calle Hidalgo 45, Centro<br>Pachuca, Hidalgo</div></li>
+            <li><span class="ico" aria-hidden="true">◷</span><div><b>Horario</b>Lunes a viernes · 7:30 a 21:00<br>Sábado y domingo · 8:30 a 22:00</div></li>
+            <li><span class="ico" aria-hidden="true">✆</span><div><b>Pedidos</b>Por WhatsApp al +52 561 921 9350<br>Envío gratis en un radio de 3 km</div></li>
+          </ul>
+          <div class="visit-actions">
+            <a class="btn ink" href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+La+Palma+Pachuca+Hidalgo" target="_blank" rel="noopener">Cómo llegar ↗</a>
+            <a class="btn gold" data-wa="Hola, quiero hacer un pedido a domicilio a Café La Palma (demo de sitio web)." href="#menu">Pedir a domicilio</a>
+          </div>
+        </div>
+        <div class="map-card" role="img" aria-label="Mapa ilustrativo de la ubicación de Café La Palma en el centro de Pachuca">
+          <span class="map-road r1"></span>
+          <span class="map-road r2"></span>
+          <span class="map-park"></span>
+          <span class="map-label l1">Centro, Pachuca</span>
+          <span class="map-label l2">Plaza de la Independencia</span>
+          <span class="map-pin"><i></i><span>Café La Palma</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- BARRA DE PEDIDO -->
+<div class="cart" id="cart" role="region" aria-label="Tu pedido">
+  <div class="cart-info"><b id="cartItems">Tu pedido</b><span id="cartSummary">0 cosas · $0</span></div>
+  <button class="cart-clear" type="button" id="cartClear">Vaciar</button>
+  <a class="btn" id="cartSend" href="https://wa.me/525619219350" target="_blank" rel="noopener">Pedir por WhatsApp ↗</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Café <em>La Palma</em></p>
+        <p>Café de especialidad tostado en casa, pan de masa madre y desayunos sin prisa en el centro de Pachuca. Para llevar, en mesa o a domicilio.</p>
+      </div>
+      <div class="foot">
+        <h4>El sitio</h4>
+        <a href="#menu">Menú</a>
+        <a href="#historia">Historia</a>
+        <a href="#visitanos">Visítanos</a>
+      </div>
+      <div class="foot">
+        <h4>Contacto</h4>
+        <a href="https://wa.me/525619219350" target="_blank" rel="noopener">WhatsApp: +52 561 921 9350</a>
+        <a href="https://www.instagram.com/eldiabloderiosucio/" target="_blank" rel="noopener">Instagram</a>
+        <a href="../../index.html#eventos">Sitio hecho a medida por El Diablo de Riosucio ↗</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Café La Palma · Demo de sitio web</span>
+      <span>Negocio, menú, precios y direcciones son de ejemplo. <a href="../../index.html#contacto">¿Quieres un sitio así? Escríbenos ↗</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var WHATSAPP = "525619219350";
+  var NL = String.fromCharCode(10);
+
+  // Enlaces de WhatsApp con mensaje listo
+  document.querySelectorAll("[data-wa]").forEach(function(el){
+    el.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(el.dataset.wa);
+    el.target = "_blank";
+    el.rel = "noopener";
+  });
+
+  // Cinta infinita
+  var track = document.querySelector(".strip-track");
+  if (track) track.innerHTML += track.innerHTML;
+
+  // Año
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Filtros del menú
+  var filters = document.querySelectorAll(".filter");
+  var dishes = document.querySelectorAll(".dish");
+  var menuCount = document.getElementById("menuCount");
+  filters.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filters.forEach(function(b){ b.classList.remove("is-on"); });
+      btn.classList.add("is-on");
+      var f = btn.dataset.filter;
+      var visible = 0;
+      dishes.forEach(function(d){
+        var show = f === "todo" || d.dataset.cat === f;
+        d.hidden = !show;
+        if (show) visible++;
+      });
+      if (menuCount) menuCount.textContent = visible + (visible === 1 ? " platillo" : " platillos");
+    });
+  });
+
+  // Pedido
+  var cart = {};
+  var cartEl = document.getElementById("cart");
+  var cartItems = document.getElementById("cartItems");
+  var cartSummary = document.getElementById("cartSummary");
+  var cartSend = document.getElementById("cartSend");
+  var cartClear = document.getElementById("cartClear");
+  var body = document.body;
+
+  function money(n){ return "$" + n; }
+
+  function renderCart(){
+    var names = Object.keys(cart);
+    var count = 0, total = 0, lines = [];
+    names.forEach(function(name){
+      var item = cart[name];
+      count += item.qty;
+      total += item.qty * item.price;
+      lines.push("• " + item.qty + " × " + name + " — " + money(item.qty * item.price));
+    });
+    if (!count){
+      cartEl.classList.remove("is-on");
+      body.classList.remove("has-cart");
+      return;
+    }
+    cartEl.classList.add("is-on");
+    body.classList.add("has-cart");
+    cartItems.textContent = count === 1 ? "1 cosa en tu pedido" : count + " cosas en tu pedido";
+    cartSummary.textContent = "Total " + money(total) + " · pago al recibir o transferencia";
+    var msg = "Hola, quiero pedir a Café La Palma:" + NL + lines.join(NL) + NL + "Total: " + money(total) + NL + "(Pedido desde la demo de sitio web)";
+    cartSend.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+    cartSend.target = "_blank";
+    cartSend.rel = "noopener";
+  }
+
+  document.querySelectorAll(".add").forEach(function(btn){
+    var original = btn.textContent;
+    btn.addEventListener("click", function(){
+      var name = btn.dataset.add;
+      var price = Number(btn.dataset.price);
+      if (!cart[name]) cart[name] = { price: price, qty: 0 };
+      cart[name].qty++;
+      renderCart();
+      btn.textContent = "¡Agregado! ✓";
+      btn.classList.add("is-added");
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function(){
+        btn.textContent = original;
+        btn.classList.remove("is-added");
+      }, 1200);
+    });
+  });
+
+  if (cartClear){
+    cartClear.addEventListener("click", function(){
+      cart = {};
+      renderCart();
+    });
+  }
+})();
+</script>
+</body>
+</html>

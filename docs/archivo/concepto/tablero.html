@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171310">
+<title>Tablero · Mapa, wireframe e identidad — El Diablo de Río Sucio</title>
+<meta name="description" content="Mapa del sitio, wireframe sección por sección, identidad visual y lista de assets pendientes para la nueva web de El Diablo de Río Sucio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3E8D2;--paper-2:#E9DABD;--card:#FFF8E9;--ink:#171310;--ink-2:#463B31;--muted:#74675A;
+    --red:#D4381F;--red-deep:#A32310;--yellow:#F2B722;--green:#2E6A4E;--pink:#DE4A72;
+    --line:rgba(23,19,16,.22);
+    --display:'Alfa Slab One',Georgia,serif;--serif:'Fraunces',Georgia,serif;
+    --sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Space Mono',ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;background-color:var(--paper);background-image:radial-gradient(rgba(23,19,16,.075) 1px,transparent 1.15px);background-size:16px 16px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:var(--yellow);color:var(--ink)}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono)}
+
+  .mockbar{background:var(--ink);color:var(--yellow);font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:8px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;text-align:center;line-height:1.5}
+  .mockbar a{color:var(--yellow);font-weight:700;text-decoration:none;border-bottom:1px dashed var(--yellow);white-space:nowrap}
+  .mockbar a:hover{color:#fff}
+
+  header.top{position:sticky;top:0;z-index:80;background:var(--paper);border-bottom:2px solid var(--ink)}
+  .nav{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;line-height:1}
+  .brand b{font-family:var(--display);font-weight:400;font-size:15px;text-transform:uppercase;letter-spacing:.01em}
+  .brand small{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:block;margin-top:3px}
+  .nav-links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}
+  .nav-links a:hover{color:var(--red);border-bottom-color:var(--red)}
+  @media (max-width:960px){.nav-links{order:3;width:100%;margin-left:0;gap:16px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:2px}.nav{padding:10px 18px}}
+  @media (max-width:640px){.nav-links{display:none}.nav{flex-wrap:nowrap}.nav .btn{margin-left:auto}.brand b{font-size:13px}}
+
+  .hero{padding:58px 0 50px;border-bottom:2px solid var(--ink)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;background:var(--yellow);border:2px solid var(--ink);padding:6px 10px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1deg);margin:0 0 20px}
+  .hero h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,5.2vw,68px);line-height:.95;letter-spacing:-.012em;margin:0 0 18px;max-width:940px}
+  .hero h1 em{font-family:var(--serif);font-style:italic;font-weight:600;text-transform:none;color:var(--red);letter-spacing:-.02em}
+  .hero p{max-width:720px;font-size:17.5px;line-height:1.6;color:var(--ink-2);margin:0 0 22px}
+  .hero p b{color:var(--ink)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2px solid var(--ink);background:var(--card);color:var(--ink);text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.09em;text-transform:uppercase;padding:12px 18px;line-height:1.1;cursor:pointer;box-shadow:4px 4px 0 var(--ink);border-radius:0;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+  .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .btn-red{background:var(--red);color:#FFF7E7}
+  .btn-red:hover{background:var(--red-deep)}
+  .btn-ghost{background:transparent}
+  .btn-sm{padding:9px 13px;font-size:10.5px}
+  .btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+  .sec{padding:74px 0;border-bottom:2px solid var(--ink);position:relative}
+  .sec.dark{background:#14110E;color:var(--paper);background-image:radial-gradient(rgba(243,232,210,.07) 1px,transparent 1.1px);background-size:16px 16px}
+  .sec.kraft{background:var(--paper-2)}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red-deep);margin:0 0 14px}
+  .eyebrow::before{content:"✱";font-size:15px;line-height:1}
+  .sec.dark .eyebrow{color:var(--yellow)}
+  .sec h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,4.4vw,54px);line-height:.97;letter-spacing:-.012em;margin:0 0 14px;max-width:900px}
+  .sec h2 em{font-family:var(--serif);font-style:italic;font-weight:600;text-transform:none;letter-spacing:-.02em;color:var(--red)}
+  .sec.dark h2 em{color:var(--yellow)}
+  .lead{max-width:700px;font-size:16.5px;line-height:1.62;color:var(--ink-2);margin:0 0 34px}
+  .sec.dark .lead{color:#D3C6B2}
+
+  /* LEYENDA */
+  .legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 26px;padding:0;list-style:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase}
+  .legend li{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border:1.5px solid var(--ink);display:inline-block}
+  .d-ok{background:var(--green)}
+  .d-slot{background:var(--yellow)}
+  .d-wait{background:var(--card);background-image:repeating-linear-gradient(45deg,var(--red) 0 2px,transparent 2px 5px)}
+
+  /* MAPA / FLOW */
+  .flow{display:grid;gap:0;border:2px solid var(--ink);background:var(--card);box-shadow:10px 10px 0 var(--ink)}
+  .flow-row{display:grid;grid-template-columns:70px minmax(0,1.05fr) minmax(0,1.15fr) minmax(0,.9fr) auto;gap:18px;align-items:start;padding:18px 20px;border-bottom:1.5px solid var(--line)}
+  .flow-row:last-child{border-bottom:0}
+  .flow-row.head{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;padding:10px 20px}
+  .flow-row:nth-child(even):not(.head){background:rgba(243,232,210,.45)}
+  .f-num{font-family:var(--display);font-size:22px;line-height:1;color:var(--red)}
+  .f-name b{display:block;font-family:var(--display);font-weight:400;font-size:17px;line-height:1.08;text-transform:uppercase}
+  .f-name a{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-deep);text-decoration:none;border-bottom:1.5px solid var(--red);display:inline-block;margin-top:6px}
+  .f-name a:hover{color:var(--ink)}
+  .f-txt{font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+  .f-txt b{color:var(--ink)}
+  .f-cta{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.03em;color:var(--ink-2)}
+  .f-cta b{color:var(--red-deep)}
+  .status{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);padding:4px 7px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+  .st-ok{background:var(--green);color:#FFF7E7}
+  .st-slot{background:var(--yellow);color:var(--ink)}
+  .st-wait{background:var(--card);color:var(--red-deep)}
+  @media (max-width:900px){
+    .flow-row.head{display:none}
+    .flow-row{grid-template-columns:44px minmax(0,1fr) auto;gap:10px 14px;padding:16px}
+    .f-txt,.f-cta{grid-column:2/-1}
+    .f-num{font-size:18px}
+  }
+
+  /* WIREFRAME */
+  .wf-tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+  .wf-tab{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:var(--card);border:2px solid var(--ink);padding:8px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+  .wf-tab[aria-selected="true"]{background:var(--yellow)}
+  .wf-stage{display:none;border:2px solid var(--ink);background:var(--card);box-shadow:12px 12px 0 var(--ink);padding:16px;gap:12px}
+  .wf-stage.on{display:grid}
+  .wf-stage.desktop{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .wf-stage.mobile{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  .wf{border:2px solid var(--ink);background:var(--paper);padding:10px 12px;position:relative;min-height:74px}
+  .wf b{display:block;font-family:var(--display);font-weight:400;font-size:14.5px;line-height:1.05;text-transform:uppercase}
+  .wf small{display:block;font-family:var(--mono);font-size:9px;line-height:1.55;letter-spacing:.03em;color:var(--ink-2);margin-top:4px}
+  .wf .wf-tag{position:absolute;top:-9px;left:9px;background:var(--ink);color:var(--yellow);font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.08em;padding:2px 6px;text-transform:uppercase}
+  .wf.tall{min-height:250px}
+  .wf.mid{min-height:150px}
+  .wf.hero-wf{background:var(--paper-2)}
+  .wf.dark-wf{background:#14110E;color:var(--paper);border-color:var(--ink)}
+  .wf.dark-wf small{color:#CDBFAB}
+  .wf.red-wf{background:var(--red);color:#FFF7E7}
+  .wf.red-wf small{color:#FFE1D6}
+  .wf.yel-wf{background:var(--yellow)}
+  .wf.grn-wf{background:var(--green);color:var(--paper)}
+  .wf.grn-wf small{color:#D7E3D9}
+  .wf.slot{border-style:dashed;border-color:var(--red);background:repeating-linear-gradient(45deg,rgba(212,56,31,.08) 0 10px,rgba(255,248,233,.4) 10px 20px)}
+  .wf-ph{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1.5px dashed var(--ink);min-height:34px;margin-top:7px;font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);padding:4px}
+  .c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
+  @media (max-width:900px){.wf-stage.desktop{grid-template-columns:repeat(6,minmax(0,1fr))}.c8,.c7,.c6,.c5,.c4{grid-column:span 6}.c3{grid-column:span 3}}
+  @media (max-width:560px){.wf-stage.desktop{grid-template-columns:1fr}.wf-stage.desktop > *{grid-column:1/-1}}
+
+  /* IDENTIDAD */
+  .id-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .id-card{background:var(--card);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px;color:var(--ink)}
+  .id-card .num{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red-deep)}
+  .id-card h3{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.05;text-transform:uppercase;margin:0}
+  .id-card p{font-size:14px;line-height:1.58;color:var(--ink-2);margin:0}
+  .id-card ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+  .id-card li{margin-bottom:4px}
+  @media (max-width:900px){.id-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){.id-grid{grid-template-columns:1fr}}
+
+  /* PALETA */
+  .swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:30px 0 0}
+  .sw{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--card);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+  .sw-chip{height:96px;border-bottom:2px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:30px;line-height:1}
+  .sw-info{padding:10px 11px 11px}
+  .sw-info b{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .sw-info code{display:block;font-family:var(--mono);font-size:11px;margin-top:2px}
+  .sw-info small{display:block;font-family:var(--mono);font-size:8.5px;line-height:1.5;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.04em}
+  @media (max-width:900px){.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:560px){.swatches{grid-template-columns:1fr 1fr}}
+
+  /* TIPO */
+  .type-list{display:grid;gap:0;border:2px solid var(--ink);background:var(--card);box-shadow:8px 8px 0 var(--ink);margin-top:30px}
+  .type-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;padding:20px 22px;border-bottom:1.5px solid var(--line);align-items:center}
+  .type-row:last-child{border-bottom:0}
+  .type-meta b{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--red-deep)}
+  .type-meta span{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:4px;line-height:1.55}
+  .type-meta a{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--ink);margin-top:8px;text-decoration:none;border-bottom:1.5px solid var(--red)}
+  .type-sample-display{font-family:var(--display);font-size:clamp(28px,4.2vw,46px);line-height:.98;text-transform:uppercase}
+  .type-sample-serif{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(26px,3.8vw,40px);line-height:1.05}
+  .type-sample-sans{font-weight:700;font-size:clamp(18px,2.2vw,24px);line-height:1.35}
+  .type-sample-mono{font-family:var(--mono);font-size:13px;line-height:1.7;letter-spacing:.02em}
+  @media (max-width:700px){.type-row{grid-template-columns:1fr;gap:10px}}
+
+  /* DO / DON'T */
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+  .dd-col{border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:20px 22px;background:var(--card)}
+  .dd-col.si{border-top:10px solid var(--green)}
+  .dd-col.no{border-top:10px solid var(--red)}
+  .dd-col h3{font-family:var(--display);font-weight:400;font-size:21px;text-transform:uppercase;margin:0 0 12px}
+  .dd-col ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+  .dd-col li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .dd-col.si li::before{content:"✓";font-weight:800;color:var(--green)}
+  .dd-col.no li::before{content:"✕";font-weight:800;color:var(--red)}
+  @media (max-width:760px){.dd{grid-template-columns:1fr}}
+
+  /* CHECKLIST */
+  .check-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 22px}
+  .progress{flex:1 1 220px;height:16px;border:2px solid var(--ink);background:var(--card);position:relative;box-shadow:4px 4px 0 var(--ink)}
+  .progress i{position:absolute;inset:0 auto 0 0;width:0;background:var(--yellow);border-right:2px solid var(--ink);transition:width .25s ease}
+  .progress-txt{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+  .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .check-col{background:var(--card);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:20px 22px}
+  .check-col h3{font-family:var(--display);font-weight:400;font-size:20px;text-transform:uppercase;margin:0 0 4px}
+  .check-col > p{font-family:var(--mono);font-size:10px;line-height:1.6;color:var(--muted);margin:0 0 14px}
+  .chk{display:grid;grid-template-columns:auto 1fr;gap:11px;padding:11px 0;border-top:1.5px dashed var(--line);cursor:pointer;align-items:start}
+  .chk input{appearance:none;width:19px;height:19px;border:2px solid var(--ink);background:var(--paper);margin:2px 0 0;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+  .chk input::after{content:"✓";font-weight:800;font-size:13px;line-height:1;color:#FFF7E7;opacity:0;transform:scale(.5);transition:opacity .12s,transform .12s}
+  .chk input:checked{background:var(--green);border-color:var(--ink)}
+  .chk input:checked::after{opacity:1;transform:scale(1)}
+  .chk input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+  .chk b{display:block;font-size:14px;font-weight:700;line-height:1.35}
+  .chk input:checked + span b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+  .chk small{display:block;font-family:var(--mono);font-size:9.5px;line-height:1.6;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+  .chk code{font-family:var(--mono);font-size:9.5px;background:var(--paper);border:1px solid var(--line);padding:1px 4px}
+  @media (max-width:860px){.check-grid{grid-template-columns:1fr}}
+
+  /* RUTAS */
+  .rutas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
+  .ruta{border:2px solid var(--ink);background:var(--card);color:var(--ink);box-shadow:7px 7px 0 var(--ink);padding:20px;display:flex;flex-direction:column;gap:8px}
+  .ruta.activa{outline:3px solid var(--red);outline-offset:3px}
+  .ruta .tag{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--red-deep)}
+  .ruta h3{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.03;text-transform:uppercase;margin:0}
+  .ruta p{font-size:13.5px;line-height:1.57;color:var(--ink-2);margin:0}
+  .ruta .mini{display:flex;gap:5px;margin-top:4px}
+  .ruta .mini i{width:20px;height:20px;border:1.5px solid var(--ink);display:block}
+  .ruta small{font-family:var(--mono);font-size:9.5px;line-height:1.55;color:var(--muted);margin-top:auto;padding-top:8px}
+  @media (max-width:900px){.rutas{grid-template-columns:1fr}}
+
+  /* CIERRE */
+  .cierre{background:var(--yellow);border-bottom:2px solid var(--ink);padding:64px 0}
+  .cierre h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.6vw,56px);line-height:.95;text-transform:uppercase;margin:0 0 14px}
+  .cierre h2 em{font-family:var(--serif);font-style:italic;font-weight:600;text-transform:none;color:var(--red-deep)}
+  .cierre p{max-width:680px;font-size:16.5px;line-height:1.6;color:var(--ink-2);margin:0 0 24px}
+  .cierre .hero-actions .btn{box-shadow:4px 4px 0 var(--ink)}
+
+  footer.site{background:var(--ink);color:var(--paper);padding:34px 0 26px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-family:var(--mono);font-size:10px;line-height:1.7;color:#AFA28F}
+  .foot a{color:var(--yellow);text-decoration:none;border-bottom:1px dashed var(--yellow)}
+  .foot a:hover{color:#fff}
+
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .sec{padding:56px 0}
+    .hero{padding:40px 0 38px}
+    .hero p{font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+  @media print{
+    header.top,.mockbar,.hero-actions,.check-tools,.wf-tabs{display:none !important}
+    body{background:#fff}
+    .sec{padding:26px 0;break-inside:avoid}
+    .flow,.id-card,.check-col,.sw,.type-list,.dd-col,.ruta{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="mockbar">
+  <span>TABLERO DE DIRECCIÓN · CONCEPTO 01 — “EL DIABLO ESTÁ EN LOS DETALLES”</span>
+  <a href="index.html">← Ver maqueta en vivo</a>
+</div>
+
+<header class="top">
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="Tablero, inicio">
+      <span>
+        <b>El Diablo de Río Sucio</b>
+        <small>Tablero de la web · 2026</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones del tablero">
+      <a href="#mapa">Mapa</a>
+      <a href="#wireframe">Wireframe</a>
+      <a href="#identidad">Identidad</a>
+      <a href="#tipo">Tipografía y color</a>
+      <a href="#assets">Assets</a>
+      <a href="#rutas">Rutas</a>
+    </nav>
+    <a class="btn btn-red btn-sm" href="index.html">Abrir maqueta ↗</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">✱ Documento de trabajo · para llenar con lo tuyo</span>
+      <h1>Qué lleva la web, <em>en qué orden</em> y qué falta por decidir.</h1>
+      <p>Este tablero acompaña a la maqueta del <b>Concepto 01</b>: un mapa de las 10 secciones (más barra móvil y footer), el wireframe de cada bloque, la dirección de arte y una lista de assets con casillas. Marca lo que ya tienes o lo que apruebas; lo demás se cotiza o se recorta.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="index.html">Ver la maqueta en vivo ↗</a>
+        <a class="btn btn-ghost" href="#assets">Ir a la lista de assets ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 MAPA -->
+  <section class="sec" id="mapa">
+    <div class="wrap">
+      <p class="eyebrow">01 / Mapa del sitio</p>
+      <h2>Diez paradas, <em>un solo recorrido.</em></h2>
+      <p class="lead">Orden pensado para celular y para WhatsApp: primero se ve de qué va la marca, luego se prueba con demos reales, después se explica cómo se contrata y al final se escribe. Cada sección tiene un solo trabajo.</p>
+
+      <ul class="legend" aria-label="Leyenda de estatus">
+        <li><span class="dot d-ok"></span> Listo en la maqueta</li>
+        <li><span class="dot d-slot"></span> Tiene slot, falta tu asset</li>
+        <li><span class="dot d-wait"></span> Por decidir contigo</li>
+      </ul>
+
+      <div class="flow" role="table" aria-label="Mapa de secciones del sitio">
+        <div class="flow-row head" role="row">
+          <span>N°</span><span>Sección</span><span>Qué resuelve y qué lleva</span><span>CTA / salida</span><span>Estatus</span>
+        </div>
+
+        <div class="flow-row">
+          <span class="f-num">00</span>
+          <div class="f-name"><b>Portada</b><a href="index.html#top">Ver maqueta ↗</a></div>
+          <div class="f-txt"><b>Qué es y qué hace:</b> promesa clara (“El Diablo está en los detalles”) + carta de lotería ilustrada + tipos de evento en etiquetas. <b>Lleva:</b> tu logo/ilustración del diablo (o foto recortada), titular, 2 botones, etiquetas de eventos.</div>
+          <div class="f-cta"><b>Cotizar mi evento</b> (WhatsApp) · Ver demos ↓</div>
+          <span class="status st-ok"><span class="dot d-ok"></span>Listo</span>
+        </div>
+
+        <div class="flow-row">
+          <span class="f-num">—</span>
+          <div class="f-name"><b>Ticker</b></div>
+          <div class="f-txt"><b>Qué hace:</b> cinta en movimiento con la lista de servicios; refuerza que el taller hace más que invitaciones. Se pausa al pasar el cursor y respeta “reducir movimiento”.</div>
+          <div class="f-cta">Sin CTA · solo ritmo visual</div>
+          <span class="status st-ok"><span class="dot d-ok"></span>Listo</span>
+        </div>
+
+        <div class="flow-row">
+          <span class="f-num">01</span>
+          <div class="f-name"><b>Servicios</b><a href="index.html#servicios">Ver maqueta ↗</a></div>
+          <div class="f-txt"><b>Qué lleva:</b> 4 tarjetas base (Invitaciones digitales · Menús QR · Sitios web · Identidad visual) + tira “También en el taller” con 6 tickets (impresos, gran formato, playeras, CRM, etc.).</div>
+          <div class="f-cta">Ver demo ↗ · Cotizar (WhatsApp)</div>
+          <span class="status st-wait"><span class="dot d-wait"></span>Decidir taller</span>
+        </div>
+
+        <div class="flow-row">
+          <span class="f-num">02</span>
+          <div class="f-name"><b>Demos en vivo</b><a href="index.html#demos">Ver maqueta ↗</a></div>
+          <div class="f-txt"><b>Qué hace:</b> la prueba más fuerte. Tres teléfonos con capturas reales (Valeria XV, Boda Ana &amp; Luis, Menú Café La Palma) que abren la demo funcional. Fondo oscuro para que resalten.</div>
+          <div class="f-cta">Abrir demo ↗ (3 enlaces reales)</div>
+          <span class="status st-ok"><span class="dot d-ok"></span>Listo</span>
+        </div>
+
+        <div class="flow-row">
+          <span class="f-num">03</span>
+          <div class="f-name"><b>Tu evento con sitio propio</b><a href="index.html#experiencia">Ver maqueta ↗</a></div>
+          <div class="f-txt"><b>Qué resuelve:</b> vender la experiencia completa (dominio propio, HTTPS, fotos y música con derechos, RSVP a WhatsApp, cambios). <b>Lleva:</b> navegador con captura real y 4 beneficios numerados.</div>
+          <div class="f-cta"><b>Quiero mi sitio</b> (WhatsApp)</div>
+          <span class="status st-ok"><span class="dot d-ok"></span>Listo</span>
+        </div>
+
+        <div class="flow-row">
+          <span class="f-num">04</span>
+          <div class="f-name"><b>Proceso</b><a href="index.html#proceso">Ver maqueta ↗</a></div>
+          <div class="f-txt"><b>Qué hace:</b> baja el miedo con 4 pasos concretos: Platicamos → Muestra → Ajustes → Publicamos. Nota de confianza: nada se publica sin tu visto bueno.</div>
+          <div class="f-cta">Sin CTA · lectura de confianza</div>
+          <span class="status st-ok"><span class="dot d-ok"></span>Listo</span>
+        </div>
+
+        <div class="flow-row">
+          <span class="f-num">05</span>
+          <div class="f-name"><b>El taller (fotos reales)</b><a href="index.html#taller">Ver maqueta ↗</a></div>
+          <div class="f-txt"><b>Qué resuelve:</b> dar cara humana y demostrar que hay taller físico. Tres polaroids con slots para fotos reales: trabajando/bocetos, pantalla con demo, prueba impresa/QR.</div>
+          <div class="f-cta">Sin CTA · suma confianza</div>
+          <span class="status st-slot"><span class="dot d-slot"></span>Faltan 3 fotos</span>
+        </div>
+
+        <div class="flow-row">
+          <span class="f-num">06</span>
+          <div class="f-name"><b>Alianzas · salones</b><a href="index.html#alianzas">Ver maqueta ↗</a></div>
+          <div class="f-txt"><b>Qué vende:</b> el plan de socios para salones de eventos y negocios (precio preferente para sus clientes, comisión para ellos, soporte y material nuestro). Bloque rojo, tarjeta blanca.</div>
+          <div class="f-cta"><b>Quiero información de la alianza</b></div>
+          <span class="status st-ok"><span class="dot d-ok"></span>Listo</span>
+        </div>
+
+        <div class="flow-row">
+          <span class="f-num">07</span>
+          <div class="f-name"><b>Preguntas sin rodeos</b><a href="index.html#faq">Ver maqueta ↗</a></div>
+          <div class="f-txt"><b>Qué resuelve:</b> 7 dudas reales antes de escribir: tiempos, fotos y música con derechos, cambios, hosting/dominio, privacidad, impresiones y cómo apartar fecha.</div>
+          <div class="f-cta">Sin CTA · empuja a Contacto</div>
+          <span class="status st-ok"><span class="dot d-ok"></span>Listo</span>
+        </div>
+
+        <div class="flow-row">
+          <span class="f-num">08</span>
+          <div class="f-name"><b>Contacto</b><a href="index.html#contacto">Ver maqueta ↗</a></div>
+          <div class="f-txt"><b>Qué hace:</b> convierte. Tarjeta amarilla con botón de WhatsApp y tres datos directos (WhatsApp, correo, Instagram) + formulario “Arma tu mensaje” que abre WhatsApp con nombre, tipo de proyecto y fecha ya escritos.</div>
+          <div class="f-cta"><b>Abrir WhatsApp con mi mensaje</b></div>
+          <span class="status st-ok"><span class="dot d-ok"></span>Listo</span>
+        </div>
+
+        <div class="flow-row">
+          <span class="f-num">09</span>
+          <div class="f-name"><b>Footer + barra móvil</b></div>
+          <div class="f-txt"><b>Qué lleva:</b> footer oscuro con lema, columnas de navegación y contacto real. En celular, barra fija inferior (“¿Le movemos a tu evento?” + botón de WhatsApp) que acompaña todo el scroll.</div>
+          <div class="f-cta">WhatsApp siempre a un toque (móvil)</div>
+          <span class="status st-ok"><span class="dot d-ok"></span>Listo</span>
+        </div>
+
+        <div class="flow-row">
+          <span class="f-num">+</span>
+          <div class="f-name"><b>Secciones opcionales</b></div>
+          <div class="f-txt"><b>Para después, si hay material:</b> Portafolio de trabajos impresos con fotos reales · Testimonios de clientes (con captura de WhatsApp autorizada) · Precios/paquetes visibles · Página aparte para salones · Blog o notas del taller.</div>
+          <div class="f-cta">Se agregan sin rehacer lo demás</div>
+          <span class="status st-wait"><span class="dot d-wait"></span>Opcional</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 WIREFRAME -->
+  <section class="sec kraft" id="wireframe">
+    <div class="wrap">
+      <p class="eyebrow">02 / Wireframe esquemático</p>
+      <h2>Cómo se <em>acomoda</em> cada bloque.</h2>
+      <p class="lead">Vista de bloques, no de diseño final. Alterna entre escritorio y celular para ver cómo cambia la jerarquía. Los bloques con borde punteado son slots de fotos o assets.</p>
+
+      <div class="wf-tabs" role="tablist" aria-label="Vista de wireframe">
+        <button class="wf-tab" id="tabDesktop" role="tab" aria-selected="true" aria-controls="wfDesktop" type="button">Escritorio</button>
+        <button class="wf-tab" id="tabMobile" role="tab" aria-selected="false" aria-controls="wfMobile" type="button">Celular</button>
+      </div>
+
+      <!-- ESCRITORIO -->
+      <div class="wf-stage desktop on" id="wfDesktop" role="tabpanel" aria-labelledby="tabDesktop">
+        <div class="wf hero-wf" style="grid-column:span 2">
+          <span class="wf-tag">Header</span><b>Logo · Nav</b><small>Servicios · Demos · Tu evento · Proceso · Taller · Salones · Contacto + botón Cotizar</small>
+        </div>
+        <div class="wf hero-wf c8 tall">
+          <span class="wf-tag">Hero · 60%</span><b>Titular + promesa</b><small>Sticker · H1 3 líneas (“El Diablo está en los detalles”) · párrafo · 2 botones · etiquetas de eventos</small>
+          <div class="wf-ph">Slot: sin imagen de fondo, solo tipografía</div>
+        </div>
+        <div class="wf slot c4 tall">
+          <span class="wf-tag">Hero · 40%</span><b>Carta de lotería</b><small>Ilustración del diablo (provisional) + cinta “Hecho a mano” + sello circular</small>
+          <div class="wf-ph">Slot: logo / ilustración final</div>
+        </div>
+
+        <div class="wf dark-wf" style="grid-column:span 2">
+          <span class="wf-tag">Ticker</span><b>Cinta de servicios en movimiento</b><small>7 servicios · pausa al hover · reduced-motion</small>
+        </div>
+
+        <div class="wf" style="grid-column:span 2">
+          <span class="wf-tag">01 · Servicios</span><b>Encabezado + 4 tarjetas + taller</b><small>Grid 4 columnas: Invitaciones · Menús QR · Sitios web · Identidad visual. Debajo, 6 tickets del taller.</small>
+        </div>
+        <div class="wf slot c3 mid"><span class="wf-tag">Tarjeta 1</span><b>Invitaciones</b><div class="wf-ph">icono</div></div>
+        <div class="wf slot c3 mid"><span class="wf-tag">Tarjeta 2</span><b>Menús QR</b><div class="wf-ph">icono</div></div>
+        <div class="wf slot c3 mid"><span class="wf-tag">Tarjeta 3</span><b>Sitios web</b><div class="wf-ph">icono</div></div>
+        <div class="wf slot c3 mid"><span class="wf-tag">Tarjeta 4</span><b>Identidad</b><div class="wf-ph">icono</div></div>
+
+        <div class="wf dark-wf" style="grid-column:span 2">
+          <span class="wf-tag">02 · Demos en vivo</span><b>Fondo oscuro · 3 teléfonos</b><small>Teléfono 1: Valeria XV · Teléfono 2 (bajado): Boda Ana &amp; Luis · Teléfono 3: Menú Café La Palma. Cada uno con título, descripción y “Abrir demo ↗”.</small>
+          <div class="wf-ph" style="border-color:#F2B722;color:#F2B722">Capturas reales ya colocadas en assets/</div>
+        </div>
+
+        <div class="wf c7 mid">
+          <span class="wf-tag">03 · Experiencia</span><b>Texto + 4 beneficios</b><small>H2, párrafo, lista con marcas rojas (dominio/HTTPS, derechos de fotos y música, RSVP a WhatsApp, cambios), botón “Quiero mi sitio”.</small>
+        </div>
+        <div class="wf c5 mid">
+          <span class="wf-tag">Mockup navegador</span><b>Captura de escritorio</b><small>Ventana inclinada con barra de URL + etiqueta “RSVP directo a tu WhatsApp”.</small>
+          <div class="wf-ph">Captura real: boda-demo</div>
+        </div>
+
+        <div class="wf" style="grid-column:span 2">
+          <span class="wf-tag">04 · Proceso</span><b>4 pasos en fila</b><small>01 Platicamos · 02 Hacemos tu muestra · 03 Le movemos al detalle · 04 Se publica y se comparte. Nota: nada se publica sin tu visto bueno.</small>
+        </div>
+
+        <div class="wf grn-wf" style="grid-column:span 2">
+          <span class="wf-tag">05 · Taller</span><b>Fondo verde · 3 polaroids</b><small>Foto 1: bocetos/trabajando · Foto 2: pantalla con demo · Foto 3: prueba impresa/QR. Cada una con frase en cursiva.</small>
+          <div class="wf-ph" style="border-color:#F3E8D2;color:#F3E8D2">Slots: 3 fotos reales pendientes</div>
+        </div>
+
+        <div class="wf red-wf c7 mid">
+          <span class="wf-tag">06 · Alianzas</span><b>Bloque rojo · titular + párrafo</b><small>“¿Tienes un salón? Hagamos equipo.” · propuesta de precio preferente, comisión y soporte.</small>
+        </div>
+        <div class="wf c5 mid">
+          <span class="wf-tag">Tarjeta alianza</span><b>Checklist + botón</b><small>4 viñetas · “Quiero información de la alianza” · nota “sin letras chiquitas”.</small>
+        </div>
+
+        <div class="wf" style="grid-column:span 2">
+          <span class="wf-tag">07 · FAQ</span><b>7 preguntas en acordeón</b><small>Una abierta a la vez o varias; signo + que rota a ×. Fondo papel, líneas negras.</small>
+        </div>
+
+        <div class="wf yel-wf c7 tall">
+          <span class="wf-tag">08 · Contacto · 55%</span><b>H2 + datos directos</b><small>Botón WhatsApp · WhatsApp +52 561 921 9350 · correo · Instagram @eldiabloderiosucio</small>
+        </div>
+        <div class="wf slot c5 tall">
+          <span class="wf-tag">Formulario “Arma tu mensaje”</span><b>Nombre · Tipo · Fecha → WhatsApp</b><small>Sin servidor: arma el texto y abre WhatsApp con el mensaje listo.</small>
+        </div>
+
+        <div class="wf dark-wf" style="grid-column:span 2">
+          <span class="wf-tag">Footer</span><b>Marca · Explora · Contacto</b><small>Lema en cursiva · © año dinámico · enlace al tablero.</small>
+        </div>
+        <div class="wf dark-wf" style="grid-column:span 2">
+          <span class="wf-tag">Barra móvil (solo ≤760px)</span><b>Fija abajo: “¿Le movemos a tu evento?” + Cotizar por WhatsApp</b>
+        </div>
+      </div>
+
+      <!-- CELULAR -->
+      <div class="wf-stage mobile" id="wfMobile" role="tabpanel" aria-labelledby="tabMobile" hidden>
+        <div class="wf hero-wf"><span class="wf-tag">Header</span><b>Logo + botón Cotizar</b><small>Menú completo se oculta; el botón queda a la mano.</small></div>
+        <div class="wf hero-wf"><span class="wf-tag">Hero</span><b>Titular → párrafo → 2 botones → etiquetas → carta</b><small>Una columna. La carta de lotería baja debajo del texto y se centra.</small></div>
+        <div class="wf dark-wf"><span class="wf-tag">Ticker</span><b>Cinta de servicios</b></div>
+        <div class="wf"><span class="wf-tag">01 · Servicios</span><b>4 tarjetas apiladas</b><small>Ancho completo, una por fila. Debajo los tickets del taller, también apilados.</small></div>
+        <div class="wf dark-wf"><span class="wf-tag">02 · Demos</span><b>3 teléfonos apilados</b><small>Centrados, máx. 420px; sin rotaciones. Cada demo con su “Abrir demo”.</small></div>
+        <div class="wf"><span class="wf-tag">03 · Experiencia</span><b>Texto → captura de navegador</b><small>La imagen baja después del botón; sin inclinación.</small></div>
+        <div class="wf"><span class="wf-tag">04 · Proceso</span><b>4 pasos uno debajo de otro</b></div>
+        <div class="wf grn-wf"><span class="wf-tag">05 · Taller</span><b>3 polaroids apiladas</b></div>
+        <div class="wf red-wf"><span class="wf-tag">06 · Alianza</span><b>Texto → tarjeta blanca</b></div>
+        <div class="wf"><span class="wf-tag">07 · FAQ</span><b>Acordeón</b><small>Respuestas con menos padding lateral.</small></div>
+        <div class="wf yel-wf"><span class="wf-tag">08 · Contacto</span><b>Texto + datos → formulario</b><small>Campos de tipo y fecha pasan a una columna.</small></div>
+        <div class="wf dark-wf"><span class="wf-tag">Footer</span><b>Una columna</b></div>
+        <div class="wf dark-wf"><span class="wf-tag">Barra fija inferior</span><b>Siempre visible</b><small>El body lleva padding inferior para que no tape el footer.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 IDENTIDAD -->
+  <section class="sec dark" id="identidad">
+    <div class="wrap">
+      <p class="eyebrow">03 / Dirección de arte</p>
+      <h2>“El Diablo está en los detalles”: <em>imprenta popular</em>, no tecnología.</h2>
+      <p class="lead">La identidad se aleja del look genérico de agencia (fondo negro, degradados morados, tarjetas translúcidas, tipografía geométrica sin carácter). Se apoya en lo que sí es tuyo: Río Sucio, lo impreso, la lotería mexicana, el taller y un diablo pícaro —no terrorífico— que cuida el detalle.</p>
+
+      <div class="id-grid">
+        <div class="id-card">
+          <span class="num">Concepto</span>
+          <h3>El diablo pícaro del taller</h3>
+          <p>Un personaje rojo, simpático y mañoso que “se aparece en los detalles”: en el sello, en la esquina de una tarjeta, en el pulgar de la invitación. Cercano a la lotería mexicana y al cartel de imprenta, no al ocultismo ni al meme.</p>
+        </div>
+        <div class="id-card">
+          <span class="num">Formato madre</span>
+          <h3>Carta de lotería + sello + cinta</h3>
+          <ul>
+            <li><b>Carta:</b> marco doble rojo, número “Milagro N° 01”, ilustración al centro y título en slab.</li>
+            <li><b>Sello circular:</b> “Sin plantillas · 100% a medida”.</li>
+            <li><b>Cinta/papel washi:</b> detalle hecho a mano en esquinas y tarjetas.</li>
+            <li><b>Trama de puntos:</b> textura de papel impreso en todo el fondo.</li>
+          </ul>
+        </div>
+        <div class="id-card">
+          <span class="num">Voz</span>
+          <h3>De taller, sin humo</h3>
+          <p>Frases cortas, mexicanas y seguras: “¿Le movemos?”, “sin rodeos”, “sin drama”, “sin letras chiquitas”. Tuteo directo. Cero “soluciones integrales”, “potenciamos tu marca” o “experiencias innovadoras”.</p>
+        </div>
+        <div class="id-card">
+          <span class="num">Movimiento</span>
+          <h3>Solo lo justo</h3>
+          <ul>
+            <li>Cinta de servicios en bucle lento (34s) que se pausa al hover.</li>
+            <li>Botones con sombra dura que “se presionan” 2px.</li>
+            <li>Tarjetas que se levantan 3px al hover.</li>
+            <li>Nada de animaciones de entrada que retrasen la lectura; respeta <code>prefers-reduced-motion</code>.</li>
+          </ul>
+        </div>
+        <div class="id-card">
+          <span class="num">Fotografía / ilustración</span>
+          <h3>Real y con textura</h3>
+          <ul>
+            <li>Fotos reales del taller y de trabajos impresos: luz cálida, fondos de papel o pared, sin filtros azules.</li>
+            <li>Demos siempre en captura real de celular, nunca mockups de stock.</li>
+            <li>Si no hay ilustración final del diablo, el trazo SVG provisional se queda hasta que exista el bueno.</li>
+          </ul>
+        </div>
+        <div class="id-card">
+          <span class="num">Reglas anti-genérico</span>
+          <h3>Lo que NO se usa</h3>
+          <ul>
+            <li>Sin degradados morados/azules ni “glassmorphism”.</li>
+            <li>Sin tipografías Inter/Roboto/Poppins como protagonistas.</li>
+            <li>Sin fotos de stock sonriendo con laptop.</li>
+            <li>Sin iconos genéricos de cohete o engrane; iconos de línea gruesa dibujados a mano.</li>
+            <li>Sin sombras difusas: solo sombra dura desplazada.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PALETA -->
+      <h3 style="font-family:var(--display);font-weight:400;font-size:clamp(22px,2.6vw,30px);text-transform:uppercase;margin:52px 0 0;color:var(--paper)">Paleta de color <span style="font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--yellow);display:inline-block;margin-left:10px">5 colores + papel y tinta</span></h3>
+      <div class="swatches">
+        <div class="sw">
+          <div class="sw-chip" style="background:#F3E8D2;color:#D4381F">Aa</div>
+          <div class="sw-info"><b>Papel</b><code>#F3E8D2</code><small>Fondo base · también #E9DABD y #FFF8E9</small></div>
+        </div>
+        <div class="sw">
+          <div class="sw-chip" style="background:#171310;color:#F2B722">Aa</div>
+          <div class="sw-info"><b>Tinta</b><code>#171310</code><small>Texto, bordes, sombras duras, ticker</small></div>
+        </div>
+        <div class="sw">
+          <div class="sw-chip" style="background:#D4381F;color:#FFF7E7">Aa</div>
+          <div class="sw-info"><b>Rojo diablo</b><code>#D4381F</code><small>CTA principal · alianza · acentos · #A32310 hover</small></div>
+        </div>
+        <div class="sw">
+          <div class="sw-chip" style="background:#F2B722;color:#171310">Aa</div>
+          <div class="sw-info"><b>Amarillo sol</b><code>#F2B722</code><small>Sticker, cinta, contacto, acentos sobre oscuro</small></div>
+        </div>
+        <div class="sw">
+          <div class="sw-chip" style="background:#2E6A4E;color:#F3E8D2">Aa</div>
+          <div class="sw-info"><b>Verde taller</b><code>#2E6A4E</code><small>Sección “El taller” · piezas de apoyo</small></div>
+        </div>
+      </div>
+      <p style="font-family:var(--mono);font-size:10.5px;line-height:1.7;color:#A99C8B;margin:16px 0 0">Regla de proporción: 70% papel, 20% tinta, 10% rojo/amarillo/verde. El rosa <code>#DE4A72</code> solo se usa como banda decorativa de la 4.ª tarjeta.</p>
+    </div>
+  </section>
+
+  <!-- 04 TIPO Y COLOR -->
+  <section class="sec" id="tipo">
+    <div class="wrap">
+      <p class="eyebrow">04 / Tipografía</p>
+      <h2>Cuatro fuentes, <em>cada una con un trabajo.</em></h2>
+      <p class="lead">Todas son gratuitas en Google Fonts. Si quieres cambiar alguna, dime cuál y se ajusta en un solo bloque <code>:root</code>.</p>
+
+      <div class="type-list">
+        <div class="type-row">
+          <div class="type-meta">
+            <b>Display · títulos</b><span>Alfa Slab One · 400</span><span>H1, H2, nombres de tarjeta y ticker</span>
+            <a href="https://fonts.google.com/specimen/Alfa+Slab+One" target="_blank" rel="noopener">Ver en Google Fonts ↗</a>
+          </div>
+          <div class="type-sample-display">El Diablo está en los detalles</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <b>Serif · acento</b><span>Fraunces Italic · 600</span><span>Palabras clave dentro de títulos, frases de polaroid, lema del footer</span>
+            <a href="https://fonts.google.com/specimen/Fraunces" target="_blank" rel="noopener">Ver en Google Fonts ↗</a>
+          </div>
+          <div class="type-sample-serif">los detalles, sin rodeos.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <b>Sans · cuerpo y botones</b><span>Archivo · 400 a 800</span><span>Párrafos, etiquetas, navegación, formularios</span>
+            <a href="https://fonts.google.com/specimen/Archivo" target="_blank" rel="noopener">Ver en Google Fonts ↗</a>
+          </div>
+          <div class="type-sample-sans">Invitaciones digitales, menús QR y sitios que se sienten. Sin plantillas genéricas.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <b>Mono · datos y sellos</b><span>Space Mono · 400 y 700</span><span>Eyebrows, números, etiquetas, código de ejemplo, datos de contacto</span>
+            <a href="https://fonts.google.com/specimen/Space+Mono" target="_blank" rel="noopener">Ver en Google Fonts ↗</a>
+          </div>
+          <div class="type-sample-mono">✱ 01 / SERVICIOS · MILAGRO N° 01 · WHATSAPP +52 561 921 9350</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DO / DON'T -->
+  <section class="sec kraft" id="reglas">
+    <div class="wrap">
+      <p class="eyebrow">05 / Tono y estilo</p>
+      <h2>Qué sí decimos <em>y qué no.</em></h2>
+      <div class="dd">
+        <div class="dd-col si">
+          <h3>Sí</h3>
+          <ul>
+            <li>Hablar como vecino de Río Sucio que sabe de diseño: claro, cálido y directo.</li>
+            <li>Prometer solo lo que se cumple: vista previa antes de publicar, música con derechos, cambios acordados.</li>
+            <li>Mostrar demos reales y fotos reales del taller.</li>
+            <li>Usar el humor con medida (“¿Le movemos?”, “sin drama”).</li>
+            <li>Un solo CTA principal por sección: escribir por WhatsApp.</li>
+          </ul>
+        </div>
+        <div class="dd-col no">
+          <h3>No</h3>
+          <ul>
+            <li>“Soluciones integrales”, “sinergia”, “potenciamos tu marca”, “experiencia única e inolvidable”.</li>
+            <li>Inventar años de trayectoria, clientes o testimonios que no existen.</li>
+            <li>Usar fotos de stock o imágenes generadas como si fueran trabajos propios.</li>
+            <li>Prometer canciones comerciales sin licencia.</li>
+            <li>Llenar de emojis, degradados y efectos cada rincón.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 ASSETS -->
+  <section class="sec" id="assets">
+    <div class="wrap">
+      <p class="eyebrow">06 / Lista de assets</p>
+      <h2>Lo que falta <em>por tu lado.</em></h2>
+      <p class="lead">Marca las casillas conforme las consigas. Lo marcado se guarda en este navegador (no se envía a ningún servidor). Los archivos van dentro de <code>EL_DIABLO_WEB/concepto/assets/</code> o me los pasas por WhatsApp.</p>
+
+      <div class="check-tools">
+        <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+        <span class="progress-txt" id="progressTxt" aria-live="polite">0 de 0</span>
+        <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">Limpiar marcas</button>
+      </div>
+
+      <div class="check-grid">
+        <div class="check-col">
+          <h3>Obligatorio para publicar</h3>
+          <p>Sin esto la web se ve bien, pero no es tuya al 100%.</p>
+
+          <label class="chk"><input type="checkbox" data-k="logo"><span><b>Logo o ilustración del diablo</b><small>SVG preferido, o PNG transparente mínimo 1000 px de alto. Va en header, carta de lotería y footer.</small></span></label>
+          <label class="chk"><input type="checkbox" data-k="foto1"><span><b>Foto real del taller trabajando o bocetos</b><small>Horizontal 4:3, mínimo 1200×900 px. Va en “El taller”, polaroid 1. <code>taller-1.jpg</code></small></span></label>
+          <label class="chk"><input type="checkbox" data-k="foto2"><span><b>Foto de pantalla/demo o detalle del proceso</b><small>Horizontal 4:3, mínimo 1200×900 px. Polaroid 2. <code>taller-2.jpg</code></small></span></label>
+          <label class="chk"><input type="checkbox" data-k="foto3"><span><b>Foto de prueba impresa, QR o evento real</b><small>Horizontal 4:3, mínimo 1200×900 px. Polaroid 3. <code>taller-3.jpg</code></small></span></label>
+          <label class="chk"><input type="checkbox" data-k="dominio"><span><b>Confirmar dominio final y compra</b><small>La web ya vive en <code>eldiabloderiosucio.duckdns.org</code>; el siguiente paso es registrar <code>eldiabloderiosucio.com</code> en Namecheap y apuntarlo al VPS.</small></span></label>
+          <label class="chk"><input type="checkbox" data-k="whatsapp"><span><b>WhatsApp y correo confirmados</b><small>Ya cargados: +52 561 921 9350 · diabloderiosucio@gmail.com · @eldiabloderiosucio. Marca si ya los probaste desde otro celular.</small></span></label>
+        </div>
+
+        <div class="check-col">
+          <h3>Recomendado (sube mucho el nivel)</h3>
+          <p>Si no hay, la web funciona con el trazo provisional y las demos actuales.</p>
+
+          <label class="chk"><input type="checkbox" data-k="mascota"><span><b>Versión final de la mascota / personaje</b><small>Puede ser la misma ilustración del logo en 3 poses (saludo, pulgar arriba, guiño) para sellos y acentos.</small></span></label>
+          <label class="chk"><input type="checkbox" data-k="retratos"><span><b>1–2 fotos tuyas recortadas</b><small>PNG transparente, de frente o trabajando, para la sección “El taller”.</small></span></label>
+          <label class="chk"><input type="checkbox" data-k="impresos"><span><b>Fotos de trabajos impresos reales</b><small>Tarjetas, invitaciones impresas, playeras, vinil, lonas. Para una futura galería o portafolio.</small></span></label>
+          <label class="chk"><input type="checkbox" data-k="testimonio"><span><b>1–3 testimonios de clientes</b><small>Captura de WhatsApp (tapando nombres) o frase autorizada con nombre/inicial y tipo de evento.</small></span></label>
+          <label class="chk"><input type="checkbox" data-k="fuente"><span><b>¿Otra tipografía o color de marca?</b><small>Si ya tienes colores o letras de El Diablo de Río Sucio, pásalos y se sustituyen en la maqueta. Si no, se queda esta dirección.</small></span></label>
+          <label class="chk"><input type="checkbox" data-k="precios"><span><b>Decidir si se muestran precios o paquetes</b><small>Por ahora no hay precios en la web: todo se cotiza por WhatsApp. Si quieres publicar “desde $X”, se agrega una sección.</small></span></label>
+          <label class="chk"><input type="checkbox" data-k="taller"><span><b>Decidir qué servicios del taller se quedan visibles</b><small>Hoy aparecen 6 tickets (impresos, flyers, vinilo, playeras, CRM, otros). Dime cuáles sí ofreces y cuáles ocultamos.</small></span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 RUTAS -->
+  <section class="sec dark" id="rutas">
+    <div class="wrap">
+      <p class="eyebrow">07 / Rutas de identidad</p>
+      <h2>Si el Concepto 01 no es <em>el tuyo.</em></h2>
+      <p class="lead">La maqueta actual es la Ruta A. Hay dos direcciones más que se pueden armar igual de completas si prefieres otro carácter; dime cuál y se desarrolla.</p>
+      <div class="rutas">
+        <div class="ruta activa">
+          <span class="tag">Ruta A · En maqueta</span>
+          <h3>Imprenta popular</h3>
+          <p>Carta de lotería, papel crema, rojo/amarillo/verde, Alfa Slab One, cintas y sellos. Cercana, pícara, muy mexicana y artesanal. La más “Río Sucio”.</p>
+          <div class="mini"><i style="background:#F3E8D2"></i><i style="background:#D4381F"></i><i style="background:#F2B722"></i><i style="background:#2E6A4E"></i><i style="background:#171310"></i></div>
+          <small>Recomendada para eventos y negocios locales.</small>
+        </div>
+        <div class="ruta">
+          <span class="tag">Ruta B · Por desarrollar</span>
+          <h3>Diablo elegante</h3>
+          <p>Negro tinta y dorado, serif de alto contraste, ilustración lineal fina del diablo, texturas de papel negro. Más nocturno y premium, ideal para bodas y marcas.</p>
+          <div class="mini"><i style="background:#0F0D0B"></i><i style="background:#C9A45C"></i><i style="background:#F4EAD8"></i><i style="background:#7A1E12"></i></div>
+          <small>Si quieres atraer bodas y eventos de mayor presupuesto.</small>
+        </div>
+        <div class="ruta">
+          <span class="tag">Ruta C · Por desarrollar</span>
+          <h3>Editorial folk-pop</h3>
+          <p>Papel blanco, tipografía condensada enorme, fotos saturadas, recortes de revista y color rosa/rojo/verde. Más ruidosa y juvenil, pensada para redes y XV años.</p>
+          <div class="mini"><i style="background:#FAF6EE"></i><i style="background:#E63946"></i><i style="background:#DE4A72"></i><i style="background:#2A9D8F"></i><i style="background:#111"></i></div>
+          <small>Más energía para público joven y contenido viral.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="cierre">
+    <div class="wrap">
+      <h2>¿Por dónde <em>seguimos?</em></h2>
+      <p>1) Abre la maqueta en el celular y en la compu. 2) Marca los assets que ya tienes. 3) Dime qué cambias: colores, letras, secciones, textos o cuál ruta prefieres. Con eso integro tus archivos, reconstruyo el paquete y lo subo al VPS.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="index.html">Abrir maqueta en vivo ↗</a>
+        <a class="btn btn-ghost" href="index.html#contacto">Ver contacto en la maqueta ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> El Diablo de Río Sucio · Tablero de dirección de arte</span>
+    <span>Maqueta: <a href="index.html">concepto/index.html</a> · Assets: <code>concepto/assets/</code></span>
+  </div>
+</footer>
+
+<script>
+  // Año
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Tabs de wireframe
+  const tabs = [
+    { tab: document.getElementById("tabDesktop"), panel: document.getElementById("wfDesktop") },
+    { tab: document.getElementById("tabMobile"), panel: document.getElementById("wfMobile") }
+  ];
+  function setTab(idx) {
+    tabs.forEach((t, i) => {
+      const on = i === idx;
+      t.tab.setAttribute("aria-selected", on ? "true" : "false");
+      t.panel.hidden = !on;
+      t.panel.classList.toggle("on", on);
+    });
+  }
+  tabs.forEach((t, i) => t.tab.addEventListener("click", () => setTab(i)));
+
+  // Checklist con localStorage
+  const STORE = "diablo_web_assets_v1";
+  const boxes = Array.from(document.querySelectorAll(".chk input[data-k]"));
+  const bar = document.getElementById("bar");
+  const txt = document.getElementById("progressTxt");
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { saved = {}; }
+  function paint() {
+    const total = boxes.length;
+    const done = boxes.filter(b => b.checked).length;
+    const pct = total ? Math.round(done / total * 100) : 0;
+    bar.style.width = pct + "%";
+    txt.textContent = done + " de " + total + " marcados (" + pct + "%)";
+  }
+  function save() {
+    const data = {};
+    boxes.forEach(b => { if (b.checked) data[b.dataset.k] = 1; });
+    try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+  }
+  boxes.forEach(b => {
+    if (saved[b.dataset.k]) b.checked = true;
+    b.addEventListener("change", () => { save(); paint(); });
+  });
+  const resetBtn = document.getElementById("resetBtn");
+  if (resetBtn) resetBtn.addEventListener("click", () => {
+    boxes.forEach(b => { b.checked = false; });
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    paint();
+  });
+  paint();
+</script>
+</body>
+</html>
