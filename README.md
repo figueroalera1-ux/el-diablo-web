@@ -80,13 +80,13 @@ Contacto real (no cambiar): WhatsApp `525619219350`, correo `diabloderiosucio@gm
 python tools\empaquetar_web.py
 ```
 
-Genera `C:\Users\studi\Documents\proyecto\EL_DIABLO_WEB.zip` con solo los archivos publicables. En el VPS (AlmaLinux, IP `104.207.74.226`), con el ZIP descomprimido en `/root/EL_DIABLO_WEB`:
+Genera `C:\Users\studi\Documents\proyecto\EL_DIABLO_WEB.zip` con solo los archivos publicables. En el VPS (AlmaLinux, IP del VPS), con el ZIP descomprimido en `/root/EL_DIABLO_WEB`:
 
 ```bash
 sudo bash tools/vps/instalar_vps.sh eldiabloderiosucio.duckdns.org
 ```
 
-Cuando exista `eldiabloderiosucio.com` (registro A de `@` y `www` a `104.207.74.226`):
+Cuando exista `eldiabloderiosucio.com` (registro A de `@` y `www` al VPS):
 
 ```bash
 sudo bash tools/vps/instalar_vps.sh eldiabloderiosucio.com www.eldiabloderiosucio.com
@@ -95,14 +95,14 @@ sudo certbot --nginx -d eldiabloderiosucio.com -d www.eldiabloderiosucio.com --r
 
 ### GitHub Pages
 
-El repositorio ya está listo para Pages gracias a `.nojekyll`:
+El sitio se publica automaticamente en **GitHub Pages** con GitHub Actions:
 
-1. Subir el proyecto a GitHub.
-2. En el repositorio: **Settings → Pages → Source: Deploy from a branch → `main` / `/ (root)` → Save**.
-3. En unos minutos queda en `https://<usuario>.github.io/<repo>/`.
-4. Cuando `eldiabloderiosucio.com` esté registrado se puede conectar como dominio personalizado (agregar `CNAME` o configurarlo en Settings → Pages) o seguir usando el VPS.
-
-> `robots.txt` permite la indexación. La imagen Open Graph usa por ahora la URL de DuckDNS; al migrar al `.com` hay que actualizar las dos etiquetas `og:image` / `twitter:image` en `index.html`.
+- URL actual: <https://figueroalera1-ux.github.io/el-diablo-web/>
+- Workflow: `.github/workflows/deploy-pages.yml` (se ejecuta en cada push a `main`).
+- Pages solo sirve el contenido publico: `index.html`, `404.html`, `favicon.ico`, `robots.txt`, `.nojekyll`, `css/`, `js/`, `img/`, `audio/`, `invitaciones/`, `menus/` y `demos/`.
+- `tools/`, `docs/`, `.opencode/` y `README.md` no se publican en Pages.
+- Source configurado en **Settings -> Pages -> Source: GitHub Actions**.
+- Al migrar a `eldiabloderiosucio.com`: configurar el dominio personalizado en Settings -> Pages, actualizar `og:image`, `og:url`, `twitter:image` y `canonical` en `index.html`, y el `<base href>` de `404.html`.
 
 ## Herramientas de desarrollo
 
