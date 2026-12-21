@@ -155,44 +155,6 @@
     go(0);
   }
 
-  // ===== Demos de invitaciones: abrir el iframe dentro del móvil =====
-  document.querySelectorAll("[data-demo]").forEach(card => {
-    const frame = card.querySelector(".demo-frame");
-    const screen = card.querySelector(".phone-screen");
-    const launch = card.querySelector(".demo-launch");
-    const closeBtn = card.querySelector(".demo-close");
-    if (!frame || !screen || !launch) return;
-
-    launch.setAttribute("aria-expanded", "false");
-
-    function fitFrame() {
-      if (!card.classList.contains("is-open")) return;
-      const scale = screen.clientWidth / 390;
-      frame.style.transform = "scale(" + scale + ")";
-    }
-
-    function openDemo() {
-      if (card.classList.contains("is-open")) return;
-      if (!frame.getAttribute("src")) frame.setAttribute("src", frame.dataset.src);
-      card.classList.add("is-open");
-      launch.setAttribute("aria-expanded", "true");
-      fitFrame();
-      if (closeBtn) closeBtn.focus({ preventScroll: true });
-    }
-
-    function closeDemo() {
-      if (!card.classList.contains("is-open")) return;
-      card.classList.remove("is-open");
-      launch.setAttribute("aria-expanded", "false");
-      launch.focus({ preventScroll: true });
-    }
-
-    launch.addEventListener("click", openDemo);
-    if (closeBtn) closeBtn.addEventListener("click", closeDemo);
-    window.addEventListener("resize", fitFrame);
-    if (window.ResizeObserver) new ResizeObserver(fitFrame).observe(screen);
-  });
-
   // Mini brief → WhatsApp
   const form = document.getElementById("briefForm");
   if (form) {

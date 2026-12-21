@@ -735,3 +735,7 @@ p, li, figcaption { text-wrap: pretty; }
     .pers-tag--2{left:14px;bottom:40px}
     .uni-card{right:-2px;bottom:10px;width:168px;padding:9px 10px}
   }
+
+/* Experiencia sin captura de demo eliminada: una sola columna legible */
+#experiencia .exp-grid{grid-template-columns:minmax(0,1fr)}
+#experiencia .exp-grid > :first-child{max-width:60rem}

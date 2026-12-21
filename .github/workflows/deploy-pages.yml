@@ -21,11 +21,8 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Preparar solo el contenido publico del sitio
-        run: |
-          mkdir -p _site
-          cp -R index.html 404.html favicon.ico robots.txt .nojekyll css js img audio invitaciones menus demos servicios _site/
-          find _site -maxdepth 1 -mindepth 1 -printf '%f\n' | sort
+      - name: Construir el sitio para GitHub Pages
+        run: python3 tools/build_site.py --url https://figueroalera1-ux.github.io/el-diablo-web/ --out _site
 
       - name: Configurar Pages
         uses: actions/configure-pages@v5

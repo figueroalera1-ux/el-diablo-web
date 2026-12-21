@@ -2,6 +2,9 @@
 node_modules/
 tools/node_modules/
 .shots/
+dist/
+_site/
+__pycache__/
 audit.txt
 audit.json
 
