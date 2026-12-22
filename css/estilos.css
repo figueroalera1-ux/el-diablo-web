@@ -201,9 +201,6 @@ p, li, figcaption { text-wrap: pretty; }
   .gheader-scan{position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--orange);box-shadow:0 0 0 1px var(--ink);z-index:2;pointer-events:none;opacity:0;animation:gheaderScan 9s cubic-bezier(.45,0,.25,1) infinite}
   .gheader-mark{position:absolute;left:14px;top:14px;z-index:4;display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--paper);padding:5px 10px;border-radius:var(--radius-full);font-family:var(--font-label);font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
   .gheader-mark i{width:6px;height:6px;border-radius:50%;background:var(--orange);display:inline-block;flex:0 0 auto}
-  .gheader-trace-label{position:absolute;left:14px;bottom:14px;z-index:4;display:inline-flex;align-items:center;gap:7px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:var(--radius-sm);box-shadow:3px 3px 0 var(--ink);padding:5px 10px;font-family:var(--font-display);font-size:.8125rem;line-height:1.15;letter-spacing:-.01em}
-  .gheader-trace-label b{font-weight:800}
-  .gheader-trace-label i{width:7px;height:7px;border-radius:50%;background:var(--orange);border:1.5px solid var(--ink);flex:0 0 auto}
   @keyframes gheaderTrace{
     0%,7%{clip-path:inset(0 100% 0 0)}
     48%,55%{clip-path:inset(0 0 0 0)}
@@ -234,7 +231,6 @@ p, li, figcaption { text-wrap: pretty; }
   .carousel-bar{display:flex;align-items:stretch;gap:var(--space-4);border-top:2px solid var(--line);padding-top:var(--space-4)}
   .tabs{display:flex;gap:var(--space-2);flex:1 1 auto;min-width:0}
   .tab{position:relative;flex:1 1 0;min-width:0;background:var(--card);border:2px solid var(--line);border-radius:var(--radius-md);padding:10px 12px 11px;color:var(--text-faint);text-align:left;cursor:pointer;transition:border-color var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),background var(--dur-base) var(--ease-out);display:flex;flex-direction:column;gap:5px;line-height:1.25}
-  .tab b{font-family:var(--font-label);font-size:var(--size-label);font-weight:700;letter-spacing:.12em;color:var(--orange-deep)}
   .tab span{font-family:var(--font-label);font-size:var(--size-label);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
   .tab:hover{border-color:var(--orange-deep);color:var(--text)}
   .tab[aria-selected="true"]{background:var(--accent-100);border-color:var(--orange);color:var(--text)}
@@ -250,8 +246,6 @@ p, li, figcaption { text-wrap: pretty; }
   .c-btn--arrow{width:auto;height:auto;border:0;border-radius:0;background:transparent;padding:6px 4px;font-size:1.5rem;font-weight:400;line-height:1}
   .c-btn--arrow:hover{background:transparent;color:var(--orange-deep);transform:translateX(-2px)}
   #carouselNext.c-btn--arrow:hover{transform:translateX(2px)}
-  .c-counter{font-family:var(--font-label);font-size:var(--size-label);font-weight:600;letter-spacing:.1em;color:var(--text-faint);min-width:62px;text-align:center;white-space:nowrap}
-  .c-counter b{color:var(--text);font-size:1rem;font-weight:800}
 
   /* Escenas del hero */
   .hero-phone{width:min(272px,72vw);margin:0 auto;background:#000;border:8px solid #2A2622;border-radius:38px;padding:5px;box-shadow:12px 12px 0 var(--orange);position:relative}

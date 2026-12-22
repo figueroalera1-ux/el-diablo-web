@@ -28,12 +28,9 @@
     const prevBtn = document.getElementById("carouselPrev");
     const nextBtn = document.getElementById("carouselNext");
     const pauseBtn = document.getElementById("carouselPause");
-    const counter = document.getElementById("carouselCounter");
     const slidesWrap = carousel.querySelector(".slides");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let current = 0, timer = null, userPaused = false, hovering = false, keyFocus = false;
-
-    const pad = n => (n < 10 ? "0" : "") + n;
 
     function isPaused() {
       return reduceMotion.matches || userPaused || hovering || keyFocus || document.hidden;
@@ -78,7 +75,6 @@
           }
         }
       });
-      if (counter) counter.innerHTML = "<b>" + pad(current + 1) + "</b> / " + pad(slides.length);
       if (moveFocus) tabs[current].focus();
       schedule();
     }
