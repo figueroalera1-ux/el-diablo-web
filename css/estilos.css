@@ -250,30 +250,105 @@ p, li, figcaption { text-wrap: pretty; }
   /* Escenas del hero */
   .hero-phone{width:min(272px,72vw);margin:0 auto;background:#000;border:8px solid #2A2622;border-radius:38px;padding:5px;box-shadow:12px 12px 0 var(--orange);position:relative}
   .hero-screen{border-radius:24px;overflow:hidden;aspect-ratio:9/18.4;position:relative;background:transparent}
-  .w-scene{position:absolute;inset:0;background:#F6E9DA;overflow:hidden}
-  .w-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .w-flowers{opacity:0;animation:wFlowers 13s cubic-bezier(.22,.8,.24,1) infinite both}
-  .w-couple{opacity:0;animation:wCouple 13s cubic-bezier(.22,.8,.24,1) infinite both}
-  .w-curtain{position:absolute;top:0;bottom:0;width:52%;z-index:4;background:#54190F;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),-6px 0 14px rgba(10,9,8,.35)}
-  .w-curtain-l{left:0;animation:wCurtainL 13s cubic-bezier(.6,.04,.24,1) infinite both;box-shadow:inset -10px 0 0 rgba(0,0,0,.22),inset -24px 0 0 rgba(255,255,255,.05),inset -40px 0 0 rgba(0,0,0,.18),-6px 0 14px rgba(10,9,8,.35)}
-  .w-curtain-r{right:0;animation:wCurtainR 13s cubic-bezier(.6,.04,.24,1) infinite both;box-shadow:inset 10px 0 0 rgba(0,0,0,.22),inset 24px 0 0 rgba(255,255,255,.05),inset 40px 0 0 rgba(0,0,0,.18),6px 0 14px rgba(10,9,8,.35)}
-  .w-curtain::after{content:"";position:absolute;top:0;bottom:0;width:10px;background:#E8B463}
-  .w-curtain-l::after{right:0}
-  .w-curtain-r::after{left:0}
-  .w-gate{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;padding:18px;color:var(--paper);animation:wGate 13s ease infinite both;pointer-events:none}
-  .w-gate-kicker{font-family:var(--font-label);font-size:var(--size-label);font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#FFD9C4}
-  .w-mono{font-family:var(--font-display);font-style:italic;font-weight:600;font-size:clamp(3.5rem,15vw,4.75rem);line-height:.98;color:#FFF8EE;text-shadow:0 6px 18px rgba(30,8,4,.5)}
-  .w-mono em{font-style:italic;color:#F0714A;font-size:.72em;margin:0 2px}
-  .w-gate-date{font-family:var(--font-label);font-size:var(--size-label);font-weight:700;letter-spacing:.2em;text-transform:uppercase;border-top:1px solid rgba(255,244,230,.5);border-bottom:1px solid rgba(255,244,230,.5);padding:5px 10px;color:#FFE9D6}
-  .w-gate-hint{font-family:var(--font-label);font-size:var(--size-label);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,244,230,.78);margin-top:4px}
-  .w-tag{position:absolute;left:10px;bottom:10px;z-index:6;display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius-full);padding:5px 10px;font-family:var(--font-label);font-size:var(--size-label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);box-shadow:3px 3px 0 var(--ink);opacity:0;animation:wTag 13s ease infinite both}
-  .w-tag i{width:6px;height:6px;border-radius:50%;background:var(--orange)}
-  @keyframes wCurtainL{0%,12%{transform:translateX(0)}27%,88%{transform:translateX(-104%)}100%{transform:translateX(0)}}
-  @keyframes wCurtainR{0%,12%{transform:translateX(0)}27%,88%{transform:translateX(104%)}100%{transform:translateX(0)}}
-  @keyframes wGate{0%,10%{opacity:1}22%,90%{opacity:0}100%{opacity:1}}
-  @keyframes wFlowers{0%,16%{opacity:0;transform:translateY(26px) scale(.97)}30%,88%{opacity:1;transform:none}99%,100%{opacity:0;transform:translateY(26px) scale(.97)}}
-  @keyframes wCouple{0%,26%{opacity:0;transform:translateY(34px)}42%,88%{opacity:1;transform:none}99%,100%{opacity:0;transform:translateY(34px)}}
-  @keyframes wTag{0%,34%{opacity:0}46%,88%{opacity:1}99%,100%{opacity:0}}
+  /* Slide 1: apertura de invitación de boda (iniciales → enramado → novios) */
+  /* Slide 1: portada full-bleed con apertura de invitación de boda en plata */
+  .hero--boda{background:#0d0f12}
+  .hero--boda .hero-inner{padding-top:0;padding-bottom:18px}
+  .hero--boda .carousel-bar{border-top-color:rgba(255,255,255,.14)}
+  .hero--boda .tab{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.14);color:#98a2ae}
+  .hero--boda .tab:hover{border-color:rgba(226,233,242,.6);color:#eef1f5}
+  .hero--boda .tab[aria-selected="true"]{background:rgba(205,214,225,.14);border-color:rgba(226,233,242,.75);color:#f2f5f8}
+  .hero--boda .tab-bar{background:rgba(255,255,255,.14)}
+  .hero--boda .tab-bar i{background:linear-gradient(90deg,#8f99a5,#f2f5f8)}
+  .hero--boda .c-btn{background:rgba(255,255,255,.06);border-color:rgba(230,236,244,.55);color:#eef1f5}
+  .hero--boda .c-btn:hover{background:#e8edf3;color:#111317}
+  .hero--boda .c-btn[aria-pressed="true"]{background:#cfd6df;border-color:#fff;color:#111317}
+  .hero--boda .c-btn--arrow{background:transparent;border-color:transparent}
+  .hero--boda .c-btn--arrow:hover{background:transparent;color:#fff}
+  .hero--boda .slide--boda{position:relative;display:none;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);min-height:clamp(560px,calc(100svh - 196px),860px);padding:0;gap:0;overflow:hidden;isolation:isolate;background:#0e1013}
+  .hero--boda .slide--boda.is-active{display:flex;align-items:center}
+  .boda-scene{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0e1013;isolation:isolate}
+  .boda-bg{position:absolute;inset:0;pointer-events:none}
+  .boda-bg--base{background:radial-gradient(ellipse at 50% 42%,#4d535c 0%,#2b3037 40%,#14171b 72%,#090a0c 100%)}
+  .boda-bg--base::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(102deg,rgba(255,255,255,.035) 0 1px,transparent 1px 7px);opacity:.55;mix-blend-mode:overlay}
+  .boda-bg--stage{opacity:0;background:radial-gradient(circle at 50% 34%,rgba(205,214,225,.3) 0%,rgba(110,120,132,.14) 26%,transparent 52%),linear-gradient(158deg,#3b4048 0%,#252930 45%,#101216 100%);animation:bodaStage 13s ease infinite both}
+  .boda-halo{position:absolute;left:50%;top:44%;width:64vw;max-width:820px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(230,236,244,.28) 0%,rgba(180,190,202,.12) 35%,transparent 68%);opacity:0;mix-blend-mode:screen;animation:bodaHalo 13s ease infinite both}
+  .boda-photo-pic{position:absolute;top:-13%;left:-6%;height:113%;z-index:4;display:block;max-width:none;pointer-events:none}
+  .boda-photo{display:block;height:100%;width:auto;max-width:none;transform-origin:52% 46%;opacity:0;will-change:transform,opacity,filter;user-select:none;animation:bodaPhoto 13s cubic-bezier(.22,.8,.24,1) infinite both}
+  .boda-enramado{position:absolute;inset:0;z-index:5;pointer-events:none}
+  .boda-vine{position:absolute;top:0;height:100%;width:50%;opacity:0;will-change:transform,opacity}
+  .boda-vine--l{left:0;animation:bodaVineL 13s cubic-bezier(.45,.05,.2,1) infinite both}
+  .boda-vine--r{right:0;animation:bodaVineR 13s cubic-bezier(.45,.05,.2,1) infinite both}
+  .boda-vine picture{position:absolute;inset:0;display:block}
+  .boda-vine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
+  .boda-vine--r img{transform:scaleX(-1)}
+  .boda-monogram{position:absolute;inset:0;z-index:8;display:grid;place-items:center;pointer-events:none;padding-right:14%}
+  .boda-mono-inner{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.6vh,18px);opacity:0;animation:bodaMono 13s cubic-bezier(.22,.8,.24,1) infinite both}
+  .boda-rule{display:block;width:clamp(56px,8vw,110px);height:1px;background:linear-gradient(90deg,transparent,rgba(226,233,242,.95),transparent);transform-origin:50% 50%;animation:bodaRule 13s cubic-bezier(.22,.8,.24,1) infinite both}
+  .boda-mono-wrap{position:relative;width:clamp(150px,15vw,225px);aspect-ratio:861/1689;filter:drop-shadow(0 0 18px rgba(210,220,235,.28)) drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+  .boda-mono-mark{position:absolute;inset:0;display:block;background:linear-gradient(112deg,#ffffff 0%,#d5dbe3 14%,#8d97a4 28%,#f4f6f9 42%,#b9c2cd 55%,#6f7986 70%,#dfe5ec 84%,#ffffff 100%);background-size:220% 100%;-webkit-mask:url("../img/invitaciones/boda/monograma_ko.png") center/contain no-repeat;mask:url("../img/invitaciones/boda/monograma_ko.png") center/contain no-repeat;animation:bodaMetal 13s ease-in-out infinite both}
+  .boda-mono-word{position:absolute;left:58%;top:94.2%;transform:translate(-50%,-50%);font-family:var(--font-label);font-size:clamp(10px,1vw,14.5px);font-weight:600;letter-spacing:.34em;text-indent:.34em;line-height:1;color:#e3e8ee;text-transform:uppercase;white-space:nowrap;background:linear-gradient(180deg,#ffffff,#aeb8c3 55%,#e4e9ef);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .boda-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.35) 43%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.35) 57%,transparent 66%) no-repeat;background-size:260% 100%;background-position:130% 0;-webkit-mask:url("../img/invitaciones/boda/monograma_ko.png") center/contain no-repeat;mask:url("../img/invitaciones/boda/monograma_ko.png") center/contain no-repeat;animation:bodaShine 13s ease-in-out infinite both}
+  .boda-vignette{position:absolute;inset:0;z-index:7;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 56%,rgba(0,0,0,.42) 100%)}
+  .boda-scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(270deg,rgba(9,10,13,.94) 0%,rgba(9,10,13,.9) 30%,rgba(9,10,13,.74) 40%,rgba(9,10,13,.42) 48%,rgba(9,10,13,.1) 56%,transparent 64%),linear-gradient(180deg,rgba(9,10,13,.35) 0%,transparent 12%,transparent 88%,rgba(9,10,13,.45) 100%)}
+  .boda-tag{position:absolute;top:24px;left:max(24px,calc((100vw - var(--layout-max)) / 2 + var(--gutter)));z-index:4;display:inline-flex;align-items:center;gap:7px;background:rgba(16,18,22,.72);border:1.5px solid rgba(226,234,243,.45);border-radius:var(--radius-full);padding:6px 12px;font-family:var(--font-label);font-size:.75rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#e6ebf1;box-shadow:0 6px 20px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;white-space:nowrap;animation:bodaTag 13s ease infinite both}
+  .boda-tag i{width:6px;height:6px;border-radius:50%;background:linear-gradient(180deg,#fff,#98a2ae)}
+  .boda-copy{position:relative;z-index:3;width:100%;max-width:none;margin:0;padding:clamp(52px,8vh,92px) max(24px,calc((100vw - var(--layout-max)) / 2 + var(--gutter)));display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right}
+  .boda-copy .hero-cta{justify-content:flex-end}
+  .boda-copy > *{max-width:min(100%,24rem)}
+  .boda-copy .hero-legend{max-width:none;color:#cfd5dd;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  .boda-copy .hero-legend b{color:#f5f7fa}
+  .hero--boda .boda-copy .tt.tt-lg{font-size:clamp(2rem,3vw,2.85rem);line-height:.98;margin-bottom:clamp(16px,2.4vh,26px);background:linear-gradient(105deg,#ffffff 0%,#dde2e9 16%,#98a2ae 32%,#f5f7fa 48%,#bcc5cf 62%,#808a96 78%,#e8edf2 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 18px rgba(0,0,0,.55));animation:metalSheen 11s ease-in-out infinite}
+  .hero--boda .boda-copy .tt b{color:inherit;-webkit-text-fill-color:transparent}
+  .boda-copy .hero-lead{max-width:23.5rem;color:#cbd2db;font-size:clamp(.94rem,1.04vw,1rem);text-shadow:0 1px 10px rgba(0,0,0,.65);margin-bottom:16px}
+  .boda-copy .hero-lead b{color:#f1f4f7}
+  .boda-copy .btn{text-shadow:none;padding:9px 22px;font-size:1.02rem}
+  .boda-copy .btn--ink{--btn-sh:#000;--btn-sh-hot:3px 2px 0 #000;background:linear-gradient(180deg,#f7f9fb 0%,#cdd4dc 45%,#a8b2bd 55%,#e2e7ed 100%);color:#08090b;border-color:#0a0b0d;font-weight:600}
+  .boda-copy .btn--ink:hover{background:linear-gradient(180deg,#ffffff 0%,#dde3ea 45%,#b7c0cb 55%,#eef1f5 100%)}
+  .boda-copy .btn:not(.btn--ink){--btn-sh:rgba(0,0,0,.5);--btn-sh-hot:3px 2px 0 rgba(0,0,0,.5);background:rgba(228,235,244,.09);color:#eef2f6;border-color:rgba(226,234,243,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .boda-copy .btn:not(.btn--ink):hover{background:rgba(232,238,246,.18);color:#fff}
+  .boda-copy .hero-note{max-width:27rem;color:#aeb5be;margin-top:clamp(16px,2.6vh,24px);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .boda-copy .hero-note b{color:#eef1f5}
+  @keyframes metalSheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  @keyframes bodaStage{0%,28%{opacity:0}37%,88%{opacity:1}96%,100%{opacity:0}}
+  @keyframes bodaHalo{0%,30%{opacity:0}39%,50%{opacity:1}58%,100%{opacity:0}}
+  @keyframes bodaPhoto{0%,40%{opacity:0;transform:scale(1.06);filter:blur(6px) saturate(.88) brightness(.82)}46%{opacity:.55;transform:scale(1.03);filter:blur(2.5px) saturate(.94) brightness(.9)}53%{opacity:1;transform:scale(1);filter:blur(0) saturate(1) brightness(1)}86%{opacity:1;transform:scale(1.035);filter:blur(0) saturate(1) brightness(1)}91%{opacity:0;transform:scale(1.05);filter:blur(3px) saturate(.95) brightness(.9)}100%{opacity:0;transform:scale(1.06);filter:blur(6px) saturate(.88) brightness(.82)}}
+  @keyframes bodaMono{0%{opacity:0;transform:translateY(10px) scale(.92);filter:blur(5px)}6%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}24%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}31%{opacity:0;transform:translateY(-4px) scale(1.04);filter:blur(4px)}100%{opacity:0;transform:translateY(-4px) scale(1.04);filter:blur(4px)}}
+  @keyframes bodaRule{0%,2%{opacity:0;transform:scaleX(0)}8%,23%{opacity:1;transform:scaleX(1)}30%,100%{opacity:0;transform:scaleX(1.15)}}
+  @keyframes bodaShine{0%,8%{background-position:130% 0}23%,100%{background-position:-30% 0}}
+  @keyframes bodaMetal{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  @keyframes bodaVineL{0%,26%{opacity:0;transform:translate3d(-8%,0,0) scale(1.03)}33%{opacity:1;transform:translate3d(0,0,0) scale(1)}39%{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}48%{opacity:.95;transform:translate3d(-38%,-1%,0) rotate(-3deg)}55%{opacity:0;transform:translate3d(-112%,-3%,0) rotate(-7deg)}100%{opacity:0;transform:translate3d(-120%,-4%,0) rotate(-8deg)}}
+  @keyframes bodaVineR{0%,26%{opacity:0;transform:translate3d(8%,0,0) scale(1.03)}33%{opacity:1;transform:translate3d(0,0,0) scale(1)}39%{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}48%{opacity:.95;transform:translate3d(38%,-1%,0) rotate(3deg)}55%{opacity:0;transform:translate3d(112%,-3%,0) rotate(7deg)}100%{opacity:0;transform:translate3d(120%,-4%,0) rotate(8deg)}}
+  @keyframes bodaTag{0%,44%{opacity:0}52%,88%{opacity:1}94%,100%{opacity:0}}
+
+  @media (max-width:1040px){
+    .hero--boda .hero-inner{padding-bottom:16px}
+    .hero--boda .slide--boda{min-height:0;padding:0;gap:0;flex-direction:column;align-items:stretch;justify-content:flex-start}
+    .hero--boda .slide--boda.is-active{display:flex}
+    .boda-scene{position:relative;top:auto;left:auto;right:auto;bottom:auto;order:-1;width:100%;height:min(66svh,620px)}
+    .boda-scene::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;background:linear-gradient(180deg,transparent 95%,rgba(14,16,19,.85) 100%)}
+    .boda-photo-pic{top:0;left:50%;height:100%;transform:translateX(-48.5%)}
+    .boda-vine{width:100%}
+    .boda-vine--l{left:0}
+    .boda-vine--r{left:0;right:auto}
+    .boda-vine img{object-position:center}
+    .boda-monogram{padding-right:0;padding-bottom:11%}
+    .boda-mono-wrap{width:min(38vw,160px)}
+    .boda-mono-inner{gap:10px}
+    .boda-rule{width:clamp(46px,12vw,74px)}
+    .boda-mono-word{font-size:clamp(9px,2.5vw,12px)}
+    .boda-halo{width:120vw;top:44%}
+    .boda-scrim{background:linear-gradient(180deg,rgba(9,10,13,.38) 0%,transparent 16%)}
+    .boda-copy{padding:26px 20px 34px;align-items:center;text-align:center}
+    .boda-copy > *{max-width:min(100%,540px)}
+    .boda-copy .hero-legend{margin-bottom:14px;font-size:.95rem}
+    .hero--boda .boda-copy .tt.tt-lg{font-size:clamp(2rem,8.5vw,3rem);margin-bottom:16px}
+    .boda-copy .hero-lead{max-width:36rem;font-size:.96rem;line-height:1.55;margin-bottom:16px}
+    .boda-copy .hero-cta{justify-content:center;gap:10px}
+    .boda-copy .btn{padding:11px 20px;font-size:.9rem}
+    .boda-copy .hero-note{max-width:32rem;margin-top:18px;font-size:.75rem;line-height:1.6}
+    .boda-tag{top:14px;left:auto;right:14px;font-size:.65rem;padding:5px 9px;letter-spacing:.07em}
+  }
 
   /* Slide 3: automatización */
   .automation-art{position:relative;display:flex;justify-content:center;width:100%;padding:10px 34px 10px 0}
@@ -330,10 +405,9 @@ p, li, figcaption { text-wrap: pretty; }
   .lobby-legend li{display:flex;align-items:flex-start;gap:7px;font-size:.75rem;font-weight:500;line-height:1.5;color:var(--ink-300)}
   .lobby-legend b{flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:var(--orange);color:var(--ink);display:grid;place-items:center;font-size:.6875rem;font-weight:700;margin-top:1px}
   @media (prefers-reduced-motion:reduce){
-    .w-flowers,.w-couple,.w-tag{opacity:1;transform:none}
-    .w-curtain-l{transform:translateX(-104%)}
-    .w-curtain-r{transform:translateX(104%)}
-    .w-gate{opacity:0}
+    .boda-bg--stage,.boda-halo,.boda-tag{opacity:1}
+    .boda-photo{opacity:1;transform:none;filter:none}
+    .boda-monogram,.boda-enramado{display:none}
     .bubble,.chat-status{opacity:1;transform:none}
   }
 
@@ -386,6 +460,48 @@ p, li, figcaption { text-wrap: pretty; }
   .oficio:hover::after{width:100%}
   .oficio-ver{display:inline-block;margin-top:8px;font-family:var(--font-label);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--orange-deep);border-bottom:2px solid var(--orange);padding-bottom:2px}
   .oficio-ver:hover{color:var(--ink)}
+
+  /* Video del taller: proceso de personalización */
+  .taller-wrap{margin-top:var(--space-12)}
+  .taller{position:relative;display:grid;grid-template-columns:minmax(0,450px) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:center;background:var(--ink);color:var(--paper);border:2.5px solid var(--ink);border-radius:var(--r-card);box-shadow:12px 12px 0 var(--orange);padding:clamp(20px,2.8vw,36px);overflow:hidden}
+  .taller::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 8%,rgba(226,83,40,.22),transparent 46%),radial-gradient(ellipse at 8% 96%,rgba(251,248,242,.08),transparent 42%);pointer-events:none}
+  .taller > *{position:relative}
+  .taller-media{position:relative;min-width:0}
+  .taller-frame{position:relative;width:100%;max-width:450px;aspect-ratio:4/5;margin:0 auto;border-radius:16px;overflow:hidden;background:#050505;border:2px solid rgba(251,248,242,.18);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+  .taller-video{display:block;width:100%;height:100%;object-fit:cover}
+  .taller-badge{position:absolute;left:16px;top:-14px;z-index:5;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:var(--radius-full);background:var(--orange);border:2px solid var(--ink);color:var(--ink);font-family:var(--font-label);font-size:.625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1;box-shadow:3px 3px 0 rgba(0,0,0,.45);pointer-events:none}
+  .taller-badge i{width:6px;height:6px;border-radius:50%;background:var(--ink);animation:tallerPulse 1.9s ease-out infinite}
+  @keyframes tallerPulse{0%{box-shadow:0 0 0 0 rgba(10,9,8,.55)}70%,100%{box-shadow:0 0 0 7px rgba(10,9,8,0)}}
+  .taller-progress{position:absolute;left:0;right:0;bottom:0;z-index:2;height:4px;background:rgba(251,248,242,.22);display:block;pointer-events:none}
+  .taller-progress b{display:block;height:100%;width:0;background:var(--orange)}
+  .taller-ui{position:absolute;right:12px;bottom:14px;z-index:3;display:flex;align-items:center;gap:8px}
+  .taller-time{font-family:var(--font-label);font-size:.625rem;font-weight:600;letter-spacing:.06em;color:var(--paper);background:rgba(10,9,8,.62);padding:6px 8px;border-radius:var(--radius-full);line-height:1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .taller-toggle{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(251,248,242,.5);background:rgba(10,9,8,.68);color:var(--paper);display:grid;place-items:center;cursor:pointer;padding:0;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .taller-toggle:hover{background:var(--orange);color:var(--ink);border-color:var(--ink);transform:translateY(-1px)}
+  .taller-toggle svg{width:16px;height:16px;display:block;fill:currentColor}
+  .taller-toggle .ico-play{display:none}
+  .taller-frame.is-paused .taller-toggle .ico-play{display:block}
+  .taller-frame.is-paused .taller-toggle .ico-pause{display:none}
+  .taller-info .eyebrow{color:var(--orange-on-ink);margin-bottom:var(--space-3)}
+  .taller-info .tt{color:var(--paper);font-size:clamp(2rem,3.5vw,3.35rem);line-height:.98;letter-spacing:-.03em;max-width:14ch;margin:0 0 var(--space-4)}
+  .taller-info .tt b{font-weight:800}
+  .taller-lead{max-width:44ch;color:var(--ink-300);font-size:clamp(.95rem,1.08vw,1.04rem);line-height:1.65;margin:0 0 var(--space-6)}
+  .taller-steps{list-style:none;margin:0 0 var(--space-6);padding:0;display:flex;flex-direction:column;gap:6px}
+  .taller-step{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:10px 12px;background:transparent;border:1px solid transparent;border-radius:10px;color:var(--paper);cursor:pointer;transition:background var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+  .taller-step:hover{background:rgba(251,248,242,.06);border-color:rgba(251,248,242,.14)}
+  .taller-step-num{width:42px;height:34px;border-radius:7px;border:1.5px solid rgba(251,248,242,.3);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:.8rem;letter-spacing:.04em;color:var(--ink-300);transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+  .taller-step b{display:block;font-family:var(--font-display);font-weight:800;font-size:1.05rem;line-height:1.15;letter-spacing:-.01em;margin:0 0 3px}
+  .taller-step small{display:block;font-size:.82rem;line-height:1.5;color:var(--ink-300);font-weight:400}
+  .taller-step.is-active{background:rgba(226,83,40,.14);border-color:rgba(226,83,40,.45)}
+  .taller-step.is-active .taller-step-num{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+  .taller-step.is-active b{color:#fff}
+  .taller-cta{align-self:flex-start}
+  @media (max-width:860px){
+    .taller-wrap{margin-top:var(--space-10,40px)}
+    .taller{grid-template-columns:1fr;gap:var(--space-8);padding:18px;box-shadow:8px 8px 0 var(--orange)}
+    .taller-frame{max-width:420px}
+    .taller-info .tt{max-width:16ch}
+  }
   .big-extra{margin:var(--space-6) 0 0;font-size:.8125rem;line-height:1.75;color:var(--text-faint);max-width:56ch}
   .big-extra b{color:var(--ink);font-weight:700}
   .big-extra a{color:var(--orange-deep);font-weight:700;text-decoration:none;border-bottom:2px solid var(--orange);white-space:nowrap}
@@ -733,3 +849,179 @@ p, li, figcaption { text-wrap: pretty; }
 /* Experiencia sin captura de demo eliminada: una sola columna legible */
 #experiencia .exp-grid{grid-template-columns:minmax(0,1fr)}
 #experiencia .exp-grid > :first-child{max-width:60rem}
+
+/* ============================================================
+   Hero: kit de Eventos (mockups de productos) y slide de Sistemas Digitales con IA
+   ============================================================ */
+  /* Mockups de productos para eventos dentro del slide 1 */
+  .boda-copy .eventos-kit{list-style:none;margin:clamp(16px,2.4vh,24px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:24rem;text-align:left}
+  .ev-tile{display:flex;align-items:center;gap:9px;padding:8px 9px;background:rgba(16,18,22,.68);border:1px solid rgba(226,234,243,.32);border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.32);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);min-width:0}
+  .ev-mock{position:relative;flex:0 0 40px;width:40px;height:44px;display:grid;place-items:center}
+  .ev-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+  .ev-txt b{font-family:var(--font-label);font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#f2f5f8;line-height:1.2}
+  .ev-txt small{font-size:.66rem;line-height:1.3;color:#aeb5be}
+  .ev-phone{width:24px;height:38px;border:1.5px solid #dfe5ec;border-radius:6px;display:grid;place-items:center;background:linear-gradient(160deg,#3a4049,#14171b);color:#f2f5f8;font-family:var(--font-display);font-size:.54rem;font-weight:700;line-height:1;letter-spacing:.02em}
+  .ev-phone em{font-style:italic;color:var(--orange);font-size:.8em}
+  .ev-qr{width:20px;height:20px;display:block;border-radius:3px}
+  .ev-thumbs{display:flex;flex-direction:column;gap:2px}
+  .ev-thumbs i{display:block;width:13px;height:9px;border-radius:2px;background:url("../img/invitaciones/boda/foto_pastizal.jpg") center/cover no-repeat;border:1px solid rgba(226,234,243,.4)}
+  .ev-mock:has(.ev-qr){display:flex;align-items:center;gap:3px}
+  .ev-souvenir{width:40px;height:38px;display:block}
+  .ev-rings{position:relative;width:36px;height:30px;display:block}
+  .ev-rings i{position:absolute;top:4px;width:21px;height:21px;border-radius:50%;border:2.5px solid #dfe5ec;display:block}
+  .ev-rings i:first-child{left:1px}
+  .ev-rings i:last-child{right:1px;border-color:var(--orange);margin-top:6px}
+  @media (max-width:1040px){
+    .boda-copy .eventos-kit{margin-left:auto;margin-right:auto;text-align:left}
+  }
+  @media (max-width:420px){
+    .boda-copy .eventos-kit{grid-template-columns:1fr;max-width:20rem}
+  }
+
+  /* Slide 2: Sistemas Digitales con IA (mockups de sitio web, menú QR y agente IA) */
+  .digital-art{position:relative;width:min(100%,560px);aspect-ratio:560/500;margin:0 auto}
+  .dig-browser{position:absolute;left:0;top:5%;width:82%;margin:0;background:#fff;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:10px 10px 0 var(--orange);transform:rotate(-1.4deg)}
+  .dig-bar{display:flex;align-items:center;gap:5px;padding:8px 10px;background:var(--ink);color:var(--paper)}
+  .dig-bar i{width:8px;height:8px;border-radius:50%;background:var(--orange);display:block;flex:0 0 auto}
+  .dig-bar i:nth-child(2){background:#ffd166}
+  .dig-bar i:nth-child(3){background:#8fd19e}
+  .dig-bar em{margin-left:8px;font-family:var(--font-label);font-style:normal;font-size:.62rem;letter-spacing:.06em;color:#cfd5dd;background:rgba(255,255,255,.08);padding:3px 10px;border-radius:99px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dig-browser img{display:block;width:100%;height:auto;aspect-ratio:1200/760;object-fit:cover;object-position:top center}
+  .dig-phone{position:absolute;right:0;bottom:4%;width:27%;padding:5px;background:#0A0908;border:2.5px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--orange);transform:rotate(2.5deg);z-index:2}
+  .dig-phone img{display:block;width:100%;height:auto;border-radius:15px;aspect-ratio:390/844;object-fit:cover;object-position:top}
+  .dig-chat{position:absolute;left:4%;bottom:0;width:57%;background:var(--ink);color:var(--paper);border:2.5px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--orange);padding:10px 12px;transform:rotate(1.2deg);z-index:3}
+  .dig-chat-head{display:flex;align-items:center;gap:6px;font-family:var(--font-label);font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-on-ink);margin-bottom:5px}
+  .dig-chat-head i{width:7px;height:7px;border-radius:50%;background:#5fd38d;box-shadow:0 0 0 3px rgba(95,211,141,.22);flex:0 0 auto}
+  .dig-chat p{margin:0 0 6px;font-size:.76rem;line-height:1.45;color:var(--paper)}
+  .dig-chat-meta{font-family:var(--font-label);font-size:.56rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9aa3ad}
+  .dig-chip{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:99px;box-shadow:3px 3px 0 var(--ink);padding:5px 10px;font-family:var(--font-label);font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;line-height:1}
+  .dig-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);flex:0 0 auto}
+  .dig-chip--web{right:4%;top:0}
+  .dig-chip--qr{left:0;top:46%}
+  @media (max-width:1040px){
+    .digital-art{width:min(100%,520px)}
+  }
+  @media (max-width:560px){
+    .digital-art{aspect-ratio:560/520}
+    .dig-chat{width:64%;padding:8px 10px}
+    .dig-chat p{font-size:.7rem;line-height:1.4}
+    .dig-chat-meta{font-size:.5rem}
+    .dig-chip{font-size:.56rem;padding:4px 8px}
+  }
+  @media (max-width:560px){
+    .tabs .tab:last-child:nth-child(odd){grid-column:1/-1}
+  }
+
+
+/* ============================================================
+   MEJORAS 2026-12: portada Karen & Oscar, demos, paquetes y CTA
+   ============================================================ */
+
+/* Accesibilidad: saltar al contenido */
+.skip-link{position:fixed;left:12px;top:-80px;z-index:300;background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:10px;font-family:var(--font-label);font-size:.85rem;font-weight:600;text-decoration:none;transition:top .18s ease}
+.skip-link:focus{top:12px}
+
+/* Portada: monograma K & O (sustituye al anterior) */
+.boda-mono-wrap{width:clamp(210px,24vw,318px);aspect-ratio:702/813;margin-bottom:32px}
+.boda-mono-mark{-webkit-mask-image:url("../img/invitaciones/boda/monograma_ko.png");mask-image:url("../img/invitaciones/boda/monograma_ko.png")}
+.boda-shine{-webkit-mask-image:url("../img/invitaciones/boda/monograma_ko.png");mask-image:url("../img/invitaciones/boda/monograma_ko.png")}
+.boda-mono-word{left:50%;top:auto;bottom:-31px;transform:translateX(-50%);font-size:clamp(10px,1.02vw,14px);letter-spacing:.24em;text-indent:.24em}
+@media (max-width:1040px){
+  .boda-mono-wrap{width:min(62vw,238px);margin-bottom:26px}
+  .boda-mono-word{bottom:-26px;font-size:clamp(9px,2.6vw,12px)}
+}
+
+/* ---------- Galería de demos de invitaciones ---------- */
+.demo-wrap{margin-top:clamp(48px,7vw,86px);padding-top:clamp(32px,4vw,48px);border-top:2.5px dashed var(--ink)}
+.demo-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.demo-head>div{max-width:760px}
+.demo-head .eyebrow{margin-bottom:10px}
+.demo-title{font-family:var(--font-display);font-size:clamp(1.8rem,3.2vw,2.9rem);line-height:.95;letter-spacing:-.03em;margin:0 0 12px;color:var(--text)}
+.demo-title b{font-weight:800}
+.demo-lead{font-size:.97rem;line-height:1.65;color:var(--text-muted);margin:0;max-width:64ch}
+.demo-all{flex:0 0 auto}
+.demo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.demo-card{display:flex;flex-direction:column;background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r-card);box-shadow:6px 6px 0 var(--ink);overflow:hidden;transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+.demo-card:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--orange)}
+.demo-shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--ink);border-bottom:2.5px solid var(--ink)}
+.demo-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .5s var(--ease-out)}
+.demo-card:hover .demo-shot img{transform:scale(1.045)}
+.demo-num{position:absolute;left:10px;top:10px;display:inline-grid;place-items:center;min-width:30px;height:26px;padding:0 8px;background:var(--orange);color:var(--ink);border:2px solid var(--ink);border-radius:99px;font-family:var(--font-label);font-size:.68rem;font-weight:800;letter-spacing:.06em;line-height:1}
+.demo-open{position:absolute;right:10px;bottom:10px;background:rgba(10,9,8,.86);color:var(--paper);border-radius:99px;padding:5px 10px;font-family:var(--font-label);font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.demo-body{display:flex;flex-direction:column;flex:1;padding:14px 15px 16px}
+.demo-tag{align-self:flex-start;font-family:var(--font-label);font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-deep);background:var(--accent-100);border:1.5px solid rgba(226,83,40,.35);border-radius:99px;padding:4px 9px;line-height:1.15}
+.demo-body h4{font-family:var(--font-display);font-size:1.16rem;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:9px 0 6px;color:var(--text)}
+.demo-body p{font-size:.82rem;line-height:1.55;color:var(--text-muted);margin:0 0 14px;flex:1}
+.demo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.demo-actions .btn{box-shadow:3px 3px 0 var(--ink);border-width:2px;padding:7px 11px;font-size:.72rem;min-height:34px;line-height:1.1}
+.demo-actions .btn:hover{box-shadow:1px 1px 0 var(--ink)}
+.demo-actions .demo-wa{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+.demo-actions .demo-wa:hover{background:var(--accent-100)}
+.demo-note{margin:16px 0 0;font-size:.78rem;line-height:1.6;color:var(--text-faint)}
+@media (max-width:1160px){.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){
+  .demo-grid{grid-template-columns:1fr;gap:20px}
+  .demo-card{box-shadow:4px 4px 0 var(--ink)}
+  .demo-head{align-items:flex-start}
+  .demo-all{width:100%;justify-content:center}
+  .demo-body h4{font-size:1.25rem}
+  .demo-body p{font-size:.88rem}
+  .demo-actions .btn{font-size:.78rem;padding:9px 13px}
+}
+
+/* ---------- Paquetes ---------- */
+#paquetes{overflow:hidden}
+.pack-head{max-width:780px;margin-bottom:clamp(34px,4vw,54px)}
+.pack-head .tt{max-width:18ch}
+.pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.pack-card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:2.5px solid var(--ink);border-radius:var(--r-card);box-shadow:8px 8px 0 var(--ink);padding:28px 24px 24px}
+.pack-card--featured{background:var(--ink);color:var(--paper);box-shadow:8px 8px 0 var(--orange)}
+.pack-flag{position:absolute;top:-15px;right:18px;display:inline-flex;align-items:center;background:var(--orange);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:5px 11px;font-family:var(--font-label);font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.pack-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.pack-tag{font-family:var(--font-label);font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep)}
+.pack-card--featured .pack-tag{color:var(--orange)}
+.pack-ico{font-family:var(--font-display);font-size:1.5rem;font-weight:300;opacity:.45;line-height:1}
+.pack-card h3{font-family:var(--font-display);font-size:clamp(1.55rem,2.2vw,2rem);line-height:1;letter-spacing:-.025em;margin:0 0 10px;color:inherit}
+.pack-desc{font-size:.9rem;line-height:1.6;color:var(--text-muted);margin:0 0 18px}
+.pack-card--featured .pack-desc{color:var(--ink-300)}
+.pack-card ul{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:9px}
+.pack-card li{position:relative;padding-left:24px;font-size:.88rem;line-height:1.5;font-weight:500}
+.pack-card li::before{content:"✓";position:absolute;left:0;top:0;color:var(--orange-deep);font-weight:800}
+.pack-card--featured li::before{color:var(--orange)}
+.pack-actions{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.pack-actions .btn{box-shadow:4px 3px 0 var(--ink);font-size:.9rem;padding:10px 18px;text-align:center}
+.pack-card--featured .pack-actions .btn--orange{box-shadow:4px 3px 0 #000;color:var(--ink)}
+.pack-link{font-family:var(--font-label);font-size:.78rem;font-weight:700;letter-spacing:.02em;color:var(--orange-deep);text-decoration:underline;text-underline-offset:3px}
+.pack-card--featured .pack-link{color:var(--orange)}
+.pack-link:hover{color:var(--ink)}
+.pack-card--featured .pack-link:hover{color:var(--paper)}
+.trust-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.trust-row span{position:relative;display:block;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:12px 14px 12px 32px;font-size:.82rem;line-height:1.45;color:var(--text-muted)}
+.trust-row span::before{content:"";position:absolute;left:14px;top:.58em;width:9px;height:9px;border-radius:50%;background:var(--orange);border:1.5px solid var(--ink)}
+.trust-row b{color:var(--text);font-weight:700}
+@media (max-width:1040px){.pack-grid{grid-template-columns:1fr;gap:30px}.trust-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  .trust-row{grid-template-columns:1fr}
+  .pack-card{padding:24px 18px 20px;box-shadow:5px 5px 0 var(--ink)}
+  .pack-card--featured{box-shadow:5px 5px 0 var(--orange)}
+  .pack-actions{width:100%}
+  .pack-actions .btn{width:100%;justify-content:center}
+}
+
+/* ---------- CTA flotante de WhatsApp (escritorio) ---------- */
+.wa-float{display:none}
+@media (min-width:1041px){
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:70;display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--paper);border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--orange);border-radius:99px;padding:11px 17px 11px 13px;font-family:var(--font-label);font-size:.8rem;font-weight:700;letter-spacing:.02em;text-decoration:none;line-height:1;transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out),background .2s var(--ease-out)}
+  .wa-float:hover{background:var(--orange);color:var(--ink);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+  .wa-float svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  footer.site{padding-bottom:92px}
+}
+
+/* ---------- Formulario de contacto ---------- */
+.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.brief-out{min-height:1.2em}
+.brief-out.is-error{color:#b42318;font-weight:600}
+.brief-out a{color:var(--orange-deep);font-weight:700;text-decoration:underline}
+.field input[aria-invalid="true"]{border-color:#b42318;box-shadow:0 0 0 3px rgba(180,35,24,.14)}
+.brief-priv{margin:14px 0 0;font-size:.76rem;line-height:1.6;color:var(--text-faint)}
+.brief-priv a{color:var(--orange-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px}

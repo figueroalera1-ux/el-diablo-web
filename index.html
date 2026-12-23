@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FBF8F2">
-<title>El Diablo de Riosucio · Publicidad con AInteligencia en Pachuca</title>
+<title>El Diablo de Riosucio · Publicidad, diseño e impresión en Pachuca</title>
 <meta name="description" content="El Diablo de Riosucio: publicidad, diseño gráfico e impresión en Pachuca, Hidalgo y todo México. Invitaciones digitales, páginas web, automatizaciones con IA y CRM, manual de identidad gráfica con ruta IMPI, rótulos, lonas y viniles, rotulación, playeras, uniformes y souvenirs.">
-<meta property="og:title" content="El Diablo de Riosucio · Publicidad con AInteligencia">
+<meta property="og:title" content="El Diablo de Riosucio · Publicidad con Inteligencia">
+<meta property="og:site_name" content="El Diablo de Riosucio">
+<meta property="og:locale" content="es_MX">
 <meta property="og:description" content="Diseño clásico + inteligencia artificial: publicidad impresa y digital en Pachuca, Hidalgo y todo México. Invitaciones digitales, páginas web, automatizaciones con IA, branding, señalización, impresión, playeras y souvenirs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="__SITE_URL__">
@@ -23,10 +25,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="img/logos/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/invitaciones/boda/foto_pastizal_wide.webp" type="image/webp" media="(min-width:1041px)">
+<link rel="preload" as="image" href="img/invitaciones/boda/foto_pastizal.webp" type="image/webp" media="(max-width:1040px)">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+
+<a class="skip-link" href="#top">Saltar al contenido</a>
 
 <div class="topbar">
   <div class="topbar-in">
@@ -52,7 +58,7 @@
   <div class="nav">
     <a class="brand" href="#top" aria-label="El Diablo de Riosucio, inicio">
       <!-- Logo oficial en negro sobre el fondo blanco del header (nunca sobre naranja). -->
-      <img src="img/logos/logo-alargado-negro.png" alt="El Diablo de Riosucio — Publicidad con Inteligencia">
+      <img src="img/logos/logo-alargado-negro.webp" alt="El Diablo de Riosucio — Publicidad con Inteligencia" width="640" height="158" fetchpriority="high">
     </a>
     <nav class="nav-links" aria-label="Navegación principal">
       <a href="#ia">IA</a>
@@ -71,45 +77,124 @@
   <!-- ============ HERO / CARRUSEL ============ -->
   <section class="hero" aria-label="Presentación de El Diablo de Riosucio">
     <div class="wrap hero-inner">
-      <div class="carousel" id="heroCarousel" role="region" aria-roledescription="carrusel" aria-label="Cuatro presentaciones: sistemas digitales con IA, identidad de marca e impresos, personalización, y monitoreo y seguimiento de IA">
+      <div class="carousel" id="heroCarousel" role="region" aria-roledescription="carrusel" aria-label="Cinco presentaciones: eventos, sistemas digitales con IA, identidad de marca e impresos, personalización, y monitoreo y seguimiento de IA">
         <div class="slides" id="heroSlides">
 
-          <!-- SLIDE 1 · SISTEMAS DIGITALES CON IA -->
-          <article class="slide is-active" id="slide-1" role="tabpanel" aria-roledescription="diapositiva" aria-label="1 de 4: Sistemas Digitales con IA" aria-labelledby="tab-1">
-            <div class="slide-copy">
-              <p class="hero-legend">Simposium y eventos sociales · <b>a tu gusto</b></p>
+          <!-- SLIDE 1 · EVENTOS (invitaciones, banco de imágenes, souvenirs en el salón y alianza con salones) -->
+          <article class="slide slide--boda is-active" id="slide-1" role="tabpanel" aria-roledescription="diapositiva" aria-label="1 de 5: Eventos — invitación digital de Karen y Oscar" aria-labelledby="tab-1">
+            <div class="slide-copy boda-copy">
+              <p class="hero-legend">Eventos y salones · <b>a tu gusto</b></p>
               <h1 class="tt tt-lg">Tu evento, <b>vivo desde el primer clic.</b></h1>
-              <p class="hero-lead">XV, bodas, cumpleaños, graduaciones, reuniones y simposiums: música con licencia, cuenta regresiva, programa, historia, galería y confirmación por WhatsApp. Cada invitación se diseña desde cero para contar tu historia con su propio estilo.</p>
+              <p class="hero-lead">XV, bodas, cumpleaños, graduaciones, reuniones y simposiums: <b>invitaciones digitales</b> con música, cuenta regresiva, galería y confirmación por WhatsApp; <b>banco de imágenes</b> para que tus invitados suban y descarguen fotos; <b>souvenirs en el salón</b> y mancuerna con <b>salones de eventos</b> para que todo combine.</p>
               <div class="hero-cta">
                 <a class="btn btn--ink" data-wa="Hola, me interesa una invitación digital para mi evento o simposium. ¿Me pasan informes y disponibilidad?" href="#contacto">Contáctame</a>
-                <a class="btn" href="#eventos">Ver eventos y servicios ↗</a>
+                <a class="btn" href="#demos">Ver demos de invitaciones ↗</a>
               </div>
-              <p class="hero-note"><b>Así se abre:</b> portada con iniciales y fecha → clic → se corre el telón → aparece el estudio, luego los arreglos florales y al final los novios.</p>
+              <ul class="eventos-kit" aria-label="Productos y servicios para tu evento">
+                <li class="ev-tile">
+                  <span class="ev-mock" aria-hidden="true">
+                    <span class="ev-phone"><b>A<em>&amp;</em>L</b></span>
+                  </span>
+                  <span class="ev-txt"><b>Invitación digital</b><small>Música, galería y RSVP</small></span>
+                </li>
+                <li class="ev-tile">
+                  <span class="ev-mock" aria-hidden="true">
+                    <svg class="ev-qr" viewBox="0 0 20 20"><rect width="20" height="20" rx="2.5" fill="#f2f5f8"/><g fill="#0A0908"><rect x="2.5" y="2.5" width="5" height="5"/><rect x="12.5" y="2.5" width="5" height="5"/><rect x="2.5" y="12.5" width="5" height="5"/><rect x="4" y="4" width="2" height="2" fill="#f2f5f8"/><rect x="14" y="4" width="2" height="2" fill="#f2f5f8"/><rect x="4" y="14" width="2" height="2" fill="#f2f5f8"/><rect x="9.4" y="3" width="1.6" height="1.6"/><rect x="9.4" y="6" width="1.6" height="1.6"/><rect x="9.4" y="9" width="1.6" height="1.6"/><rect x="12.4" y="9" width="1.6" height="1.6"/><rect x="15" y="9" width="2.2" height="1.6"/><rect x="9.4" y="12.4" width="1.6" height="1.6"/><rect x="12.4" y="12.4" width="1.6" height="1.6"/><rect x="15" y="12.4" width="2.2" height="4.6"/><rect x="12.4" y="15.4" width="1.6" height="1.6"/><rect x="9.4" y="15.4" width="1.6" height="1.6"/></g></svg>
+                    <span class="ev-thumbs"><i></i><i></i><i></i></span>
+                  </span>
+                  <span class="ev-txt"><b>Banco de imágenes</b><small>Sube y descarga fotos</small></span>
+                </li>
+                <li class="ev-tile">
+                  <span class="ev-mock" aria-hidden="true">
+                    <svg class="ev-souvenir" viewBox="0 0 46 44"><path d="M5 17h15v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="#f2f5f8"/><path d="M20 20h2.6a4 4 0 0 1 0 8H20" fill="none" stroke="#f2f5f8" stroke-width="2.2"/><rect x="5" y="21" width="15" height="3.4" fill="#E25328"/><path d="M32 11l5 2.6-1.6 3 2.4 1-4.2 8.2-4.2-2.2 3-6-2.4-1z" fill="#f2f5f8"/><path d="M38.6 17.5l2.8 1.4-1.2 2.3-2.8-1.4z" fill="#E25328"/></svg>
+                  </span>
+                  <span class="ev-txt"><b>Souvenirs del salón</b><small>Tazas, playeras y termos</small></span>
+                </li>
+                <li class="ev-tile">
+                  <span class="ev-mock" aria-hidden="true">
+                    <span class="ev-rings"><i></i><i></i></span>
+                  </span>
+                  <span class="ev-txt"><b>Salón aliado</b><small>Mancuerna con salones</small></span>
+                </li>
+              </ul>
+            </div>
+            <div class="boda-scene" aria-hidden="true">
+              <div class="boda-bg boda-bg--base"></div>
+              <div class="boda-bg boda-bg--stage"></div>
+              <div class="boda-halo"></div>
+              <picture class="boda-photo-pic">
+                <source media="(min-width:1041px)" type="image/avif" srcset="img/invitaciones/boda/foto_pastizal_wide.avif">
+                <source media="(min-width:1041px)" type="image/webp" srcset="img/invitaciones/boda/foto_pastizal_wide.webp">
+                <source media="(min-width:1041px)" srcset="img/invitaciones/boda/foto_pastizal_wide.jpg">
+                <source type="image/avif" srcset="img/invitaciones/boda/foto_pastizal.avif">
+                <source type="image/webp" srcset="img/invitaciones/boda/foto_pastizal.webp">
+                <img class="boda-photo" src="img/invitaciones/boda/foto_pastizal.jpg" alt="" width="1568" height="1036" draggable="false" decoding="async" fetchpriority="high">
+              </picture>
+              <div class="boda-enramado">
+                <div class="boda-vine boda-vine--l">
+                  <picture>
+                    <source media="(min-width:1041px)" srcset="img/invitaciones/boda/enramado_lado_wide.svg">
+                    <img src="img/invitaciones/boda/enramado_lado.svg" alt="" draggable="false">
+                  </picture>
+                </div>
+                <div class="boda-vine boda-vine--r">
+                  <picture>
+                    <source media="(min-width:1041px)" srcset="img/invitaciones/boda/enramado_lado_wide.svg">
+                    <img src="img/invitaciones/boda/enramado_lado.svg" alt="" draggable="false">
+                  </picture>
+                </div>
+              </div>
+              <div class="boda-monogram">
+                <div class="boda-mono-inner">
+                  <span class="boda-rule"></span>
+                  <div class="boda-mono-wrap">
+                    <span class="boda-mono-mark"></span>
+                    <span class="boda-mono-word">Karen &amp; Oscar</span>
+                    <i class="boda-shine"></i>
+                  </div>
+                  <span class="boda-rule"></span>
+                </div>
+              </div>
+              <div class="boda-vignette"></div>
+            </div>
+            <div class="boda-scrim" aria-hidden="true"></div>
+            <span class="boda-tag" aria-hidden="true"><i></i> Invitación digital · Karen &amp; Oscar</span>
+          </article>
+
+          <!-- SLIDE 2 · SISTEMAS DIGITALES CON IA -->
+          <article class="slide" id="slide-2" role="tabpanel" aria-roledescription="diapositiva" aria-label="2 de 5: Sistemas Digitales con IA" aria-labelledby="tab-2" hidden>
+            <div class="slide-copy">
+              <p class="hero-legend">Sistemas digitales con IA · <b>siempre encendidos</b></p>
+              <h2 class="tt tt-lg">Tu negocio, <b>en digital y con IA.</b></h2>
+              <p class="hero-lead">Sitios web y tiendas en línea, menús QR que venden, redes sociales y agentes de IA que contestan por WhatsApp y por voz, toman pedidos, agendan citas y ordenan tu CRM. Todo conectado para atender, vender y ahorrarte tiempo.</p>
+              <div class="hero-cta">
+                <a class="btn btn--ink" data-wa="Hola, me interesa un sistema digital con IA para mi negocio: sitio web, menú QR, automatización o CRM." href="#contacto">Contáctanos</a>
+                <a class="btn" href="#ia">Ver IA y sistemas ↗</a>
+              </div>
+              <p class="hero-note"><b>Todo conectado:</b> tu web, tu menú QR, WhatsApp y tu CRM trabajando con la misma información.</p>
             </div>
             <div class="hero-art">
-              <div class="hero-phone">
-                <div class="hero-screen">
-                  <div class="w-scene" aria-hidden="true">
-                    <img class="w-bg" src="img/invitaciones/estudio.svg" alt="">
-                    <img class="w-flowers" src="img/invitaciones/flores.svg" alt="">
-                    <img class="w-couple" src="img/invitaciones/novios.svg" alt="">
-                  </div>
-                  <div class="w-curtain w-curtain-l" aria-hidden="true"></div>
-                  <div class="w-curtain w-curtain-r" aria-hidden="true"></div>
-                  <div class="w-gate" aria-hidden="true">
-                    <span class="w-gate-kicker">Nos casamos</span>
-                    <strong class="w-mono">A <em>&amp;</em> L</strong>
-                    <span class="w-gate-date">12 · 06 · 2027</span>
-                    <span class="w-gate-hint">Toca para abrir</span>
-                  </div>
-                  <span class="w-tag" aria-hidden="true"><i></i> Sesión de estudio</span>
+              <div class="digital-art" role="img" aria-label="Mockups de productos digitales: sitio web de Café La Palma en el navegador, menú QR en el teléfono y agente de IA actualizando el CRM">
+                <figure class="dig-browser">
+                  <span class="dig-bar" aria-hidden="true"><i></i><i></i><i></i><em>cafe-la-palma.mx</em></span>
+                  <img src="img/portafolio/demo-sitio-web.jpg" alt="" loading="lazy">
+                </figure>
+                <div class="dig-phone">
+                  <img src="img/portafolio/menu-qr-la-palma.jpg" alt="" loading="lazy">
                 </div>
+                <div class="dig-chat">
+                  <span class="dig-chat-head"><i></i> Agente IA · Pedido #1042</span>
+                  <p>“¡Listo! Tu pedido llega en 30 a 35 min. Te mando el seguimiento por WhatsApp.”</p>
+                  <span class="dig-chat-meta">WhatsApp · Voz · CRM actualizado ✓</span>
+                </div>
+                <span class="dig-chip dig-chip--web" aria-hidden="true">Sitio web</span>
+                <span class="dig-chip dig-chip--qr" aria-hidden="true">Menú QR</span>
               </div>
             </div>
           </article>
 
-          <!-- SLIDE 2 · IDENTIDAD DE MARCA, IMPRESOS (PORTADA) -->
-          <article class="slide" id="slide-2" role="tabpanel" aria-roledescription="diapositiva" aria-label="2 de 4: Identidad de Marca, Impresos" aria-labelledby="tab-2" hidden>
+          <!-- SLIDE 3 · IDENTIDAD DE MARCA, IMPRESOS (PORTADA) -->
+          <article class="slide" id="slide-3" role="tabpanel" aria-roledescription="diapositiva" aria-label="3 de 5: Identidad de Marca, Impresos" aria-labelledby="tab-3" hidden>
             <div class="slide-copy">
               <p class="hero-legend hero-legend--sello"><b>Contamos con la experiencia</b> <span>necesaria para su negocio</span></p>
               <h2 class="tt hero-list">
@@ -144,8 +229,8 @@
             </div>
           </article>
 
-          <!-- SLIDE 3 · PERSONALIZACIÓN -->
-          <article class="slide" id="slide-3" role="tabpanel" aria-roledescription="diapositiva" aria-label="3 de 4: Personalización" aria-labelledby="tab-3" hidden>
+          <!-- SLIDE 4 · PERSONALIZACIÓN -->
+          <article class="slide" id="slide-4" role="tabpanel" aria-roledescription="diapositiva" aria-label="4 de 5: Personalización" aria-labelledby="tab-4" hidden>
             <div class="slide-copy">
               <p class="hero-legend">Personalización · <b>a tu gusto</b></p>
               <h2 class="tt tt-lg">Tus ideas, <b>hechas pieza.</b></h2>
@@ -176,8 +261,8 @@
             </div>
           </article>
 
-          <!-- SLIDE 4 · UNIFORMES -->
-          <article class="slide" id="slide-4" role="tabpanel" aria-roledescription="diapositiva" aria-label="4 de 4: Monitoreo y Seguimiento de IA" aria-labelledby="tab-4" hidden>
+          <!-- SLIDE 5 · MONITOREO Y SEGUIMIENTO DE IA -->
+          <article class="slide" id="slide-5" role="tabpanel" aria-roledescription="diapositiva" aria-label="5 de 5: Monitoreo y Seguimiento de IA" aria-labelledby="tab-5" hidden>
             <div class="slide-copy">
               <p class="hero-legend">Uniformes · <b>para tu equipo</b></p>
               <h2 class="tt tt-lg">Tu equipo, <b>uniformado y listo.</b></h2>
@@ -215,10 +300,11 @@
 
         <div class="carousel-bar">
           <div class="tabs" role="tablist" aria-label="Elige una presentación">
-            <button class="tab" type="button" role="tab" id="tab-1" aria-controls="slide-1" aria-selected="true" data-dwell="8000"><span>Sistemas Digitales con IA</span><i class="tab-bar" aria-hidden="true"><i></i></i></button>
-            <button class="tab" type="button" role="tab" id="tab-2" aria-controls="slide-2" aria-selected="false" tabindex="-1" data-dwell="13000"><span>Identidad de Marca, Impresos</span><i class="tab-bar" aria-hidden="true"><i></i></i></button>
-            <button class="tab" type="button" role="tab" id="tab-3" aria-controls="slide-3" aria-selected="false" tabindex="-1" data-dwell="15000"><span>Personalización</span><i class="tab-bar" aria-hidden="true"><i></i></i></button>
-            <button class="tab" type="button" role="tab" id="tab-4" aria-controls="slide-4" aria-selected="false" tabindex="-1" data-dwell="9000"><span>Monitoreo y Seguimiento de IA</span><i class="tab-bar" aria-hidden="true"><i></i></i></button>
+            <button class="tab" type="button" role="tab" id="tab-1" aria-controls="slide-1" aria-selected="true" data-dwell="13000"><span>Eventos</span><i class="tab-bar" aria-hidden="true"><i></i></i></button>
+            <button class="tab" type="button" role="tab" id="tab-2" aria-controls="slide-2" aria-selected="false" tabindex="-1" data-dwell="13000"><span>Sistemas Digitales con IA</span><i class="tab-bar" aria-hidden="true"><i></i></i></button>
+            <button class="tab" type="button" role="tab" id="tab-3" aria-controls="slide-3" aria-selected="false" tabindex="-1" data-dwell="13000"><span>Identidad de Marca, Impresos</span><i class="tab-bar" aria-hidden="true"><i></i></i></button>
+            <button class="tab" type="button" role="tab" id="tab-4" aria-controls="slide-4" aria-selected="false" tabindex="-1" data-dwell="15000"><span>Personalización</span><i class="tab-bar" aria-hidden="true"><i></i></i></button>
+            <button class="tab" type="button" role="tab" id="tab-5" aria-controls="slide-5" aria-selected="false" tabindex="-1" data-dwell="9000"><span>Monitoreo y Seguimiento de IA</span><i class="tab-bar" aria-hidden="true"><i></i></i></button>
           </div>
           <div class="carousel-nav">
             <button class="c-btn" type="button" id="carouselPause" aria-label="Pausar carrusel automático" aria-pressed="false" title="Pausar / reanudar">❚❚</button>
@@ -338,6 +424,61 @@
         </div>
       </div>
     </div>
+
+    <!-- Video del proceso de personalización -->
+    <div class="wrap taller-wrap">
+      <div class="taller">
+        <div class="taller-media">
+          <span class="taller-badge" aria-hidden="true"><i></i> Taller en vivo</span>
+          <div class="taller-frame is-paused">
+            <video class="taller-video" id="tallerVideo" muted loop playsinline preload="metadata" poster="img/personalizacion/taller_uniformes_poster.webp" width="1080" height="1350" aria-label="Proceso de personalización de uniformes en El Diablo de Riosucio: diseño y corte, prendas, estampado y entrega">
+              <source src="img/personalizacion/taller_uniformes_720.mp4" type="video/mp4">
+              Tu navegador no puede reproducir este video. Consulta las etapas del proceso aquí abajo.
+            </video>
+            <div class="taller-ui">
+              <span class="taller-time" id="tallerTime" aria-hidden="true">00:00 / 00:24</span>
+              <button class="taller-toggle" id="tallerToggle" type="button" aria-label="Reproducir video del proceso" aria-pressed="true">
+                <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2z"/></svg>
+              </button>
+            </div>
+            <span class="taller-progress" aria-hidden="true"><b id="tallerBar"></b></span>
+          </div>
+        </div>
+        <div class="taller-info">
+          <p class="eyebrow">02 / Personalización · Detrás del taller</p>
+          <h3 class="tt tt-lg">Del logo <b>a la prenda.</b></h3>
+          <p class="taller-lead">Cada uniforme pasa por nuestras manos: del arte al corte, de la prenda al estampado y del taller a tu equipo. Dale play y mira el proceso completo.</p>
+          <ol class="taller-steps" aria-label="Etapas del proceso de personalización">
+            <li>
+              <button class="taller-step" type="button" data-start="3.0" data-end="7.6">
+                <span class="taller-step-num" aria-hidden="true">01</span>
+                <span><b>Diseño y corte</b><small>Arte, vinil textil y corte por color.</small></span>
+              </button>
+            </li>
+            <li>
+              <button class="taller-step" type="button" data-start="7.6" data-end="12.0">
+                <span class="taller-step-num" aria-hidden="true">02</span>
+                <span><b>Prendas</b><small>Tela, color y talla para tu equipo.</small></span>
+              </button>
+            </li>
+            <li>
+              <button class="taller-step" type="button" data-start="12.0" data-end="16.6">
+                <span class="taller-step-num" aria-hidden="true">03</span>
+                <span><b>Estampado</b><small>Termofijado, acabado y revisión pieza por pieza.</small></span>
+              </button>
+            </li>
+            <li>
+              <button class="taller-step" type="button" data-start="16.6" data-end="21.0">
+                <span class="taller-step-num" aria-hidden="true">04</span>
+                <span><b>Entrega</b><small>Doblado, empacado y listo para llevar.</small></span>
+              </button>
+            </li>
+          </ol>
+          <a class="btn btn--orange taller-cta" data-wa="Hola, me interesa personalizar uniformes con mi logo. ¿Me pasan informes y disponibilidad?" href="#contacto">Cotizar mis uniformes</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ============ 03 EVENTOS ============ -->
@@ -392,6 +533,149 @@
         </div>
         <p class="big-extra"><b>También:</b> alianza con salones de eventos y negocios, y papelería para fiestas. <a href="#alianzas">Conoce la alianza ↓</a></p>
       </div>
+    </div>
+
+    <!-- ============ DEMOS DE INVITACIONES DIGITALES ============ -->
+    <div class="wrap demo-wrap" id="demos">
+      <div class="demo-head">
+        <div>
+          <p class="eyebrow">Demos abiertos · Invitaciones digitales</p>
+          <h3 class="demo-title">Mira cómo se sienten <b>antes de cotizar.</b></h3>
+          <p class="demo-lead">Estas son invitaciones de demostración hechas en nuestro taller. Ábrelas, navégalas y imagina la tuya: cuando lleguen tus fotos y datos, se personaliza todo a tu gusto.</p>
+        </div>
+        <a class="btn btn--ink demo-all" data-wa="Hola, vi los demos de invitaciones en su sitio y quiero cotizar una para mi evento." data-wa-label="demos_galeria" target="_blank" rel="noopener" href="#contacto">Quiero una invitación así</a>
+      </div>
+      <div class="demo-grid">
+        <article class="demo-card">
+          <a class="demo-shot" href="demos/invitaciones/daniela-8/index.html" target="_blank" rel="noopener" data-demo="daniela-8" aria-label="Abrir demo: Daniela cumple 8">
+            <img src="img/portafolio/invitaciones/daniela-8.webp" alt="Vista previa de la invitación Daniela cumple 8" width="800" height="500" loading="lazy" decoding="async">
+            <span class="demo-num">01</span>
+            <span class="demo-open">Abrir demo ↗</span>
+          </a>
+          <div class="demo-body">
+            <span class="demo-tag">Cumpleaños infantil</span>
+            <h4>Daniela cumple 8</h4>
+            <p>Invitación llena de color con portada ilustrada, itinerario, recordatorio de logros, sede en Tijuana y confirmación por WhatsApp.</p>
+            <div class="demo-actions">
+              <a class="btn btn-sm btn--ink" href="demos/invitaciones/daniela-8/index.html" target="_blank" rel="noopener" data-demo="daniela-8">Ver demo</a>
+              <a class="btn btn-sm demo-wa" href="#contacto" data-wa="Hola, me gustó la invitación de Daniela cumple 8 y quiero una parecida para mi evento." data-wa-label="demo_daniela-8" target="_blank" rel="noopener">Quiero una así</a>
+            </div>
+          </div>
+        </article>
+        <article class="demo-card">
+          <a class="demo-shot" href="demos/invitaciones/carlos-raquel/index.html" target="_blank" rel="noopener" data-demo="carlos-raquel" aria-label="Abrir demo: Carlos &amp; Raquel">
+            <img src="img/portafolio/invitaciones/carlos-raquel.webp" alt="Vista previa de la invitación Carlos &amp; Raquel" width="800" height="500" loading="lazy" decoding="async">
+            <span class="demo-num">02</span>
+            <span class="demo-open">Abrir demo ↗</span>
+          </a>
+          <div class="demo-body">
+            <span class="demo-tag">Boda</span>
+            <h4>Carlos &amp; Raquel</h4>
+            <p>Portada animada con iniciales, fecha y novios; cuenta regresiva, sedes, hoteles recomendados, galería y mesa de regalos.</p>
+            <div class="demo-actions">
+              <a class="btn btn-sm btn--ink" href="demos/invitaciones/carlos-raquel/index.html" target="_blank" rel="noopener" data-demo="carlos-raquel">Ver demo</a>
+              <a class="btn btn-sm demo-wa" href="#contacto" data-wa="Hola, me gustó la invitación de Carlos &amp; Raquel y quiero una parecida para mi evento." data-wa-label="demo_carlos-raquel" target="_blank" rel="noopener">Quiero una así</a>
+            </div>
+          </div>
+        </article>
+        <article class="demo-card">
+          <a class="demo-shot" href="demos/invitaciones/karen-oscar/index.html" target="_blank" rel="noopener" data-demo="karen-oscar" aria-label="Abrir demo: Karen &amp; Oscar">
+            <img src="img/portafolio/invitaciones/karen-oscar.webp" alt="Vista previa de la invitación Karen &amp; Oscar" width="800" height="500" loading="lazy" decoding="async">
+            <span class="demo-num">03</span>
+            <span class="demo-open">Abrir demo ↗</span>
+          </a>
+          <div class="demo-body">
+            <span class="demo-tag">Boda</span>
+            <h4>Karen &amp; Oscar</h4>
+            <p>Elegancia Art Déco en dorado, crema y noche: ceremonia, recepción, cuenta regresiva y confirmación de asistencia.</p>
+            <div class="demo-actions">
+              <a class="btn btn-sm btn--ink" href="demos/invitaciones/karen-oscar/index.html" target="_blank" rel="noopener" data-demo="karen-oscar">Ver demo</a>
+              <a class="btn btn-sm demo-wa" href="#contacto" data-wa="Hola, me gustó la invitación de Karen &amp; Oscar y quiero una parecida para mi evento." data-wa-label="demo_karen-oscar" target="_blank" rel="noopener">Quiero una así</a>
+            </div>
+          </div>
+        </article>
+        <article class="demo-card">
+          <a class="demo-shot" href="demos/invitaciones/yessi-xv/index.html" target="_blank" rel="noopener" data-demo="yessi-xv" aria-label="Abrir demo: Yessi XV">
+            <img src="img/portafolio/invitaciones/yessi-xv.webp" alt="Vista previa de la invitación Yessi XV" width="800" height="500" loading="lazy" decoding="async">
+            <span class="demo-num">04</span>
+            <span class="demo-open">Abrir demo ↗</span>
+          </a>
+          <div class="demo-body">
+            <span class="demo-tag">XV años</span>
+            <h4>Yessi XV</h4>
+            <p>Diseño editorial con retrato, cuenta regresiva, recuerdos, horarios, ubicación y confirmación de asistencia.</p>
+            <div class="demo-actions">
+              <a class="btn btn-sm btn--ink" href="demos/invitaciones/yessi-xv/index.html" target="_blank" rel="noopener" data-demo="yessi-xv">Ver demo</a>
+              <a class="btn btn-sm demo-wa" href="#contacto" data-wa="Hola, me gustó la invitación de Yessi XV y quiero una parecida para mi evento." data-wa-label="demo_yessi-xv" target="_blank" rel="noopener">Quiero una así</a>
+            </div>
+          </div>
+        </article>
+        <article class="demo-card">
+          <a class="demo-shot" href="demos/invitaciones/mateo-6/index.html" target="_blank" rel="noopener" data-demo="mateo-6" aria-label="Abrir demo: Mateo cumple 6">
+            <img src="img/portafolio/invitaciones/mateo-6.webp" alt="Vista previa de la invitación Mateo cumple 6" width="800" height="500" loading="lazy" decoding="async">
+            <span class="demo-num">05</span>
+            <span class="demo-open">Abrir demo ↗</span>
+          </a>
+          <div class="demo-body">
+            <span class="demo-tag">Cumpleaños infantil</span>
+            <h4>Mateo cumple 6</h4>
+            <p>Invitación vibrante con galería de recuerdos, itinerario de fiesta, ubicación, regalos y confirmación.</p>
+            <div class="demo-actions">
+              <a class="btn btn-sm btn--ink" href="demos/invitaciones/mateo-6/index.html" target="_blank" rel="noopener" data-demo="mateo-6">Ver demo</a>
+              <a class="btn btn-sm demo-wa" href="#contacto" data-wa="Hola, me gustó la invitación de Mateo cumple 6 y quiero una parecida para mi evento." data-wa-label="demo_mateo-6" target="_blank" rel="noopener">Quiero una así</a>
+            </div>
+          </div>
+        </article>
+        <article class="demo-card">
+          <a class="demo-shot" href="demos/invitaciones/andrea-xv/index.html" target="_blank" rel="noopener" data-demo="andrea-xv" aria-label="Abrir demo: Andrea XV">
+            <img src="img/portafolio/invitaciones/andrea-xv.webp" alt="Vista previa de la invitación Andrea XV" width="800" height="500" loading="lazy" decoding="async">
+            <span class="demo-num">06</span>
+            <span class="demo-open">Abrir demo ↗</span>
+          </a>
+          <div class="demo-body">
+            <span class="demo-tag">XV años</span>
+            <h4>Andrea XV</h4>
+            <p>Invitación editorial con itinerario, ubicación, hoteles, mesa de regalos y confirmación de asistencia.</p>
+            <div class="demo-actions">
+              <a class="btn btn-sm btn--ink" href="demos/invitaciones/andrea-xv/index.html" target="_blank" rel="noopener" data-demo="andrea-xv">Ver demo</a>
+              <a class="btn btn-sm demo-wa" href="#contacto" data-wa="Hola, me gustó la invitación de Andrea XV y quiero una parecida para mi evento." data-wa-label="demo_andrea-xv" target="_blank" rel="noopener">Quiero una así</a>
+            </div>
+          </div>
+        </article>
+        <article class="demo-card">
+          <a class="demo-shot" href="demos/invitaciones/congreso-salones-2027/index.html" target="_blank" rel="noopener" data-demo="congreso-salones-2027" aria-label="Abrir demo: Congreso Salones 2027">
+            <img src="img/portafolio/invitaciones/congreso-salones-2027.webp" alt="Vista previa de la invitación Congreso Salones 2027" width="800" height="500" loading="lazy" decoding="async">
+            <span class="demo-num">07</span>
+            <span class="demo-open">Abrir demo ↗</span>
+          </a>
+          <div class="demo-body">
+            <span class="demo-tag">Congreso y eventos</span>
+            <h4>Congreso Salones 2027</h4>
+            <p>Sitio de congreso con programa, servicios, historia, sede y registro de asistentes.</p>
+            <div class="demo-actions">
+              <a class="btn btn-sm btn--ink" href="demos/invitaciones/congreso-salones-2027/index.html" target="_blank" rel="noopener" data-demo="congreso-salones-2027">Ver demo</a>
+              <a class="btn btn-sm demo-wa" href="#contacto" data-wa="Hola, me gustó la invitación de Congreso Salones 2027 y quiero una parecida para mi evento." data-wa-label="demo_congreso-salones-2027" target="_blank" rel="noopener">Quiero una así</a>
+            </div>
+          </div>
+        </article>
+        <article class="demo-card">
+          <a class="demo-shot" href="demos/invitaciones/melissa-jonathan/index.html" target="_blank" rel="noopener" data-demo="melissa-jonathan" aria-label="Abrir demo: Melissa &amp; Jonathan">
+            <img src="img/portafolio/invitaciones/melissa-jonathan.webp" alt="Vista previa de la invitación Melissa &amp; Jonathan" width="800" height="500" loading="lazy" decoding="async">
+            <span class="demo-num">08</span>
+            <span class="demo-open">Abrir demo ↗</span>
+          </a>
+          <div class="demo-body">
+            <span class="demo-tag">Boda</span>
+            <h4>Melissa &amp; Jonathan</h4>
+            <p>Invitación romántica en verde bosque y dorado con itinerario, galería, mesa de regalos y confirmación.</p>
+            <div class="demo-actions">
+              <a class="btn btn-sm btn--ink" href="demos/invitaciones/melissa-jonathan/index.html" target="_blank" rel="noopener" data-demo="melissa-jonathan">Ver demo</a>
+              <a class="btn btn-sm demo-wa" href="#contacto" data-wa="Hola, me gustó la invitación de Melissa &amp; Jonathan y quiero una parecida para mi evento." data-wa-label="demo_melissa-jonathan" target="_blank" rel="noopener">Quiero una así</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="demo-note">Las invitaciones mostradas son demos de nuestro trabajo; no representan eventos reales ni recaban datos personales.</p>
     </div>
   </section>
 
@@ -659,6 +943,74 @@
     </div>
   </section>
 
+  <!-- ============ PAQUETES ============ -->
+  <section class="sec sec-raise" id="paquetes">
+    <div class="wrap">
+      <div class="sec-head pack-head">
+        <p class="eyebrow">Paquetes a tu medida</p>
+        <h2 class="tt tt-lg">Elige cómo quieres <b>arrancar.</b></h2>
+        <p class="lead">Tres formas de trabajar con nosotros. Todo se cotiza según tu evento o negocio: sin paquetes inflados ni letras chiquitas.</p>
+      </div>
+      <div class="pack-grid">
+        <article class="pack-card">
+          <div class="pack-top"><span class="pack-tag">Para eventos</span><span class="pack-ico">01</span></div>
+          <h3>Invitación digital a medida</h3>
+          <p class="pack-desc">Para XV, bodas, cumpleaños, congresos y celebraciones que quieren verse únicas.</p>
+          <ul>
+            <li>Diseño exclusivo, sin plantillas genéricas</li>
+            <li>Cuenta regresiva, galería y música opcional</li>
+            <li>Ubicación con mapa, itinerario y mesa de regalos</li>
+            <li>Confirmación de asistencia por WhatsApp</li>
+            <li>Enlace listo para compartir con HTTPS incluido</li>
+          </ul>
+          <div class="pack-actions">
+            <a class="btn btn--ink" data-wa="Hola, me interesa cotizar una invitación digital a medida para mi evento." data-wa-label="pack_invitacion" target="_blank" rel="noopener" href="#contacto">Cotizar mi invitación</a>
+            <a class="pack-link" href="#demos">Ver demos primero →</a>
+          </div>
+        </article>
+        <article class="pack-card pack-card--featured">
+          <span class="pack-flag">El más solicitado</span>
+          <div class="pack-top"><span class="pack-tag">Para negocios y eventos</span><span class="pack-ico">02</span></div>
+          <h3>Sitio web + menú QR</h3>
+          <p class="pack-desc">Para eventos con sitio propio y negocios que quieren vender en línea sin complicaciones.</p>
+          <ul>
+            <li>Landing, sitio de evento o menú QR</li>
+            <li>Catálogo, galería y pedido directo a WhatsApp</li>
+            <li>Diseño adaptable a celular y carga rápida</li>
+            <li>Dominio propio opcional y correo profesional</li>
+            <li>SEO básico, publicación y soporte</li>
+          </ul>
+          <div class="pack-actions">
+            <a class="btn btn--orange" data-wa="Hola, me interesa cotizar un sitio web o menú QR para mi negocio o evento." data-wa-label="pack_web" target="_blank" rel="noopener" href="#contacto">Cotizar mi sitio</a>
+            <a class="pack-link" href="demos/sitio-web/index.html" target="_blank" rel="noopener">Ver demo de sitio web →</a>
+          </div>
+        </article>
+        <article class="pack-card">
+          <div class="pack-top"><span class="pack-tag">Para vender más</span><span class="pack-ico">03</span></div>
+          <h3>Automatización con IA + CRM</h3>
+          <p class="pack-desc">Para negocios que pierden ventas por no contestar a tiempo o que quieren ordenar su seguimiento.</p>
+          <ul>
+            <li>Agente que contesta por WhatsApp 24/7</li>
+            <li>Respuestas frecuentes, citas y pedidos</li>
+            <li>CRM con seguimiento de cada contacto</li>
+            <li>Reportes claros y capacitación al equipo</li>
+            <li>Integración con tu sitio, menú QR y redes</li>
+          </ul>
+          <div class="pack-actions">
+            <a class="btn btn--ink" data-wa="Hola, me interesa cotizar una automatización con IA y CRM para mi negocio." data-wa-label="pack_ia" target="_blank" rel="noopener" href="#contacto">Cotizar automatización</a>
+            <a class="pack-link" href="demos/automatizacion/index.html" target="_blank" rel="noopener">Probar la demo →</a>
+          </div>
+        </article>
+      </div>
+      <div class="trust-row" aria-label="Lo que puedes esperar de El Diablo de Riosucio">
+        <span><b>Demos abiertos</b> para ver el resultado antes de cotizar</span>
+        <span><b>Trato directo</b> con quien diseña y programa</span>
+        <span><b>Alcance y tiempos claros</b> desde la cotización</span>
+        <span><b>Publicación con HTTPS</b> y acompañamiento</span>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 08 FAQ ============ -->
   <section class="sec sec-sunk" id="faq">
     <div class="wrap">
@@ -761,8 +1113,13 @@
             <input id="briefDate" name="fecha" type="date">
           </div>
         </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="briefCompany">No llenar este campo</label>
+          <input id="briefCompany" name="empresa" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <button class="btn btn--ink" type="submit">Abrir WhatsApp con mi mensaje</button>
         <p class="brief-out" id="briefOut" aria-live="polite"></p>
+        <p class="brief-priv">Al continuar se abrirá WhatsApp con tu mensaje listo para que tú lo envíes. No guardamos tus datos en este sitio. <a href="mailto:diabloderiosucio@gmail.com?subject=Cotizaci%C3%B3n%20%C2%B7%20El%20Diablo%20de%20Riosucio">¿Prefieres correo? Escríbenos aquí.</a></p>
       </form>
     </div>
   </section>
@@ -775,7 +1132,7 @@
     <div class="foot-grid">
       <div class="foot-brand-col">
         <!-- Logo alargado en blanco sobre tinta. -->
-        <img class="foot-logo" src="img/logos/logo-alargado-blanco.png" alt="El Diablo de Riosucio — Publicidad con Inteligencia">
+        <img class="foot-logo" src="img/logos/logo-alargado-blanco.webp" alt="El Diablo de Riosucio — Publicidad con Inteligencia" width="640" height="158" loading="lazy" decoding="async">
         <p class="foot-tag"><b>Publicidad, diseño e impresión a tu gusto.</b> Invitaciones digitales, páginas web, automatizaciones con IA, seguridad de sitios, branding, señalización, lonas, playeras, tazas y souvenirs. Atendemos Pachuca, Hidalgo y todo México.</p>
       </div>
       <div class="foot-col">
@@ -783,6 +1140,8 @@
         <a href="#ia">IA y seguridad</a>
         <a href="#personalizacion">Personalización</a>
         <a href="#eventos">Eventos</a>
+        <a href="#demos">Demos de invitaciones</a>
+        <a href="#paquetes">Paquetes</a>
         <a href="#publicidad">Publicidad</a>
         <a href="#proceso">Proceso</a>
         <a href="#marca">La marca</a>
@@ -794,6 +1153,7 @@
         <a href="https://wa.me/525619219350" target="_blank" rel="noopener">WhatsApp</a>
         <a href="mailto:diabloderiosucio@gmail.com">diabloderiosucio@gmail.com</a>
         <a href="https://www.instagram.com/eldiabloderiosucio/" target="_blank" rel="noopener">@eldiabloderiosucio</a>
+        <a href="https://www.facebook.com/diabloderiosucio/" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -803,10 +1163,217 @@
   </div>
 </footer>
 
+<a class="wa-float" href="#contacto" data-wa="Hola, me interesa cotizar un proyecto con El Diablo de Riosucio." data-wa-label="flotante_whatsapp" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L4 20.3l1.3-4a8.4 8.4 0 1 1 15.2-4.6z"/><path d="M9.2 8.6c-.6.3-.9.9-.7 1.7.4 1.9 2.6 4.1 4.5 4.5.8.2 1.4-.1 1.7-.7l.3-.7-1.8-.9-.6.7c-.8-.4-1.7-1.3-2.1-2.1l.7-.6-.9-1.8z"/></svg>
+  <span>Cotiza por WhatsApp</span>
+</a>
+
 <div class="mobile-bar">
   <span>¿Le movemos a tu proyecto?</span>
   <a class="btn btn-sm" data-wa="Hola, me interesa cotizar un proyecto con El Diablo de Riosucio." href="#contacto">Contáctame</a>
 </div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "__SITE_URL__#negocio",
+      "name": "El Diablo de Riosucio",
+      "alternateName": "El Diablo de Riosucio · Publicidad con Inteligencia",
+      "description": "Taller de publicidad, diseño gráfico e impresión en Pachuca, Hidalgo: invitaciones digitales, sitios web y menús QR, automatizaciones con IA y CRM, manual de identidad gráfica, señalización, rotulación, playeras, uniformes y souvenirs.",
+      "url": "__SITE_URL__",
+      "image": "__SITE_URL__img/og/portada.jpg",
+      "logo": "__SITE_URL__img/logos/logo-alargado-negro.webp",
+      "telephone": "+525619219350",
+      "email": "diabloderiosucio@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pachuca de Soto",
+        "addressRegion": "Hidalgo",
+        "addressCountry": "MX"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Pachuca de Soto"
+        },
+        {
+          "@type": "State",
+          "name": "Hidalgo"
+        },
+        {
+          "@type": "Country",
+          "name": "México"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/eldiabloderiosucio/",
+        "https://www.facebook.com/diabloderiosucio/"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios de El Diablo de Riosucio",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Invitaciones digitales para XV, bodas, cumpleaños y eventos"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Sitios web, sitios de evento y menús QR"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Automatizaciones con inteligencia artificial y CRM"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Publicidad impresa: volantes, tarjetas, catálogos, lonas y viniles"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Personalización de prendas, tazas y promocionales"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Logotipo, manual de identidad gráfica y guía IMPI"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Señalización, rótulos y rotulación"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "__SITE_URL__#web",
+      "url": "__SITE_URL__",
+      "name": "El Diablo de Riosucio",
+      "inLanguage": "es-MX",
+      "publisher": {
+        "@id": "__SITE_URL__#negocio"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "__SITE_URL__#preguntas",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuánto tarda mi invitación?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende del tipo de evento y de que tengamos tus fotos y textos listos. Desde la cotización te decimos una fecha exacta y la cumplimos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo usar mis fotos y la canción que quiera?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, con dos condiciones: que las fotos sean tuyas o tengas permiso para usarlas, y que la música sea original, libre de derechos o con licencia. No usamos canciones comerciales sin autorización."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo cambiar textos o fotos después?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Los ajustes de textos, fotos y detalles se hacen directo. Si es un rediseño grande, te decimos qué implica en tiempo y costo antes de moverle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesito comprar dominio o hosting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No para empezar: te la publicamos en nuestro hosting con un enlace listo para compartir. Si quieres tu dominio propio (por ejemplo, tunombre.com), te ayudamos a registrarlo y apuntarlo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Mis fotos son privadas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tu enlace y tu galería son para ti y tus invitados. No publicamos tus fotos en el portafolio ni las usamos en otros proyectos sin tu permiso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo usan la inteligencia artificial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Como herramienta, no como atajo. La usamos para acelerar bocetos, probar textos e imágenes de apoyo y para automatizar la atención de tu negocio (pedidos, reservas y respuestas frecuentes). El criterio, la dirección y el acabado son humanos, y nada se publica sin que tú lo revises y apruebes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es una automatización con call center y CRM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es un asistente que contesta por WhatsApp (y por voz si tu negocio lo necesita) a cualquier hora: toma pedidos o reservas, responde lo frecuente y deja cada contacto acomodado en un CRM para que tú solo veas lo importante. Se configura con tu menú, tus precios y tu tono."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué incluye el manual de identidad y el registro IMPI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El manual reúne las versiones oficiales de tu logo, paleta, tipografía, aplicaciones y usos correctos. La guía IMPI explica los pasos y requisitos para registrar tu marca ante el Instituto Mexicano de la Propiedad Industrial; es una guía informativa y te recomendamos confirmar tarifas y requisitos vigentes directamente con el IMPI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hacen letreros y señalización para mi negocio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí: paneles de acrílico con chapetones, rótulos y señales en trovicel o coroplast, letras de aluminio para lobbies y fachadas, y letreros luminosos. Diseñamos, cortamos, armamos e instalamos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hacen impresiones, playeras, vinilos o rótulos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, son servicios del taller: invitaciones impresas, tarjetas y flyers, vinilo y gran formato, playeras y uniformes, acrílicos con chapetones, señalización en trovicel o coroplast y letras de aluminio para lobby o fachada. Pregúntanos por disponibilidad, medidas y tiempos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo aparto mi fecha?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Escríbenos por WhatsApp con el tipo de evento y la fecha. Te confirmamos disponibilidad, te pasamos el presupuesto y apartamos con un anticipo."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script src="js/main.js"></script>
 </body>
 </html>

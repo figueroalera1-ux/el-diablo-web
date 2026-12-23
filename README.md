@@ -10,6 +10,17 @@ Sitio web estático de **El Diablo de Riosucio**: publicidad, diseño, impresió
 - Correo: diabloderiosucio@gmail.com
 - Instagram: [@eldiabloderiosucio](https://www.instagram.com/eldiabloderiosucio/)
 
+## Actualización diciembre 2026 (publicación inmediata)
+
+- **Portada slide 1:** ahora presenta la invitación demo de **Karen & Oscar** (monograma K&O en plata, enramado y foto de pareja; 13 s en bucle). Se sirven variantes AVIF/WebP de las fotos del hero y el video del taller se optimizó a 720p (`taller_uniformes_720.mp4`).
+- **Galería de demos de invitaciones digitales** (`#demos`, dentro de Eventos): 8 invitaciones navegables publicadas en `demos/invitaciones/<slug>/` (Daniela cumple 8, Carlos & Raquel, Karen & Oscar, Yessi XV, Mateo cumple 6, Andrea XV, Congreso Salones 2027 y Melissa & Jonathan). Son demos de muestra; cuando lleguen invitaciones reales se sustituyen o se agregan ejecutando su build y `python tools/build_site.py`.
+- **Paquetes** (`#paquetes`): tres rutas de trabajo (invitación digital a medida, sitio web + menú QR, automatización con IA + CRM) con lista de entregables y CTA a WhatsApp. Los precios se cotizan según alcance.
+- **Conversión:** botón flotante de WhatsApp en escritorio, barra fija existente en móvil, CTA por demo y por paquete, formulario de contacto con validación y enlace de respaldo.
+- **SEO y confianza:** datos estructurados JSON-LD (`ProfessionalService`, `WebSite`, `FAQPage` con las 11 preguntas), metadatos Open Graph corregidos, `sitemap.xml`, `canonical` y `_headers` con HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy` y caché.
+- **Analítica ligera:** `js/main.js` empuja eventos a `window.dataLayer` y al evento `dd:track` (`whatsapp_click`, `demo_open`, `lead_whatsapp_open`, `taller_video_play`, `scroll_depth`, `email_click`, `call_click`). Si se instala GA4/GTM, Plausible o Cloudflare Web Analytics, se conectan sin tocar los botones.
+- **Demos en el repositorio:** los builds limpios de las invitaciones viven en `demos/invitaciones/<slug>/` y se publican junto con el sitio (también en GitHub Pages y Cloudflare). Las imágenes pesadas de Yessi XV se optimizaron a WebP. Para actualizar una demo, reemplaza su carpeta y ejecuta `python tools/build_site.py`.
+- **Próximos pasos acordados (no incluidos aún):** comprar `eldiabloderiosucio.com`, migrar el dominio canónico cuando esté registrado, y contratar en Namecheap un VPS más grande para WhatsApp, este sitio y Tiendas Drakkar (además de renovar Tiendas Drakkar).
+
 ## Estructura
 
 ```text

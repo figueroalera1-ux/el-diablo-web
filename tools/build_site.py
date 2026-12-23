@@ -48,10 +48,23 @@ EXCLUIR_NOMBRES = {
     "node_modules", ".opencode", ".impeccable", ".shots", "refs", "scripts",
     "concepto", "ESTADO", "estilo_logo", "_bisect", ".git", ".github", ".gitignore",
 }
+# Originales pesados que ya no se sirven en la página (se conservan en el repo,
+# pero no se publican para aligerar el despliegue).
+EXCLUIR_RELATIVOS = {
+    "img/personalizacion/taller_uniformes.mp4",
+    "img/invitaciones/boda/monograma_lyd.png",
+    "img/invitaciones/boda/pareja_boda.png",
+    "img/logos/LOGO VECTOR.jpg",
+    "img/logos/mascara vector  .jpg",
+    "img/logos/mascara color solido .jpg",
+}
 ARCHIVOS_TEXTO = {".html", ".htm", ".txt", ".xml", ".css", ".js", ".svg"}
 MARCADOR_URL = "__SITE_URL__"
 MARCADOR_BASE = "__BASE_PATH__"
 HEADERS_CLOUDFLARE = Path(__file__).resolve().parent / "cloudflare" / "_headers"
+
+# Las invitaciones digitales navegables viven en demos/invitaciones/<slug>/ dentro
+# del repositorio y se copian con el resto de la carpeta demos/.
 
 
 def normalizar_url(url: str) -> str:
@@ -106,6 +119,7 @@ def _es_excluido(rel: Path) -> bool:
     return (
         any(part in EXCLUIR_NOMBRES for part in rel.parts)
         or rel.suffix.lower() in EXCLUIR_SUFIJOS
+        or rel.as_posix() in EXCLUIR_RELATIVOS
     )
 
 
@@ -162,6 +176,17 @@ def construir_salida(
     (destino / "sitemap.xml").write_text(_sitemap(url_final), encoding="utf-8", newline="\n")
     copiados.append("sitemap.xml")
 
+    # Resumen de las demos de invitaciones publicadas (ya copiadas con demos/)
+    demos_incluidos: list[str] = []
+    demos_raiz = destino / "demos" / "invitaciones"
+    if demos_raiz.is_dir():
+        for demo_dir in sorted(d for d in demos_raiz.iterdir() if d.is_dir()):
+            if (demo_dir / "index.html").is_file():
+                n = sum(1 for f in demo_dir.rglob("*") if f.is_file())
+                demos_incluidos.append(f"{demo_dir.name} ({n} archivos)")
+        if demos_incluidos:
+            print("Demos de invitaciones incluidas: " + ", ".join(demos_incluidos))
+
     if HEADERS_CLOUDFLARE.is_file():
         shutil.copy2(HEADERS_CLOUDFLARE, destino / "_headers")
         copiados.append("_headers")
@@ -182,6 +207,7 @@ def construir_salida(
         "url": url_final,
         "base": base_final,
         "archivos": sorted(copiados),
+        "demos": demos_incluidos,
     }
 
 
